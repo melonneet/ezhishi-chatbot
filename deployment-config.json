@@ -1,0 +1,19 @@
+{
+  "deploymentConfig": {
+    "usePhase1Improvements": true,
+    "useMLFramework": false,
+    "enableMonitoring": true,
+    "performanceThreshold": 0.6,
+    "fallbackToTraditional": true
+  },
+  "deploymentStats": {
+    "startTime": "2025-08-29T08:41:32.935Z",
+    "totalQueries": 10,
+    "successfulMatches": 7,
+    "fallbackMatches": 3,
+    "noMatches": 0,
+    "averageResponseTime": 12,
+    "errors": 0
+  },
+  "timestamp": "2025-08-29T08:41:33.057Z"
+}
