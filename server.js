@@ -2369,6 +2369,70 @@ app.post('/apiChat/session/end', async (req, res) => {
   }
 });
 
+// Update customer profile
+app.post('/apiChat/customer/profile', async (req, res) => {
+  try {
+    const { email, name, phone } = req.body;
+    
+    if (!email) {
+      return res.status(400).json({ error: 'Email is required', success: false });
+    }
+    
+    // Update or create customer profile
+    await db.updateCustomerProfile(email, name || '', phone || '');
+    
+    res.json({ 
+      success: true,
+      message: 'Profile updated successfully'
+    });
+  } catch (error) {
+    console.error('Error updating customer profile:', error);
+    res.status(500).json({ error: 'Failed to update profile', success: false });
+  }
+});
+
+// Get customer profile
+app.get('/apiChat/customer/profile/:email', async (req, res) => {
+  try {
+    const { email } = req.params;
+    
+    if (!email) {
+      return res.status(400).json({ error: 'Email is required' });
+    }
+    
+    const profile = await db.getCustomerProfile(email);
+    
+    if (profile) {
+      res.json({ profile: profile });
+    } else {
+      res.json({ profile: null });
+    }
+  } catch (error) {
+    console.error('Error fetching customer profile:', error);
+    res.status(500).json({ error: 'Failed to fetch profile' });
+  }
+});
+
+// Get customer chat history
+app.get('/apiChat/customer/history/:email', async (req, res) => {
+  try {
+    const { email } = req.params;
+    
+    if (!email) {
+      return res.status(400).json({ error: 'Email is required' });
+    }
+    
+    const history = await db.getCustomerChatHistory(email);
+    
+    res.json({ 
+      history: history || []
+    });
+  } catch (error) {
+    console.error('Error fetching customer chat history:', error);
+    res.status(500).json({ error: 'Failed to fetch chat history' });
+  }
+});
+
 // Get chat sessions (for admin)
 app.get('/apiChat/sessions', async (req, res) => {
   try {
