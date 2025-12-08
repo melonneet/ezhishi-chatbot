@@ -71,6 +71,35 @@ export default class EnhancedAccountExpiryDateMatcher {
       /expired.*help/i
     ];
     
+    // Exclude redemption/reward queries - these should go to reward delivery matcher
+    // Check if query is about redemption/rewards (not account expiry)
+    const redemptionRewardKeywords = [
+      /redemption/i,
+      /redeem/i,
+      /reward/i,
+      /rewards/i,
+      /prize/i,
+      /prizes/i,
+      /gift/i,
+      /gifts/i,
+      /兑换/i,
+      /奖励/i,
+      /奖品/i,
+      /礼物/i
+    ];
+    
+    const hasRedemptionRewardKeyword = redemptionRewardKeywords.some(pattern => 
+      pattern.test(queryLower) || pattern.test(originalQuery)
+    );
+    
+    // If query has redemption/reward keywords but NO account expiry keywords, exclude it
+    const hasAccountExpiryKeyword = /expir|validity|有效期|到期|过期/i.test(queryLower) || 
+                                    /有效期|到期|过期/i.test(originalQuery);
+    
+    if (hasRedemptionRewardKeyword && !hasAccountExpiryKeyword) {
+      return false;
+    }
+    
     // Don't exclude "account expired" if it's part of a question about expiry dates
     // Only exclude if it's clearly about an account that HAS expired (past tense)
     const isPastTenseExpired = /(has|is|was|were).*expired/i.test(queryLower) ||

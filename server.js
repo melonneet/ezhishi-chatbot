@@ -2798,6 +2798,109 @@ async function getFaqAnswerWithAI(userInput) {
     };
   }
 
+  const trimmedInput = userInput.trim();
+
+  // 🔒 ABSOLUTE DIRECT OVERRIDE: "When will I receive my eZhishi reward?" - MUST run BEFORE irrelevant query check
+  // Critical phrasings for reward delivery queries (EN & ZH) - handle short queries that might be filtered as irrelevant
+  const rewardDeliveryPhrases = new Set([
+    // Chinese test phrasings - full queries
+    '我什么时候能收到礼物',
+    '我什么时候能收到礼物？',
+    '我什么时候可以收到礼物',
+    '我什么时候可以收到礼物？',
+    '我什么时候能收到我的礼物',
+    '我什么时候能收到我的礼物？',
+    '我什么时候可以收到我的礼物',
+    '我什么时候可以收到我的礼物？',
+    // Short Chinese queries
+    '兑换什么时候到',
+    '兑换什么时候到？',
+    '兑换什么时候能收到',
+    '兑换什么时候能收到？',
+    '奖励什么时候到',
+    '奖励什么时候到？',
+    '奖励什么时候能收到',
+    '奖励什么时候能收到？',
+    '礼物什么时候到',
+    '礼物什么时候到？',
+    '礼物什么时候能收到',
+    '礼物什么时候能收到？',
+    '兑换多久能收到',
+    '兑换多久能收到？',
+    '奖励多久能收到',
+    '奖励多久能收到？',
+    '兑换需要多久',
+    '兑换需要多久？',
+    '奖励需要多久',
+    '奖励需要多久？'
+  ]);
+  
+  // Chinese pattern matching for reward delivery queries
+  const rewardDeliveryPatternsZh = [
+    /^(兑换|奖励|礼物).*什么时候(到|能收到|收到)\??$/,
+    /^(兑换|奖励|礼物).*多久(能收到|收到)\??$/,
+    /^(兑换|奖励|礼物).*需要多久\??$/,
+    /^什么时候.*(兑换|奖励|礼物).*(到|收到)\??$/,
+    /^多久.*(兑换|奖励|礼物).*(收到|到)\??$/
+  ];
+  
+  // English variations (case-insensitive)
+  const rewardDeliveryPatternsEn = [
+    /^when will i receive my (ezhishi )?reward\??$/i,
+    /^when will i get my (ezhishi )?reward\??$/i,
+    /^when will i receive my (ezhishi )?gift\??$/i,
+    /^when will i get my (ezhishi )?gift\??$/i,
+    /^when will my (ezhishi )?reward (arrive|be delivered)\??$/i,
+    /^when will my (ezhishi )?gift (arrive|be delivered)\??$/i,
+    /^when will my redemption (arrive|be delivered)\??$/i,
+    /^when will i receive my redemption\??$/i,
+    /^when will i get my redemption\??$/i,
+    /^when will my redemption arrive\??$/i,
+    /^when will my reward arrive\??$/i,
+    /^when will my gift arrive\??$/i,
+    /^how long.*(redemption|reward|gift).*(arrive|delivered|receive)\??$/i,
+    /^how long.*(to receive|to get).*(redemption|reward|gift)\??$/i
+  ];
+
+  // Helper function to check and return reward delivery FAQ
+  const checkAndReturnRewardDeliveryFAQ = (reason) => {
+    const rewardDeliveryFAQ = faqs.find(
+      f => f.questionEn === 'When will I receive my eZhishi reward?'
+    );
+    if (rewardDeliveryFAQ) {
+      console.log(
+        `🎯 Direct override (EARLY) → "When will I receive my eZhishi reward?" FAQ for: "${userInput}" (${reason})`
+      );
+      return {
+        faq: rewardDeliveryFAQ,
+        score: 0.99,
+        similarity: 0.99,
+        matchType: 'reward_delivery_direct_override_early'
+      };
+    } else {
+      console.log('⚠️ "When will I receive my eZhishi reward?" FAQ not found in faqs array');
+      return null;
+    }
+  };
+
+  // Check Chinese exact phrases
+  if (rewardDeliveryPhrases.has(trimmedInput)) {
+    const result = checkAndReturnRewardDeliveryFAQ('exact phrase match');
+    if (result) return result;
+  }
+
+  // Check Chinese patterns
+  if (rewardDeliveryPatternsZh.some(pattern => pattern.test(trimmedInput))) {
+    const result = checkAndReturnRewardDeliveryFAQ('Chinese pattern match');
+    if (result) return result;
+  }
+
+  // Check English patterns
+  if (rewardDeliveryPatternsEn.some(pattern => pattern.test(trimmedInput))) {
+    const result = checkAndReturnRewardDeliveryFAQ('English pattern match');
+    if (result) return result;
+  }
+
   // 🚫 GUARD: Check for irrelevant/inappropriate queries and return fallback immediately
   // Check both original and preprocessed query to catch any variations
   if (isIrrelevantQuery(userInput) || isIrrelevantQuery(processedQuery)) {
@@ -2809,7 +2912,6 @@ async function getFaqAnswerWithAI(userInput) {
 
   // 🔒 ABSOLUTE DIRECT OVERRIDE: Canonical Chinese phrasing for general technical issues
   // Ensure this maps 100% to the "What should I do if I encounter technical issues?" FAQ.
-  const trimmedInput = userInput.trim();
   if (
     trimmedInput === '我遇到了一些技术问题要怎么办？' ||
     trimmedInput === '我遇到了一些技术问题要怎么办'
@@ -3082,7 +3184,7 @@ async function getFaqAnswerWithAI(userInput) {
         'i keep getting login failed on my ezhishi account.',
         "i can't access my ezhishi account even though my password is correct.",
         'i am having trouble logging in to my account.',
-        "login keeps failing. why can’t i access my account?",
+        "login keeps failing. why can't i access my account?",
         "why can't i log in even though i key in the correct password?",
         'my account keeps failing to log in.',
         'i keep seeing a login error when i try to sign in.',
@@ -3098,9 +3200,17 @@ async function getFaqAnswerWithAI(userInput) {
         '我账号登录不上去，可以帮忙看看吗？',
         '登录时总是出错，为什么进不了账号？',
         '明明密码正确，可是还是不能登录账号。',
-        '账号突然不能登录了，要怎么办？'
+        '账号突然不能登录了，要怎么办？',
+        '我不能登录',
+        '不能登录',
+        '无法登录',
+        '登录不了',
+        '登录不上',
+        '登不了',
+        '登不上'
       ]);
 
+      // Check exact match first
       if (loginIssuePhrases.has(normalizedInput)) {
         console.log(
           `🎯 Direct override → "Why can't I log in to my account?" FAQ for: "${userInput}"`
@@ -3110,6 +3220,40 @@ async function getFaqAnswerWithAI(userInput) {
           score: 0.99,
           similarity: 0.99,
           matchType: 'login_issues_direct_override'
+        };
+      }
+
+      // Pattern matching for login queries (catches variations)
+      const loginPatternsEn = [
+        /cannot\s+(log\s+in|login)/i,
+        /can'?t\s+(log\s+in|login)/i,
+        /unable\s+to\s+(log\s+in|login)/i,
+        /(log\s+in|login)\s+(problem|issue|error|failed|failing|not\s+working)/i,
+        /(having\s+trouble|trouble)\s+(logging|accessing)/i,
+        /(log\s+in|login)\s+keeps?\s+(fail|fail)/i
+      ];
+
+      const loginPatternsZh = [
+        /(不能|无法|没法|不行).*登录/,
+        /.*(不能|无法|没法|不行).*登录/,  // More flexible: allows characters before "不能"
+        /登录.*(不了|不上|失败|错误|问题)/,
+        /(登不了|登不上|无法登|不能登)/,
+        /(不能登录|无法登录|没法登录|不行登录)/  // Direct substring match
+      ];
+
+      const matchesLoginPattern = 
+        loginPatternsEn.some(pattern => pattern.test(userInput)) ||
+        loginPatternsZh.some(pattern => pattern.test(userInput));
+
+      if (matchesLoginPattern) {
+        console.log(
+          `🎯 Pattern match → "Why can't I log in to my account?" FAQ for: "${userInput}"`
+        );
+        return {
+          faq: loginIssueFAQ,
+          score: 0.99,
+          similarity: 0.99,
+          matchType: 'login_issues_pattern_override'
         };
       }
     }
@@ -3252,6 +3396,8 @@ async function getFaqAnswerWithAI(userInput) {
         console.log('⚠️ "Is there a mobile app for eZhishi?" FAQ not found in faqs array');
       }
     }
+
+    // Note: Reward delivery override moved earlier (before Reward Program matcher) for better priority
 
     // "Why hasn't my account been activated yet?" critical phrasings (EN & ZH)
     // These should map specifically to the FAQ:

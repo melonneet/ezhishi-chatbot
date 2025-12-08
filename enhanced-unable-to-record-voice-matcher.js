@@ -16,7 +16,15 @@ export default class EnhancedUnableToRecordVoiceMatcher {
           'recored',
           'recorde',
           'recorded',
-          'records'
+          'records',
+          'upload',
+          'uploading',
+          'upload voice',
+          'upload audio',
+          'upload sound',
+          "can't upload",
+          'cannot upload',
+          'unable to upload'
         ],
         voiceTerms: [
           'voice',
@@ -26,7 +34,10 @@ export default class EnhancedUnableToRecordVoiceMatcher {
           'voice recording',
           'recording voice',
           'record voice',
-          'record my voice'
+          'record my voice',
+          'upload voice',
+          'upload audio',
+          'upload sound'
         ],
         unableTerms: [
           'unable',
@@ -96,7 +107,14 @@ export default class EnhancedUnableToRecordVoiceMatcher {
           '不能录',
           '录不到',
           '录不成',
-          '完成录音'
+          '完成录音',
+          '上传',
+          '上传声音',
+          '上传语音',
+          '上传录音',
+          '不能上传',
+          '无法上传',
+          '不可以上传'
         ],
         voiceTerms: [
           '声音',
@@ -105,7 +123,10 @@ export default class EnhancedUnableToRecordVoiceMatcher {
           '声音录制',
           '语音录制',
           '录音',
-          '录声音'
+          '录声音',
+          '上传声音',
+          '上传语音',
+          '上传录音'
         ],
         unableTerms: [
           '无法',
@@ -274,11 +295,22 @@ export default class EnhancedUnableToRecordVoiceMatcher {
     const troublePattern = (queryLower.includes('trouble') || queryLower.includes('problem')) &&
                           hasRecordingTerm && (hasVoiceTerm || hasOralTerm);
     
+    // 8. (unable/cannot) + (upload) + (voice/audio/sound) - for upload issues
+    const uploadPattern = hasUnableTerm && hasRecordingTerm && hasVoiceTerm;
+    
+    // 9. (upload) + (voice/audio) + (not working/problem) - for upload issues
+    const uploadProblemPattern = hasRecordingTerm && hasVoiceTerm && hasUnableTerm;
+    
     // Chinese patterns
     const chineseRecordingPattern = this.keywords.chinese.recordingTerms.some(term => originalQuery.includes(term));
     const chineseOralPattern = this.keywords.chinese.oralTerms.some(term => originalQuery.includes(term));
     const chineseUnablePattern = this.keywords.chinese.unableTerms.some(term => originalQuery.includes(term));
     const chinesePattern = (chineseRecordingPattern || chineseOralPattern) && chineseUnablePattern;
+    
+    // Chinese upload pattern - (不可以/不能/无法) + (上传) + (声音/语音)
+    const chineseUploadPattern = chineseUnablePattern && 
+                                 (originalQuery.includes('上传') || originalQuery.includes('上传声音') || originalQuery.includes('上传语音')) &&
+                                 (originalQuery.includes('声音') || originalQuery.includes('语音'));
 
     // Very short queries with key terms
     const shortPattern = (
@@ -296,7 +328,13 @@ export default class EnhancedUnableToRecordVoiceMatcher {
       queryLower.includes('recording not working') ||
       queryLower.includes("recording doesn't work") ||
       queryLower.includes('voice recording') && hasOralTerm ||
-      queryLower.includes('record voice') && hasOralTerm
+      queryLower.includes('record voice') && hasOralTerm ||
+      queryLower.includes("can't upload") ||
+      queryLower.includes('cannot upload') ||
+      queryLower.includes('unable to upload') ||
+      originalQuery.includes('不可以上传') ||
+      originalQuery.includes('不能上传') ||
+      originalQuery.includes('无法上传')
     );
 
     // Mixed patterns - recording + oral + problem indicator
@@ -308,8 +346,9 @@ export default class EnhancedUnableToRecordVoiceMatcher {
     );
 
     if (corePattern1 || corePattern2 || recordingProblemPattern || voiceRecordingPattern || 
-        oralRecordingPattern || cantRecordPattern || troublePattern || 
-        chinesePattern || shortPattern || exactPhrasePattern || mixedPattern) {
+        oralRecordingPattern || cantRecordPattern || troublePattern || uploadPattern || 
+        uploadProblemPattern || chinesePattern || chineseUploadPattern || shortPattern || 
+        exactPhrasePattern || mixedPattern) {
       console.log('🎯 Unable to Record Voice Matcher: Query detected');
       return true;
     }

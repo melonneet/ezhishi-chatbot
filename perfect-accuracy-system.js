@@ -399,19 +399,24 @@ class PerfectAccuracySystem {
         }
       }
       
-      // Bonus for preferred FAQs
+      // Bonus for preferred FAQs - CRITICAL: When a preferred FAQ is specified, it should win
       const isPreferred = classifier.preferredFaqs && classifier.preferredFaqs.includes(faq.questionEn);
       if (isPreferred) {
-        score += 10; // Increased bonus
+        score += 50; // Much higher bonus to ensure preferred FAQs win
       }
       
       // Bonus if query matches alternate questions
       if (faq.alternateQuestionsEn) {
         for (const altQuestion of faq.alternateQuestionsEn) {
           if (classifier.preferredFaqs && classifier.preferredFaqs.includes(altQuestion)) {
-            score += 10;
+            score += 50; // Match the preferred FAQ bonus
           }
         }
+      }
+      
+      // SPECIAL RULE: If this is a preferred FAQ and we have keyword matches, prioritize it heavily
+      if (isPreferred && keywordMatches > 0) {
+        score += 30; // Additional boost for preferred FAQs with keyword matches
       }
       
       // Debug logging
