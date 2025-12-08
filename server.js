@@ -2277,6 +2277,98 @@ app.get('/apiChat/faqs/:category', (req, res) => {
   res.json({ faqs: categoryFaqs });
 });
 
+// Start chat session
+app.post('/apiChat/session/start', async (req, res) => {
+  try {
+    // Generate session ID if not provided
+    const sessionId = req.body.sessionId || 'sess-' + Math.random().toString(36).substr(2, 9);
+    
+    // Get user IP and user agent
+    const userIp = req.ip || req.headers['x-forwarded-for'] || req.connection.remoteAddress || 'unknown';
+    const userAgent = req.headers['user-agent'] || 'unknown';
+    
+    // Create session in database
+    await db.createSession(sessionId, userIp, userAgent);
+    
+    res.json({ 
+      sessionId: sessionId,
+      message: 'Session started successfully'
+    });
+  } catch (error) {
+    console.error('Error starting session:', error);
+    // If session already exists, return the existing session ID
+    if (error.message && error.message.includes('UNIQUE constraint')) {
+      const sessionId = req.body.sessionId || 'sess-' + Math.random().toString(36).substr(2, 9);
+      return res.json({ 
+        sessionId: sessionId,
+        message: 'Session already exists'
+      });
+    }
+    res.status(500).json({ error: 'Failed to start session' });
+  }
+});
+
+// Start chat session with customer info
+app.post('/apiChat/session/start-with-customer', async (req, res) => {
+  try {
+    const { email, name, phone, sessionId: providedSessionId } = req.body;
+    
+    if (!email) {
+      return res.status(400).json({ error: 'Email is required' });
+    }
+    
+    // Generate session ID if not provided
+    const sessionId = providedSessionId || 'sess-' + Math.random().toString(36).substr(2, 9);
+    
+    // Get user IP and user agent
+    const userIp = req.ip || req.headers['x-forwarded-for'] || req.connection.remoteAddress || 'unknown';
+    const userAgent = req.headers['user-agent'] || 'unknown';
+    
+    // Update or create customer profile
+    await db.updateCustomerProfile(email, name || '', phone || '');
+    
+    // Create session in database with customer info
+    await db.createSession(sessionId, userIp, userAgent, email, name || '');
+    
+    res.json({ 
+      sessionId: sessionId,
+      message: 'Session started with customer info successfully'
+    });
+  } catch (error) {
+    console.error('Error starting session with customer:', error);
+    // If session already exists, return the existing session ID
+    if (error.message && error.message.includes('UNIQUE constraint')) {
+      const sessionId = req.body.sessionId || 'sess-' + Math.random().toString(36).substr(2, 9);
+      return res.json({ 
+        sessionId: sessionId,
+        message: 'Session already exists'
+      });
+    }
+    res.status(500).json({ error: 'Failed to start session with customer' });
+  }
+});
+
+// End chat session
+app.post('/apiChat/session/end', async (req, res) => {
+  try {
+    const { sessionId } = req.body;
+    
+    if (!sessionId) {
+      return res.status(400).json({ error: 'Session ID is required' });
+    }
+    
+    // End session in database
+    await db.endSession(sessionId);
+    
+    res.json({ 
+      message: 'Session ended successfully'
+    });
+  } catch (error) {
+    console.error('Error ending session:', error);
+    res.status(500).json({ error: 'Failed to end session' });
+  }
+});
+
 // Get chat sessions (for admin)
 app.get('/apiChat/sessions', async (req, res) => {
   try {
