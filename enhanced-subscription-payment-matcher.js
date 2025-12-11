@@ -67,7 +67,12 @@ export default class EnhancedSubscriptionPaymentMatcher {
           '价钱',
           '付费方式',
           '付款方式',
-          '支付方式'
+          '支付方式',
+          '购买',
+          '购买方式',
+          '如何购买',
+          '怎么购买',
+          '怎样购买'
         ],
         subscriptionTerms: [
           '订阅',
@@ -107,7 +112,11 @@ export default class EnhancedSubscriptionPaymentMatcher {
       /already.*paid|已经.*付|已付/i,
       /made payment|完成付款|付款完成/i,
       /reward|points|积分|奖励/i,
-      /free|免费/i
+      /free|免费/i,
+      // Exclude queries about subscribing/getting access (these should go to subscribe matcher)
+      /how.*(purchase|buy).*content|how.*(purchase|buy).*ezhishi|how.*(purchase|buy).*access/i,
+      /i.*want.*(purchase|buy)|i.*want.*to.*(purchase|buy)/i,
+      /how.*(can|do|to).*purchase.*content|how.*(can|do|to).*buy.*content/i
     ];
   }
 
@@ -180,8 +189,28 @@ export default class EnhancedSubscriptionPaymentMatcher {
        queryLower.includes('ways to pay') || queryLower.includes('how to pay') ||
        queryOriginal.includes('付费方式') || queryOriginal.includes('付款方式') || 
        queryOriginal.includes('支付方式') || queryOriginal.includes('如何付费') ||
-       queryOriginal.includes('怎么付费') || queryOriginal.includes('怎样付费'))
+       queryOriginal.includes('怎么付费') || queryOriginal.includes('怎样付费') ||
+       queryOriginal.includes('购买方式') || queryOriginal.includes('如何购买') ||
+       queryOriginal.includes('怎么购买') || queryOriginal.includes('怎样购买'))
     );
+
+    // Special case: queries about purchasing content/subscription
+    // BUT exclude queries that are clearly about subscribing (not payment methods)
+    const isPurchaseContentQuery = (
+      queryOriginal.includes('购买') && 
+      (queryOriginal.includes('内容') || queryOriginal.includes('知识网') || 
+       queryOriginal.includes('eZhishi'))
+    );
+    
+    // Exclude "how to purchase content" queries - these should go to subscribe matcher
+    const isSubscribeQuery = (
+      (queryLower.includes('how') && (queryLower.includes('purchase') || queryLower.includes('buy')) &&
+       (queryLower.includes('content') || queryLower.includes('ezhishi') || queryLower.includes('access'))) ||
+      (queryLower.includes('i') && queryLower.includes('want') && 
+       (queryLower.includes('purchase') || queryLower.includes('buy')))
+    );
+    
+    const isPurchaseQuery = isPurchaseContentQuery && !isSubscribeQuery;
 
     // Special case: queries about subscription fee payment
     const isSubscriptionFeeQuery = (
@@ -189,7 +218,28 @@ export default class EnhancedSubscriptionPaymentMatcher {
        queryOriginal.includes('订阅费') || queryOriginal.includes('订阅费用'))
     );
 
-    if (isSubscriptionPaymentQuery || isPaymentMethodQuery || isSubscriptionFeeQuery) {
+    // Exclude queries that are clearly about subscribing/getting access (not payment methods)
+    // These should be handled by the subscribe account matcher
+    const isSubscribeAccessQuery = (
+      // "How do I purchase eZhishi content?" - about getting access
+      (queryLower.includes('how') && (queryLower.includes('purchase') || queryLower.includes('buy')) &&
+       (queryLower.includes('content') || queryLower.includes('ezhishi') || queryLower.includes('access'))) ||
+      // "I want to purchase eZhishi content" - about getting access
+      (queryLower.includes('i') && queryLower.includes('want') && 
+       (queryLower.includes('purchase') || queryLower.includes('buy')) &&
+       (queryLower.includes('content') || queryLower.includes('ezhishi'))) ||
+      // "How can I buy eZhishi content?" - about getting access
+      (queryLower.includes('how') && queryLower.includes('can') && 
+       (queryLower.includes('purchase') || queryLower.includes('buy')) &&
+       (queryLower.includes('content') || queryLower.includes('ezhishi')))
+    );
+
+    // Only match if it's a payment query AND not a subscribe/access query
+    if (isSubscribeAccessQuery) {
+      return false; // Let subscribe matcher handle these
+    }
+
+    if (isSubscriptionPaymentQuery || isPaymentMethodQuery || isSubscriptionFeeQuery || isPurchaseQuery) {
       return true;
     }
 

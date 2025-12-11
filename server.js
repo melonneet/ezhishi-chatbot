@@ -76,15 +76,40 @@ import EnhancedHandphoneTabletMatcher from './enhanced-handphone-tablet-matcher.
 import EnhancedAccessEzhishiMatcher from './enhanced-access-ezhishi-matcher.js';
 import EnhancedHomeSubscriptionMatcher from './enhanced-home-subscription-matcher.js';
 import EnhancedSubscribeAccountMatcher from './enhanced-subscribe-account-matcher.js';
+import EnhancedSubscriptionPaymentMatcher from './enhanced-subscription-payment-matcher.js';
+import EnhancedPasswordExpiredMatcher from './enhanced-password-expired-matcher.js';
 import EnhancedFreeToUseMatcher from './enhanced-free-to-use-matcher.js';
 import EnhancedGetPasswordEmailMatcher from './enhanced-get-password-email-matcher.js';
 import EnhancedAccountPaymentActivationMatcher from './enhanced-account-payment-activation-matcher.js';
+import EnhancedPaymentOrderDeliveryMatcher from './enhanced-payment-order-delivery-matcher.js';
+import EnhancedShippingAddressChangeMatcher from './enhanced-shipping-address-change-matcher.js';
 import EnhancedAccountExpiredMatcher from './enhanced-account-expired-matcher.js';
 import EnhancedAccountExpiryDateMatcher from './enhanced-account-expiry-date-matcher.js';
 import EnhancedWhatIsEzhishiMatcher from './enhanced-what-is-ezhishi-matcher.js';
 import EnhancedChangeNameMatcher from './enhanced-change-name-matcher.js';
 import EnhancedMultipleUsersAccountMatcher from './enhanced-multiple-users-account-matcher.js';
 import EnhancedMultipleDevicesMatcher from './enhanced-multiple-devices-matcher.js';
+import EnhancedNewDeviceLoginMatcher from './enhanced-new-device-login-matcher.js';
+import EnhancedMagazineSubscriptionMatcher from './enhanced-magazine-subscription-matcher.js';
+import EnhancedMagazineDeliveryFrequencyMatcher from './enhanced-magazine-delivery-frequency-matcher.js';
+import EnhancedEtutorlearningAppMatcher from './enhanced-etutorlearning-app-matcher.js';
+import EnhancedOnlineLearningSubscriptionMatcher from './enhanced-online-learning-subscription-matcher.js';
+import EnhancedTrialVersionMatcher from './enhanced-trial-version-matcher.js';
+import EnhancedEssaySubmissionMatcher from './enhanced-essay-submission-matcher.js';
+import EnhancedRewardPublishedSubmissionsMatcher from './enhanced-reward-published-submissions-matcher.js';
+import EnhancedPublishingSelectionMatcher from './enhanced-publishing-selection-matcher.js';
+import EnhancedNameSchoolSubmissionMatcher from './enhanced-name-school-submission-matcher.js';
+// DISABLED: import EnhancedWordLengthLimitMatcher from './enhanced-word-length-limit-matcher.js';
+import EnhancedHomeworkSubmissionMatcher from './enhanced-homework-submission-matcher.js';
+import EnhancedEtutorstarAudioDownloadMatcher from './enhanced-etutorstar-audio-download-matcher.js';
+import EnhancedEtutorstarPenShutdownMatcher from './enhanced-etutorstar-pen-shutdown-matcher.js';
+import EnhancedEtutorstarPenNonReactiveMatcher from './enhanced-etutorstar-pen-non-reactive-matcher.js';
+import EnhancedEtutorstarPenCannotPowerOnMatcher from './enhanced-etutorstar-pen-cannot-power-on-matcher.js';
+import EnhancedEtutorstarPenCannotRecordMatcher from './enhanced-etutorstar-pen-cannot-record-matcher.js';
+import EnhancedEtutorstarPenUnableToCopyFileMatcher from './enhanced-etutorstar-pen-unable-to-copy-file-matcher.js';
+import EnhancedEtutorstarPenWarrantyMatcher from './enhanced-etutorstar-pen-warranty-matcher.js';
+import EnhancedEtutorstarPenPurchaseMatcher from './enhanced-etutorstar-pen-purchase-matcher.js';
+import EnhancedET901PenPurchaseMatcher from './enhanced-et-901-pen-purchase-matcher.js';
 
 // Load environment variables
 dotenv.config();
@@ -176,6 +201,34 @@ const enhancedAssignmentReattemptMatcher = new EnhancedAssignmentReattemptMatche
 // Initialize Enhanced Homework Deletion Matcher
 const enhancedHomeworkDeletionMatcher = new EnhancedHomeworkDeletionMatcher();
 
+// Initialize Enhanced Homework Submission Matcher
+const enhancedHomeworkSubmissionMatcher = new EnhancedHomeworkSubmissionMatcher();
+
+// Initialize Enhanced Etutorstar Audio Download Matcher
+const enhancedEtutorstarAudioDownloadMatcher = new EnhancedEtutorstarAudioDownloadMatcher();
+
+// Initialize Enhanced Etutorstar Pen Shutdown Matcher
+const enhancedEtutorstarPenShutdownMatcher = new EnhancedEtutorstarPenShutdownMatcher();
+
+// Initialize Enhanced Etutorstar Pen Non-Reactive Matcher
+const enhancedEtutorstarPenNonReactiveMatcher = new EnhancedEtutorstarPenNonReactiveMatcher();
+
+// Initialize Enhanced Etutorstar Pen Cannot Power On Matcher (MUST run before cannot record matcher)
+const enhancedEtutorstarPenCannotPowerOnMatcher = new EnhancedEtutorstarPenCannotPowerOnMatcher();
+
+// Initialize Enhanced Etutorstar Pen Cannot Record Matcher
+const enhancedEtutorstarPenCannotRecordMatcher = new EnhancedEtutorstarPenCannotRecordMatcher();
+
+// Initialize Enhanced Etutorstar Pen Unable to Copy File Matcher (MUST run before audio download matcher)
+const enhancedEtutorstarPenUnableToCopyFileMatcher = new EnhancedEtutorstarPenUnableToCopyFileMatcher();
+
+// Initialize Enhanced Etutorstar Pen Warranty Matcher (MUST run early to prevent false matches)
+const enhancedEtutorstarPenWarrantyMatcher = new EnhancedEtutorstarPenWarrantyMatcher();
+
+// Initialize Enhanced Etutorstar Pen Purchase Matcher (MUST run early to catch buy intents)
+const enhancedEtutorstarPenPurchaseMatcher = new EnhancedEtutorstarPenPurchaseMatcher();
+const enhancedET901PenPurchaseMatcher = new EnhancedET901PenPurchaseMatcher();
+
 // Initialize Enhanced Teacher Review & Feedback Matcher
 const enhancedTeacherReviewFeedbackMatcher = new EnhancedTeacherReviewFeedbackMatcher();
 
@@ -218,6 +271,39 @@ const enhancedHomeSubscriptionMatcher = new EnhancedHomeSubscriptionMatcher();
 // Initialize Enhanced Subscribe Account Matcher
 const enhancedSubscribeAccountMatcher = new EnhancedSubscribeAccountMatcher();
 
+// Initialize Enhanced Subscription Payment Matcher
+const enhancedSubscriptionPaymentMatcher = new EnhancedSubscriptionPaymentMatcher();
+
+// Initialize Enhanced Magazine Subscription Matcher
+const enhancedMagazineSubscriptionMatcher = new EnhancedMagazineSubscriptionMatcher();
+
+// Initialize Enhanced Magazine Delivery Frequency Matcher
+const enhancedMagazineDeliveryFrequencyMatcher = new EnhancedMagazineDeliveryFrequencyMatcher();
+
+// Initialize Enhanced Etutorlearning App Matcher (MUST run BEFORE online learning subscription matcher)
+const enhancedEtutorlearningAppMatcher = new EnhancedEtutorlearningAppMatcher();
+
+// Initialize Enhanced Online Learning Program Subscription Matcher
+const enhancedOnlineLearningSubscriptionMatcher = new EnhancedOnlineLearningSubscriptionMatcher();
+
+// Initialize Enhanced Trial Version Matcher
+const enhancedTrialVersionMatcher = new EnhancedTrialVersionMatcher();
+
+// Initialize Enhanced Essay Submission Matcher
+const enhancedEssaySubmissionMatcher = new EnhancedEssaySubmissionMatcher();
+
+// Initialize Enhanced Name and School Submission Matcher
+const enhancedNameSchoolSubmissionMatcher = new EnhancedNameSchoolSubmissionMatcher();
+
+// DISABLED: Initialize Enhanced Word/Length Limit Matcher (removed due to false positives)
+// const enhancedWordLengthLimitMatcher = new EnhancedWordLengthLimitMatcher();
+
+// Initialize Enhanced Reward Published Submissions Matcher
+const enhancedRewardPublishedSubmissionsMatcher = new EnhancedRewardPublishedSubmissionsMatcher();
+
+// Initialize Enhanced Publishing Selection Matcher
+const enhancedPublishingSelectionMatcher = new EnhancedPublishingSelectionMatcher();
+
 // Initialize Enhanced Free to Use Matcher
 const enhancedFreeToUseMatcher = new EnhancedFreeToUseMatcher();
 
@@ -226,6 +312,15 @@ const enhancedGetPasswordEmailMatcher = new EnhancedGetPasswordEmailMatcher();
 
 // Initialize Enhanced Account Payment Activation Matcher
 const enhancedAccountPaymentActivationMatcher = new EnhancedAccountPaymentActivationMatcher();
+
+// Initialize Enhanced Payment Order Delivery Matcher
+const enhancedPaymentOrderDeliveryMatcher = new EnhancedPaymentOrderDeliveryMatcher();
+
+// Initialize Enhanced Shipping Address Change Matcher
+const enhancedShippingAddressChangeMatcher = new EnhancedShippingAddressChangeMatcher();
+
+// Initialize Enhanced Password Expired Matcher (runs BEFORE account expired matcher)
+const enhancedPasswordExpiredMatcher = new EnhancedPasswordExpiredMatcher();
 
 // Initialize Enhanced Account Expired/Not Active Matcher
 const enhancedAccountExpiredMatcher = new EnhancedAccountExpiredMatcher();
@@ -241,6 +336,9 @@ const enhancedMultipleUsersAccountMatcher = new EnhancedMultipleUsersAccountMatc
 
 // Initialize Enhanced Multiple Devices Matcher
 const enhancedMultipleDevicesMatcher = new EnhancedMultipleDevicesMatcher();
+
+// Initialize Enhanced New Device Login Matcher
+const enhancedNewDeviceLoginMatcher = new EnhancedNewDeviceLoginMatcher();
 
 // Initialize Enhanced Student Progress Tracking Matcher
 const enhancedStudentProgressTrackingMatcher = new EnhancedStudentProgressTrackingMatcher();
@@ -728,7 +826,7 @@ function correctQuery(query, spellcheck) {
     'asap', 'fyi', 'btw', 'imo', 'tbh', 'idk', 'dont', 'cant', 'wont', 'isnt', 'arent',
     'havent', 'hasnt', 'didnt', 'doesnt', 'wasnt', 'werent', 'hadnt', 'wouldnt',
     'couldnt', 'shouldnt', 'acc', 'acct', 'act', 'actv', 'pay', 'paid', 'pmt',
-    'sub', 'subs', 'pwd', 'pass', 'moe', 'syllabus', 'curriculum', 'ezhishi', 'chinese',
+    'sub', 'subs', 'pwd', 'pw', 'pass', 'moe', 'syllabus', 'curriculum', 'ezhishi', 'chinese',
     'mandarin', 'cantonese', 'singapore', 'primary', 'secondary', 'school', 'education',
     'learning', 'teaching', 'student', 'teacher', 'parent', 'account', 'login', 'password',
     'username', 'email', 'mobile', 'app', 'website', 'online', 'digital', 'platform'
@@ -852,6 +950,7 @@ function expandAbbreviations(text) {
     'login': 'login',
     'log': 'login',
     'pwd': 'password',
+    'pw': 'password',
     'pass': 'password'
   };
 
@@ -920,7 +1019,7 @@ class ConversationContext {
   extractTopics(text) {
     const topics = new Set();
     const topicKeywords = {
-      password: ['password', 'pwd', 'passcode', 'reset', 'forgot', '密码', '忘记密码'],
+      password: ['password', 'pass word', 'pwd', 'pw', 'passcode', 'reset', 'forgot', '密码', '忘记密码'],
       login: ['login', 'log in', 'signin', 'sign in', 'access', '登录', '登入'],
       account: ['account', 'profile', 'user', '账号', '账户'],
       activation: ['activate', 'activation', 'activated', '激活'],
@@ -1023,6 +1122,18 @@ function hasSecurityQuestionIntent(text = '') {
   return /(security question|security questions|secret question|密保|安全问题)/i.test(text);
 }
 
+const PASSWORD_LIKE_REGEX = /(pass\s*-?\s*word|password|passcode|pwd\b|pw\b|密碼|密码)/i;
+const PASSWORD_RESET_TERMS_REGEX = /(forgot|forgotten|forget|lost|can't remember|cant remember|cannot remember|reset|rpset|change|update|recover|retrieve|重置|重设|重設|忘记|忘記|丢失|修改|更改|找回)/i;
+
+function hasPasswordLikeTerm(text = '') {
+  return PASSWORD_LIKE_REGEX.test((text || '').toLowerCase());
+}
+
+function hasPasswordResetIntent(text = '') {
+  const normalized = (text || '').toLowerCase();
+  return hasPasswordLikeTerm(normalized) && PASSWORD_RESET_TERMS_REGEX.test(normalized);
+}
+
 /**
  * Detect if a query is irrelevant, inappropriate, or doesn't contain any meaningful eZhishi-related content
  * Returns true if the query should be treated as fallback (irrelevant)
@@ -1035,6 +1146,14 @@ function isIrrelevantQuery(query = '') {
   const trimmedQuery = query.trim();
   if (trimmedQuery.length === 0) {
     return true;
+  }
+
+  // ✅ EXCEPTION: Don't mark greetings and thanks as irrelevant
+  const normalizedQuery = trimmedQuery.toLowerCase();
+  const isGreeting = /^(hello|hi|你好|您好|hey|哈喽|嗨)$/i.test(normalizedQuery);
+  const isThanks = /(\b(thank|thanks|thank you|thx|tq)\b)/.test(normalizedQuery) || /谢谢|多谢|感谢/.test(trimmedQuery);
+  if (isGreeting || isThanks) {
+    return false; // Greetings and thanks are not irrelevant
   }
 
   // Check for Chinese profanity or inappropriate content
@@ -1110,7 +1229,14 @@ function isIrrelevantQuery(query = '') {
     /视频|video/i,
     /技术|technical/i,
     /错误|error|mistake/i,
-    /联系|contact|support|客服/i
+    /联系|contact|support|客服|真人|人工/i,
+    /试用|trial|try|test|sample|demo/i,
+    /试试|体验|看看/i,
+    /刊物/,
+    /杂志|magazine/i,
+    /配送|delivery|delivered/i,
+    /多久|how often|frequency/i,
+    /科学|数学|young scientist|smart mathematicians|happy dragon/i
   ];
 
   // If query is in Chinese but doesn't contain any eZhishi keywords, it might be irrelevant
@@ -1539,8 +1665,10 @@ app.post('/chat', async (req, res) => {
     try {
       const qLower = userQ.toLowerCase();
 
+      const isPasswordQuery = hasPasswordLikeTerm(qLower);
+
       const isEnglishPasswordReset =
-        qLower.includes('password') &&
+        isPasswordQuery &&
         (qLower.includes('forgot') ||
           qLower.includes('lost') ||
           qLower.includes("can't remember") ||
@@ -1549,7 +1677,7 @@ app.post('/chat', async (req, res) => {
           qLower.includes('reset'));
 
       const isChinesePasswordReset =
-        qLower.includes('密码') &&
+        isPasswordQuery &&
         (qLower.includes('忘记') ||
           qLower.includes('忘記') ||
           qLower.includes('丢失') ||
@@ -1568,7 +1696,7 @@ app.post('/chat', async (req, res) => {
           qLower.includes('没有收到') ||
           qLower.includes('沒收到'));
 
-      if ((isEnglishPasswordReset || isChinesePasswordReset) && !isEmailDeliveryIssue) {
+      if ((isPasswordQuery || isEnglishPasswordReset || isChinesePasswordReset) && !isEmailDeliveryIssue) {
         console.log(`🎯 /chat override: Password reset intent detected for: "${userQ}"`);
 
         const passwordFaq =
@@ -1830,10 +1958,8 @@ function correctText(text) {
 // 密码重置意图检测（支持拼写错误和变体）
 function detectPasswordResetIntent(text) {
   const ni = text.toLowerCase();
-  const passwordTerms = ["password", "pwd", "pass", "pasword"];
-  const resetTerms = ["reset", "forgot", "change", "recover", "rpset"];
-  const hasPassword = passwordTerms.some(term => ni.includes(term));
-  const hasReset = resetTerms.some(term => ni.includes(term));
+  const hasPassword = hasPasswordLikeTerm(ni) || ni.includes('pasword') || /\bpass\b/i.test(ni);
+  const hasReset = PASSWORD_RESET_TERMS_REGEX.test(ni);
   return hasPassword && hasReset;
 }
 
@@ -1877,7 +2003,7 @@ function ruleBasedAnswer(query) {
 // ---- TOPIC CHANGE HELPER ----
 function detectTopicChange(prevQuery, currentQuery) {
   const topics = {
-    password: ['password', 'pwd', 'passcode', 'reset', 'forgot', '密码', '忘记密码'],
+    password: ['password', 'pass word', 'pwd', 'pw', 'passcode', 'reset', 'forgot', '密码', '忘记密码'],
     login: ['login', 'log in', 'signin', 'sign in', 'access', '登录', '登入'],
     loginId: ['login id', 'user id', 'username', 'login name', 'id', '登录账号', '用户账号'],
     activation: ['activate', 'activation', 'activated', '激活', '激活账号'],
@@ -1984,8 +2110,8 @@ app.post('/apiChat/search', async (req, res) => {
 
   try {
     console.log('🔍 About to call getFaqAnswerWithAI with:', query);
-    // Use the new AI-first search function
-    const result = await getFaqAnswerWithAI(query);
+    // Use the new AI-first search function with sessionId for conversation history
+    const result = await getFaqAnswerWithAI(query, sid);
     console.log('🔍 getFaqAnswerWithAI returned:', result ? {
       matchType: result.matchType,
       score: result.score,
@@ -2049,7 +2175,22 @@ app.post('/chat', async (req, res) => {
   const userQ = req.body.message || '';
   console.log('🔍 AI-first chat endpoint received:', userQ);
   
-  // 🚫 EARLY GUARD: Check for irrelevant/inappropriate queries FIRST
+  // ✅ EARLY GREETING DETECTION: Handle greetings before irrelevant query check
+  const normalizedInput = userQ.trim().toLowerCase();
+  const isGreeting = /^(hello|hi|你好|您好|hey|哈喽|嗨)$/i.test(normalizedInput);
+  const isThanks = /(\b(thank|thanks|thank you|thx|tq)\b)/.test(normalizedInput) || /谢谢|多谢|感谢/.test(userQ);
+  
+  if (isGreeting) {
+    console.log('🔍 Greeting detected at chat endpoint');
+    return res.json({ reply: 'Hello again! 😊 Just let me know what you need help with.' });
+  }
+  
+  if (isThanks) {
+    console.log('🔍 Thanks detected at chat endpoint');
+    return res.json({ reply: "You're welcome! Anything else I can help with?" });
+  }
+  
+  // 🚫 EARLY GUARD: Check for irrelevant/inappropriate queries AFTER greeting check
   if (isIrrelevantQuery(userQ)) {
     console.log('🚫 Irrelevant query detected at chat endpoint - returning fallback immediately');
     return res.json({ reply: FALLBACK_MESSAGE });
@@ -2138,7 +2279,7 @@ app.post('/chat', async (req, res) => {
     console.error('Error in handphone/tablet matcher (chat endpoint):', error);
   }
   
-  const result = sanitizeSecurityResult(userQ, await getFaqAnswerWithAI(userQ));
+  const result = sanitizeSecurityResult(userQ, await getFaqAnswerWithAI(userQ, sessionId));
   console.log('🔍 AI-first result (chat):', result ? { 
     matchType: result.matchType, 
     question: result.faq && result.faq.questionEn, 
@@ -2275,6 +2416,24 @@ app.get('/apiChat/faqs/:category', (req, res) => {
   const { category } = req.params;
   const categoryFaqs = faqs.filter(faq => faq.category === category);
   res.json({ faqs: categoryFaqs });
+});
+
+// Get common/featured FAQs for quick selection
+app.get('/apiChat/common-questions', (req, res) => {
+  // Select the three specified common questions
+  const commonQuestions = [
+    faqs.find(f => f.questionEn === 'I need help to login to Ezhishi.'),
+    faqs.find(f => f.questionEn === 'I forgot my password. How can I reset it?'),
+    faqs.find(f => f.questionEn === 'Can I talk to a customer service agent?')
+  ].filter(faq => faq !== undefined); // Remove any undefined entries
+  
+  res.json({ 
+    questions: commonQuestions.map(faq => ({
+      questionEn: faq.questionEn,
+      questionZh: faq.questionZh,
+      category: faq.category
+    }))
+  });
 });
 
 // Start chat session
@@ -2450,6 +2609,30 @@ app.get('/apiChat/sessions', async (req, res) => {
   } catch (error) {
     console.error('Error fetching sessions:', error);
     res.status(500).json({ error: 'Failed to fetch sessions' });
+  }
+});
+
+// Get chat history for a session (for customer profile page)
+app.get('/apiChat/chat/history/:sessionId', async (req, res) => {
+  try {
+    const { sessionId } = req.params;
+    
+    // Get chat messages for this session
+    const messages = await db.getChatHistory(sessionId);
+    
+    // Format messages for frontend (matching customer-profile.html expectations)
+    const formattedMessages = messages.map(msg => ({
+      message: msg.message,
+      message_type: msg.message_type,
+      timestamp: msg.timestamp
+    }));
+    
+    res.json({ 
+      history: formattedMessages || []
+    });
+  } catch (error) {
+    console.error('Error fetching chat history:', error);
+    res.status(500).json({ error: 'Failed to fetch chat history' });
   }
 });
 
@@ -2767,12 +2950,24 @@ async function getFaqResponse(message) {
 
 
 // Ultra-accurate AI-first search function with enhanced matching
-async function getFaqAnswerWithAI(userInput) {
+async function getFaqAnswerWithAI(userInput, sessionId = null) {
   console.log(`🔍 getFaqAnswerWithAI called with: "${userInput}"`);
   
   // Preprocess the query for better matching
   const processedQuery = preprocessQuery(userInput);
   console.log(`🔍 Preprocessed query: "${processedQuery}"`);
+  
+  // Get conversation history if sessionId is provided
+  let conversationHistory = [];
+  if (sessionId && sessionContexts[sessionId]) {
+    const context = sessionContexts[sessionId];
+    if (context.messages && Array.isArray(context.messages)) {
+      conversationHistory = context.messages.map(msg => ({
+        query: msg.query || msg.userQuery || '',
+        response: msg.response || msg.answer || ''
+      })).filter(msg => msg.query && msg.response);
+    }
+  }
   
   const fallbackResponse = {
     faq: {
@@ -2799,6 +2994,488 @@ async function getFaqAnswerWithAI(userInput) {
   }
 
   const trimmedInput = userInput.trim();
+
+  // 🚧 Ultra-direct password/login overrides to avoid any misrouting
+  try {
+    const getPasswordEmailFAQ = faqs.find(
+      f =>
+        f.questionEn === 'I used "Get Password" but didn\'t receive the password email. What should I do?' ||
+        f.questionZh === '我使用了"忘记密码"功能，但没有收到邮件，该怎么办？'
+    );
+    const forgotPasswordFAQ = faqs.find(
+      f =>
+        f.questionEn === 'I forgot my password. How can I reset it?' ||
+        f.questionZh === '我忘记了密码，如何重置？'
+    );
+    const loginIssueFAQ = faqs.find(
+      f =>
+        f.questionEn === "Why can't I log in to my account?" ||
+        f.questionZh === '为什么我无法登录我的账户？'
+    );
+
+    // "Get Password" email not received
+    const mentionsGetPassword = /get\s*password|忘记密码|忘記密碼/i.test(trimmedInput);
+    const mentionsNoEmail =
+      /did(n't| not)\s*(receive|get|see)|never\s*(got|received)|no\s+email|未收到|没有收到|沒收到|收不到|邮件.*没|邮件.*未/i.test(
+        trimmedInput
+      );
+    if (getPasswordEmailFAQ && mentionsGetPassword && mentionsNoEmail) {
+      console.log('🎯 Direct override → Get Password email not received FAQ');
+      return {
+        faq: getPasswordEmailFAQ,
+        score: 0.99,
+        similarity: 0.99,
+        matchType: 'direct_get_password_email_override'
+      };
+    }
+
+    // Forgot/reset password
+    if (forgotPasswordFAQ && hasPasswordResetIntent(trimmedInput)) {
+      console.log('🎯 Direct override → Forgot password FAQ');
+      return {
+        faq: forgotPasswordFAQ,
+        score: 0.99,
+        similarity: 0.99,
+        matchType: 'direct_forgot_password_override'
+      };
+    }
+
+    // Correct password but cannot log in
+    const mentionsCorrectPassword =
+      /enter(ed)? the password correctly|password.*correct|密码.*正确|密碼.*正確/i.test(trimmedInput);
+    const mentionsCannotLogin =
+      /(can't|cannot|cant|unable|无法|無法|不能).*(log.?in|login|sign.?in|登入|登录)/i.test(trimmedInput) ||
+      /(log.?in|login|sign.?in|登入|登录).*(fail|失败|失敗|error|不能|无法|無法)/i.test(trimmedInput);
+    if (loginIssueFAQ && mentionsCorrectPassword && mentionsCannotLogin) {
+      console.log('🎯 Direct override → Login issue (password correct) FAQ');
+      return {
+        faq: loginIssueFAQ,
+        score: 0.99,
+        similarity: 0.99,
+        matchType: 'direct_login_issue_override'
+      };
+    }
+  } catch (overrideErr) {
+    console.error('Direct password/login override error:', overrideErr);
+  }
+  
+  // 🔒 DIRECT OVERRIDE: Warranty queries - MUST run VERY EARLY to prevent false matches with magazine delivery
+  // Handles queries about Etutorstar Learning Pen warranty in EN & ZH
+  // CRITICAL: Simple keyword check first - if query has warranty term, it's almost certainly warranty
+  const hasWarrantyKeyword = /(保修|保固|warranty|guarantee)/i.test(trimmedInput);
+  const hasPenKeyword = /(点读笔|點讀筆|易笔通|易筆通|etutorstar.*pen|learning pen)/i.test(trimmedInput);
+  const hasPeriodKeyword = /(多久|多长时间|多長時間|多长|多長|期限|时间|時間|期间|期間|how long|period|duration)/.test(trimmedInput);
+  
+  // If query has warranty keyword + (pen keyword OR period keyword), it's warranty
+  if (hasWarrantyKeyword && (hasPenKeyword || hasPeriodKeyword || trimmedInput.length <= 15)) {
+    const warrantyFAQ = faqs.find(
+      f => f.questionEn === 'Does the Etutorstar Learning Pen come with a warranty? How long is the warranty period?'
+    );
+    if (warrantyFAQ) {
+      console.log(`🎯 Direct override (ULTRA EARLY) → Warranty FAQ for: "${userInput}" (keyword detection)`);
+      return {
+        faq: warrantyFAQ,
+        score: 0.99,
+        similarity: 0.99,
+        matchType: 'warranty_keyword_override_ultra_early'
+      };
+    }
+  }
+  
+  const warrantyPhrases = new Set([
+    // English exact phrases
+    'does the etutorstar learning pen come with a warranty? how long is the warranty period?',
+    'does the etutorstar learning pen come with warranty?',
+    'what is the warranty for etutorstar learning pen?',
+    'how long is the warranty for etutorstar learning pen?',
+    'is there a warranty for etutorstar learning pen?',
+    // Chinese exact phrases
+    '点读笔是否附带保修？保修多久？',
+    '点读笔是否附带保修？保修多久',
+    '点读笔有保修吗？',
+    '点读笔保修多久？',
+    '点读笔保修期多久？'
+  ]);
+
+  const warrantyPatternsEn = [
+    /(warranty|guarantee).*(etutorstar|learning pen|pen)/i,
+    /(etutorstar|learning pen|pen).*(warranty|guarantee)/i,
+    /(does|is|has|have).*(pen|etutorstar).*(warranty|guarantee)/i,
+    /(warranty|guarantee).*(period|duration|how long|length)/i,
+    /(how long|what is|what's).*(warranty|guarantee).*(pen|etutorstar)/i
+  ];
+
+  const warrantyPatternsZh = [
+    // Pattern: warranty term + pen term (any order)
+    /(保修|保固).*(点读笔|點讀筆|易笔通|易筆通|笔|筆)/,
+    /(点读笔|點讀筆|易笔通|易筆通|笔|筆).*(保修|保固)/,
+    // Pattern: question + warranty (with or without pen)
+    /(是否|有没有|有沒有|有|包含|附带|附帶|带|帶).*(保修|保固)/,
+    /(点读笔|點讀筆|易笔通|易筆通|笔|筆).*(是否|有没有|有沒有|有|包含|附带|附帶|带|帶).*(保修|保固)/,
+    // CRITICAL: warranty + period term (this catches "保修多久" even without pen)
+    /(保修|保固).*(多久|多长时间|多長時間|多长|多長|期限|时间|時間|期间|期間)/,
+    // CRITICAL: pen + warranty + period (catches "点读笔保修多久")
+    /(点读笔|點讀筆|易笔通|易筆通|笔|筆).*(保修|保固).*(多久|多长时间|多長時間|多长|多長|期限|时间|時間|期间|期間)/,
+    // Pattern: warranty + info/details
+    /(保修|保固).*(信息|详情|詳情|内容|內容)/,
+    /(点读笔|點讀筆|易笔通|易筆通|笔|筆).*(保修|保固).*(信息|详情|詳情|内容|內容)/,
+    // Pattern: warranty period queries
+    /(保修|保固)(期|时间|時間)?(多久|多长|多長|是多久|是多少)/,
+    /(点读笔|點讀筆|易笔通|易筆通|笔|筆).*(保修|保固)(期|时间|時間)?(多久|多长|多長|是多久|是多少)/,
+    // Pattern: standalone warranty terms (very short queries)
+    /^(保修|保固)(期|时间|時間)?$/,
+    /^(保修|保固)(期|时间|時間)?/,
+    // CRITICAL: Any query containing both warranty term AND period term (catches "保修多久" without pen)
+    /.*(保修|保固).*(多久|多长时间|多長時間|多长|多長).*/,
+    // CRITICAL: Any query with pen + warranty (catches "点读笔保修", "点读笔的保修")
+    /.*(点读笔|點讀筆|易笔通|易筆通|笔|筆).*(保修|保固).*/
+  ];
+
+  const normalizedWarrantyInput = trimmedInput.toLowerCase().replace(/[。，！？]/g, '').trim();
+  const normalizedWarrantyInputNoPunct = trimmedInput.replace(/[。，！？]/g, '').trim();
+
+  const warrantyMatch = (() => {
+    // Check exact phrases (case-insensitive for English, exact for Chinese)
+    const lowerInput = trimmedInput.toLowerCase();
+    if (warrantyPhrases.has(lowerInput) ||
+        warrantyPhrases.has(normalizedWarrantyInput.toLowerCase()) ||
+        warrantyPhrases.has(normalizedWarrantyInputNoPunct) ||
+        warrantyPhrases.has(trimmedInput)) {
+      return { matched: true, reason: 'exact phrase match' };
+    }
+    // Check English patterns
+    if (warrantyPatternsEn.some(p => p.test(trimmedInput))) {
+      return { matched: true, reason: 'English pattern match' };
+    }
+    // Check Chinese patterns - test both original and normalized versions
+    if (warrantyPatternsZh.some(p => p.test(trimmedInput)) ||
+        warrantyPatternsZh.some(p => p.test(normalizedWarrantyInputNoPunct)) ||
+        warrantyPatternsZh.some(p => p.test(trimmedInput.replace(/[？?。，！]/g, '')))) {
+      return { matched: true, reason: 'Chinese pattern match' };
+    }
+    // CRITICAL: Additional check - if query contains warranty term and period term, it's warranty
+    const hasWarrantyTermZh = /(保修|保固)/.test(trimmedInput);
+    const hasPeriodTermZh = /(多久|多长时间|多長時間|多长|多長|期限|时间|時間|期间|期間|是多久|是多少)/.test(trimmedInput);
+    const hasPenTermZh = /(点读笔|點讀筆|易笔通|易筆通|笔|筆)/.test(trimmedInput);
+    if (hasWarrantyTermZh && (hasPeriodTermZh || hasPenTermZh)) {
+      return { matched: true, reason: 'warranty keyword detection' };
+    }
+    return { matched: false };
+  })();
+
+  if (warrantyMatch.matched) {
+    const warrantyFAQ = faqs.find(
+      f => f.questionEn === 'Does the Etutorstar Learning Pen come with a warranty? How long is the warranty period?'
+    );
+    if (warrantyFAQ) {
+      console.log(
+        `🎯 Direct override (EARLY) → Warranty FAQ for: "${userInput}" (${warrantyMatch.reason})`
+      );
+      return {
+        faq: warrantyFAQ,
+        score: 0.99,
+        similarity: 0.99,
+        matchType: 'warranty_direct_override_early'
+      };
+    }
+  }
+  
+  // Generate query variations early for better matching before trying matchers
+  // This ensures variations are tried in semantic/basic search before falling back to matchers
+  const baseVariations = [
+    userInput,
+    processedQuery,
+    global.spellcheck && global.correctQuery ? global.correctQuery(userInput, global.spellcheck) : userInput
+  ].filter(Boolean);
+  
+  const questionVariations = generateQuestionVariations(userInput);
+  const queryVariations = [...new Set([...baseVariations, ...questionVariations])];
+  console.log(`🔍 Generated ${queryVariations.length} query variations for better matching`);
+
+  // 🔒 DIRECT OVERRIDE: Missing this month's book/magazine delivery (non-payment)
+  // Handles queries like "we did not receive this month book/magazine" in EN & ZH
+  const missingMonthlyDeliveryPhrases = new Set([
+    'we did not receive this month book. can you please check ?',
+    'we did not receive this month book. Can you please check ?',
+    '我们还没有收到本月的杂志。你可以帮忙查一下吗？',
+    '我们还没有收到本月的杂志。你可以帮忙查一下吗',
+    '我们还没有收到本月的书本，可以帮忙查一下吗？',
+    '本月的杂志还没送到，请帮忙查一下。',
+    '本月的书本还没送到，请帮忙查一下。'
+  ]);
+
+  const missingMonthlyDeliveryPatternsEn = [
+    /(didn['’]?t|did not|have not|haven't|not|never).*(receive|get|arrive|delivery|delivered|come|reach).*(this|current)\s*month(?:'|’)?s?/i,
+    /(missing|no delivery|no package|never arrived|never came).*(book|magazine|issue|copy)/i,
+    /(this|current)\s*month(?:'|’)?s?.*(book|magazine|issue|copy).*(not received|not receive|no delivery|missing|never arrived|never came)/i,
+    /(didn['’]?t|did not|not).*(receive|get).*(latest|this)\s*(issue|copy)/i,
+    /(has not|hasn't|not|didn['’]?t|did not).*(arrived|arrive|delivered|deliver|show up).*(book|magazine|issue|copy|package)/i,
+    /(monthly\s*(book|magazine)).*(didn['’]?t|did not|not|has not|hasn't).*(arrive|come|deliver|reach|show up|received|receive)/i,
+    /(book|magazine|issue|copy).*(for\s*this\s*month|this\s*month(?:'|’)?s?)/i,
+    /(magazine|book).*(for|of)\s*this\s*month.*(not|didn['’]?t|did not|has not|hasn't).*(arrive|come|deliver|reach|received|receive|show up)/i,
+    /(this|current)\s*month(?:'|’)?s?.*(book|magazine|issue|copy).*(has not|hasn't|not|didn['’]?t|did not).*(arrived|arrive|delivered|delivery|come|reach|show up|received|receive)/i
+  ];
+
+  const missingMonthlyDeliveryPatternsZh = [
+    /(本月|这个月|本期|这期).*(还没收到|没有收到|未收到|没收到|未送达|没送到|没寄到|未寄到|没送来|未送来)/,
+    /(还没|没有|未|没).*(收到|送到|寄到).*(本月|这个月|本期|这期).*(书|杂志|刊物|期刊|书本|书籍)/,
+    /(缺少|缺了|没有收到|没收到).*(本月|这个月|本期|这期).*(书|杂志|刊物|期刊|书本|书籍)/,
+    /(本月|这个月|本期|这期).*(书|杂志|刊物|期刊|书本|书籍).*(没到|未到|没送达|未送达)/,
+    /(本月|这个月|本期|这期).*(刊物|杂志|书本|书|书籍).*(没收到|未收到|没送到|未送到|没送达|未送达|未寄到|没寄到)/,
+    /(刊物|杂志|书本|书|书籍).*(没收到|未收到|没送到|未送到|没送达|未送达|未寄到|没寄到).*(本月|这个月|本期|这期)/,
+    /(没收到|未收到|没有收到).*(本月|这个月|本期|这期).*(刊物|杂志|书本|书|书籍)/,
+    /(本月|这个月|本期|这期).*(刊物|杂志|书本|书|书籍).*(没有送到|没送到|未送到|没有收到|没收到|未收到|没送达|未送达)/
+  ];
+
+  const normalizedMonthlyInput = userInput.replace(/[’]/g, "'");
+
+  const missingMonthlyDeliveryMatch = (() => {
+    if (missingMonthlyDeliveryPhrases.has(trimmedInput)) {
+      return { matched: true, reason: 'exact phrase match' };
+    }
+    if (
+      missingMonthlyDeliveryPatternsEn.some(p => p.test(normalizedMonthlyInput)) ||
+      missingMonthlyDeliveryPatternsZh.some(p => p.test(trimmedInput))
+    ) {
+      return { matched: true, reason: 'pattern match' };
+    }
+    return { matched: false };
+  })();
+
+  if (missingMonthlyDeliveryMatch.matched) {
+    const missingMonthlyDeliveryFAQ = faqs.find(
+      f => f.questionEn === 'we did not receive this month book. Can you please check ?'
+    );
+    if (missingMonthlyDeliveryFAQ) {
+      console.log(
+        `🎯 Direct override (EARLY) → Missing Monthly Delivery FAQ for: "${userInput}" (${missingMonthlyDeliveryMatch.reason})`
+      );
+      return {
+        faq: missingMonthlyDeliveryFAQ,
+        score: 0.99,
+        similarity: 0.99,
+        matchType: 'missing_monthly_delivery_direct_override_early'
+      };
+    }
+  }
+
+  // 🔒 DIRECT OVERRIDE: Duplicate Orders Refund queries - MUST run BEFORE general refund check
+  // Handles queries like "Could you please arrange a refund for the duplicate orders?", "I have duplicate orders, can you refund?"
+  const duplicateOrdersRefundPhrases = new Set([
+    'could you please arrange a refund for the duplicate orders?',
+    'can you please arrange a refund for the duplicate orders?',
+    '我这边发现有重复的订单，请问可以退款吗？',
+    '我这边发现有重复的订单，请问可以退款吗'
+  ]);
+
+  const duplicateOrdersRefundPatternsEn = [
+    /\b(duplicate|duplicated|two identical|same order|ordered twice|placed twice|accidentally.*order|mistake.*order).*(order|orders).*(refund|refunded|can.*refund|could.*refund|please.*refund|arrange.*refund)/i,
+    /\b(refund|refunded|can.*refund|could.*refund|please.*refund|arrange.*refund).*(duplicate|duplicated|two identical|same order|ordered twice|placed twice|accidentally.*order|mistake.*order).*(order|orders)/i,
+    /\b(duplicate|duplicated|two identical|same order|ordered twice|placed twice|accidentally.*order|mistake.*order).*(order|orders).*(can|could|please).*(refund|arrange)/i,
+    /\b(can|could|please).*(arrange|refund).*(duplicate|duplicated|two identical|same order|ordered twice|placed twice|accidentally.*order|mistake.*order).*(order|orders)/i,
+    /\b(i|i have|i found|there are).*(duplicate|duplicated|two identical|same order|ordered twice|placed twice|accidentally.*order|mistake.*order).*(order|orders)/i,
+    /\b(duplicate|duplicated).*(order|orders)/i
+  ];
+
+  const duplicateOrdersRefundPatternsZh = [
+    /(重复|重复的|重复订单|重复下单|误重复|不小心重复).*(订单|单).*(退款|退款吗|可以退款|能退款|请退款|需要退款|想要退款)/,
+    /(退款|退款吗|可以退款|能退款|请退款|需要退款|想要退款).*(重复|重复的|重复订单|重复下单|误重复|不小心重复).*(订单|单)/,
+    /(我|我这边|我发现|有).*(重复|重复的|重复订单|重复下单|误重复|不小心重复).*(订单|单)/,
+    /(重复|重复的|重复订单|重复下单|误重复|不小心重复).*(订单|单).*(请问|可以|能|请|需要|想要)/,
+    /(重复|重复的|重复订单|重复下单|误重复|不小心重复).*(订单|单)/
+  ];
+
+  const normalizedDuplicateInput = trimmedInput.toLowerCase().replace(/[。，！？]/g, '').trim();
+  const normalizedDuplicateInputNoPunct = trimmedInput.replace(/[。，！？]/g, '').trim();
+
+  const duplicateOrdersRefundMatch = (() => {
+    // Check exact phrases
+    if (duplicateOrdersRefundPhrases.has(trimmedInput.toLowerCase()) ||
+        duplicateOrdersRefundPhrases.has(normalizedDuplicateInput) ||
+        duplicateOrdersRefundPhrases.has(normalizedDuplicateInputNoPunct)) {
+      return { matched: true, reason: 'exact phrase match' };
+    }
+    // Check English patterns
+    if (duplicateOrdersRefundPatternsEn.some(p => p.test(trimmedInput))) {
+      return { matched: true, reason: 'English pattern match' };
+    }
+    // Check Chinese patterns
+    if (duplicateOrdersRefundPatternsZh.some(p => p.test(trimmedInput)) ||
+        duplicateOrdersRefundPatternsZh.some(p => p.test(normalizedDuplicateInputNoPunct))) {
+      return { matched: true, reason: 'Chinese pattern match' };
+    }
+    return { matched: false };
+  })();
+
+  if (duplicateOrdersRefundMatch.matched) {
+    const duplicateOrdersRefundFAQ = faqs.find(
+      f => f.questionEn === 'Could you please arrange a refund for the duplicate orders?'
+    );
+    if (duplicateOrdersRefundFAQ) {
+      console.log(
+        `🎯 Direct override (EARLY) → Duplicate Orders Refund FAQ for: "${userInput}" (${duplicateOrdersRefundMatch.reason})`
+      );
+      return {
+        faq: duplicateOrdersRefundFAQ,
+        score: 0.99,
+        similarity: 0.99,
+        matchType: 'duplicate_orders_refund_direct_override_early'
+      };
+    }
+  }
+
+  // 🔒 DIRECT OVERRIDE: Refund queries - MUST run BEFORE irrelevant query check
+  // Handles queries like "I want to refund", "I need a refund", "我要退款" in EN & ZH
+  const refundPhrases = new Set([
+    // English exact phrases
+    'i want to refund.',
+    'i want to refund',
+    'i want a refund',
+    'i need a refund',
+    'i would like a refund',
+    'can i get a refund?',
+    'can i have a refund?',
+    'how can i get a refund?',
+    'how do i get a refund?',
+    'i want to get a refund',
+    'i need to get a refund',
+    'i would like to get a refund',
+    'please refund my money',
+    'please give me a refund',
+    'i want my money back',
+    'i need my money back',
+    'can you refund me?',
+    'can you give me a refund?',
+    'i want to request a refund',
+    'i need to request a refund',
+    'i would like to request a refund',
+    'how to get a refund?',
+    'how to request a refund?',
+    'i want refund',
+    'i need refund',
+    'refund please',
+    'i want to cancel and get a refund',
+    'i want to cancel my order and get a refund',
+    'can i cancel and get a refund?',
+    'i want to return and get a refund',
+    'i need to return this and get a refund',
+    'i want my refund',
+    'i need my refund',
+    'please process my refund',
+    'please help me with a refund',
+    'i want to apply for a refund',
+    'i need to apply for a refund',
+    // Chinese exact phrases
+    '我要退款。',
+    '我要退款',
+    '我想退款',
+    '我需要退款',
+    '可以退款吗？',
+    '能退款吗？',
+    '如何退款？',
+    '怎样退款？',
+    '我要申请退款',
+    '我想申请退款',
+    '我需要申请退款',
+    '请帮我退款',
+    '请给我退款',
+    '我要退钱',
+    '我想退钱',
+    '我需要退钱',
+    '可以退钱吗？',
+    '能退钱吗？',
+    '如何退钱？',
+    '怎样退钱？',
+    '我要退回我的钱',
+    '我想退回我的钱',
+    '我需要退回我的钱',
+    '请退款',
+    '退款',
+    '我要取消并退款',
+    '我想取消并退款',
+    '可以取消并退款吗？',
+    '我要退货退款',
+    '我想退货退款',
+    '我需要退货退款',
+    '我要办理退款',
+    '我想办理退款',
+    '我需要办理退款',
+    '请处理我的退款',
+    '请协助我退款'
+  ]);
+
+  const refundPatternsEn = [
+    /\b(want|need|would like|wanna|gonna).*(refund|money back)/i,
+    /\b(can|could|may)\s+(i|you).*(get|have|give|provide).*refund/i,
+    /\b(how|what).*(to|do|can).*(get|have|request|apply).*refund/i,
+    /\bplease.*refund/i,
+    /\brefund.*please/i,
+    /\b(want|need).*refund/i,
+    /\b(want|need).*money.*back/i,
+    /\b(want|need).*my.*refund/i,
+    /\b(cancel|return).*and.*(get|have).*refund/i,
+    /\brefund.*(request|apply|process)/i,
+    /\b(request|apply|process).*refund/i,
+    /\brefund\b/i
+  ];
+
+  const refundPatternsZh = [
+    /(我要|我想|我需要|请).*退款/,
+    /(可以|能).*退款/,
+    /(如何|怎样).*退款/,
+    /退款/,
+    /(我要|我想|我需要).*退钱/,
+    /(可以|能).*退钱/,
+    /(如何|怎样).*退钱/,
+    /(我要|我想|我需要).*退回.*钱/,
+    /(我要|我想|我需要).*申请.*退款/,
+    /(我要|我想|我需要).*办理.*退款/,
+    /(取消|退货).*退款/,
+    /请.*退款/,
+    /请.*退钱/
+  ];
+
+  // Normalize input for matching (lowercase, remove punctuation)
+  const normalizedRefundInput = trimmedInput.toLowerCase().replace(/[。，！？]/g, '').trim();
+  const normalizedRefundInputNoPunct = trimmedInput.replace(/[。，！？]/g, '').trim();
+
+  const refundMatch = (() => {
+    // Check exact phrases (case-insensitive for English, with and without punctuation)
+    if (refundPhrases.has(trimmedInput) || 
+        refundPhrases.has(normalizedRefundInput) ||
+        refundPhrases.has(trimmedInput.toLowerCase()) ||
+        refundPhrases.has(normalizedRefundInputNoPunct) ||
+        refundPhrases.has(normalizedRefundInputNoPunct.toLowerCase())) {
+      return { matched: true, reason: 'exact phrase match' };
+    }
+    // Check English patterns (case-insensitive)
+    if (refundPatternsEn.some(p => p.test(trimmedInput))) {
+      return { matched: true, reason: 'English pattern match' };
+    }
+    // Check Chinese patterns (with and without punctuation)
+    if (refundPatternsZh.some(p => p.test(trimmedInput)) ||
+        refundPatternsZh.some(p => p.test(normalizedRefundInputNoPunct))) {
+      return { matched: true, reason: 'Chinese pattern match' };
+    }
+    return { matched: false };
+  })();
+
+  if (refundMatch.matched) {
+    const refundFAQ = faqs.find(
+      f => f.questionEn === 'I want to refund.'
+    );
+    if (refundFAQ) {
+      console.log(
+        `🎯 Direct override (EARLY) → Refund FAQ for: "${userInput}" (${refundMatch.reason})`
+      );
+      return {
+        faq: refundFAQ,
+        score: 0.99,
+        similarity: 0.99,
+        matchType: 'refund_direct_override_early'
+      };
+    }
+  }
 
   // 🔒 ABSOLUTE DIRECT OVERRIDE: "When will I receive my eZhishi reward?" - MUST run BEFORE irrelevant query check
   // Critical phrasings for reward delivery queries (EN & ZH) - handle short queries that might be filtered as irrelevant
@@ -2895,10 +3572,601 @@ async function getFaqAnswerWithAI(userInput) {
     if (result) return result;
   }
 
+  // 🔒 ABSOLUTE DIRECT OVERRIDE: Reward/Gift for Published Submissions queries - MUST run BEFORE essay submission matcher
+  // Handles queries like "Is there a reward or gift for published submissions?" in EN & ZH
+  try {
+    const rewardPublishedSubmissionsMatch = enhancedRewardPublishedSubmissionsMatcher.match(userInput, faqs);
+    if (rewardPublishedSubmissionsMatch &&
+        rewardPublishedSubmissionsMatch.matched &&
+        rewardPublishedSubmissionsMatch.confidence >= 0.15) {
+      console.log(`✅ Enhanced Reward Published Submissions match found (EARLY) (score: ${rewardPublishedSubmissionsMatch.score}, confidence: ${(rewardPublishedSubmissionsMatch.confidence * 100).toFixed(1)}%)`);
+      const rewardPublishedSubmissionsFAQ = faqs.find(
+        f => f.questionEn === 'Is there a reward or gift for published submissions?' ||
+             f.questionZh === '有没有稿费？会送礼物吗？'
+      );
+      if (rewardPublishedSubmissionsFAQ) {
+        return {
+          faq: rewardPublishedSubmissionsFAQ,
+          score: rewardPublishedSubmissionsMatch.confidence,
+          similarity: rewardPublishedSubmissionsMatch.confidence,
+          matchType: 'reward_published_submissions_direct_override_early',
+          reason: 'Enhanced reward published submissions matcher (early override)'
+        };
+      }
+    }
+  } catch (error) {
+    console.error('❌ Error in enhanced Reward Published Submissions matcher (early):', error);
+  }
+
+  // 🔒 ABSOLUTE DIRECT OVERRIDE: Homework Submission queries - MUST run BEFORE publishing selection matcher
+  // Handles simple queries like "How to submit my homework?" in EN & ZH
+  // This prevents homework submission queries from matching publishing selection, essay submission or other FAQs
+  try {
+    const homeworkSubmissionMatch = enhancedHomeworkSubmissionMatcher.match(userInput, faqs);
+    if (homeworkSubmissionMatch &&
+        homeworkSubmissionMatch.matched &&
+        homeworkSubmissionMatch.confidence >= 0.35) { // Lowered threshold to catch edge cases
+      console.log(`✅ Enhanced Homework Submission match found (EARLY) (score: ${homeworkSubmissionMatch.score}, confidence: ${(homeworkSubmissionMatch.confidence * 100).toFixed(1)}%)`);
+      const homeworkSubmissionFAQ = faqs.find(
+        f => f.questionEn === 'How to submit my homework?' || f.questionZh === '怎样提交作业呢？'
+      );
+      if (homeworkSubmissionFAQ) {
+        return {
+          faq: homeworkSubmissionFAQ,
+          score: homeworkSubmissionMatch.confidence,
+          similarity: homeworkSubmissionMatch.confidence,
+          matchType: 'homework_submission_direct_override_early',
+          reason: 'Enhanced homework submission matcher (early override)'
+        };
+      }
+    }
+  } catch (error) {
+    console.error('❌ Error in enhanced Homework Submission matcher (early):', error);
+  }
+
+  // 🔒 ABSOLUTE DIRECT OVERRIDE: Publishing Selection Notification queries - MUST run AFTER homework submission matcher, BEFORE essay submission matcher
+  // Handles queries like "When will I know if my work is selected for publishing?" in EN & ZH
+  try {
+    const publishingSelectionMatch = enhancedPublishingSelectionMatcher.match(userInput, faqs);
+    if (publishingSelectionMatch &&
+        publishingSelectionMatch.matched &&
+        publishingSelectionMatch.confidence >= 0.10) {
+      console.log(`✅ Enhanced Publishing Selection match found (EARLY) (score: ${publishingSelectionMatch.score}, confidence: ${(publishingSelectionMatch.confidence * 100).toFixed(1)}%)`);
+      const publishingSelectionFAQ = faqs.find(
+        f => f.questionEn === 'When will I know if my work is selected for publishing?' ||
+             f.questionZh === '什么时候会知道有没有被刊登？'
+      );
+      if (publishingSelectionFAQ) {
+        return {
+          faq: publishingSelectionFAQ,
+          score: publishingSelectionMatch.confidence,
+          similarity: publishingSelectionMatch.confidence,
+          matchType: 'publishing_selection_notification_direct_override_early',
+          reason: 'Enhanced publishing selection matcher (early override)'
+        };
+      }
+    }
+  } catch (error) {
+    console.error('❌ Error in enhanced Publishing Selection matcher (early):', error);
+  }
+
+  // 🔒 ABSOLUTE DIRECT OVERRIDE: Password Reset queries - MUST run BEFORE word/length limit matcher
+  // Handles queries like "forgot password", "I forgot my password" etc. in EN & ZH
+  // This prevents password reset queries from incorrectly matching word limit FAQ
+  // CRITICAL: Check for ANY password-related query, not just password reset
+  try {
+    const qLower = trimmedInput.toLowerCase();
+    // Check for ANY password-related query (password, pwd, passcode, 密码)
+    const isPasswordQuery = hasPasswordLikeTerm(qLower);
+    const isEnglishPasswordReset =
+      isPasswordQuery &&
+      (qLower.includes('forgot') ||
+        qLower.includes('forgotten') ||
+        qLower.includes('forget') ||
+        qLower.includes('lost') ||
+        qLower.includes("can't remember") ||
+        qLower.includes('cant remember') ||
+        qLower.includes('cannot remember') ||
+        qLower.includes('reset') ||
+        qLower.includes('change') ||
+        qLower.includes('update'));
+    const isChinesePasswordReset =
+      isPasswordQuery &&
+      (qLower.includes('忘记') ||
+        qLower.includes('忘記') ||
+        qLower.includes('丢失') ||
+        qLower.includes('記不住') ||
+        qLower.includes('重置') ||
+        qLower.includes('重设') ||
+        qLower.includes('重設') ||
+        qLower.includes('修改') ||
+        qLower.includes('更改'));
+    const isEmailDeliveryIssue =
+      /email|邮件/.test(qLower) &&
+      (qLower.includes("didn't receive") ||
+        qLower.includes('did not receive') ||
+        qLower.includes('未收到') ||
+        qLower.includes('没有收到') ||
+        qLower.includes('沒收到'));
+    // If it's ANY password query (even without explicit reset/forgot), route to password FAQ to prevent word limit matching
+    if ((isPasswordQuery || isEnglishPasswordReset || isChinesePasswordReset) && !isEmailDeliveryIssue) {
+      console.log(`🎯 Password query detected (EARLY) for: "${userInput}" - routing to prevent word limit false match`);
+      // Try the enhanced password reset matcher first
+      const passwordResetMatch = await enhancedPasswordResetMatcher.findMatch(userInput);
+      if (passwordResetMatch && passwordResetMatch.success) {
+        console.log(
+          `✅ Hard-routed password reset match (EARLY): "${passwordResetMatch.matchedFAQ}" (confidence: ${(passwordResetMatch.confidence * 100).toFixed(1)}%)`
+        );
+        return {
+          faq: {
+            questionEn: passwordResetMatch.matchedFAQ,
+            questionZh: '我忘记了密码，如何重置？',
+            answer: passwordResetMatch.answer,
+            category: 'Account Management'
+          },
+          score: passwordResetMatch.confidence,
+          similarity: passwordResetMatch.confidence,
+          matchType: 'hard_password_reset_match_early'
+        };
+      }
+      // Fallback: force route to the canonical password reset FAQ from FAQ list
+      // This ensures ANY password query goes to password FAQ, not word limit FAQ
+      const fallbackFaq =
+        faqs.find(
+          (f) =>
+            f.questionEn === 'I forgot my password. How can I reset it?' ||
+            f.questionZh === '我忘记了密码，如何重置？'
+        ) || faqs.find((f) => f.questionEn && f.questionEn.toLowerCase().includes('forgot my password'));
+      if (fallbackFaq) {
+        console.log('✅ Hard fallback (EARLY): routing to canonical password reset FAQ from FAQ list');
+        return {
+          faq: fallbackFaq,
+          score: 0.99,
+          similarity: 0.99,
+          matchType: 'hard_password_reset_fallback_early'
+        };
+      }
+    }
+  } catch (error) {
+    console.error('Hard password reset routing (early) failed:', error);
+  }
+
+  // 🔒 DISABLED: Word/Length Limit matcher - REMOVED due to false positives with password queries
+  // The word limit FAQ will still be accessible through semantic search and exact matching
+  // Simple exact phrase matching for word limit FAQ (very strict to prevent false matches)
+  try {
+    const qLower = trimmedInput.toLowerCase().trim();
+    // Only match if query is EXACTLY asking about word/length limits (very strict)
+    const isExactWordLimitQuery = 
+      (qLower === 'is there a word or length limit?' ||
+       qLower === 'is there a word limit?' ||
+       qLower === 'what is the word limit?' ||
+       qLower === 'how many words can i write?' ||
+       qLower === '有没有字数或篇幅限制？' ||
+       qLower === '有没有字数限制？' ||
+       qLower === '字数限制是多少？' ||
+       /^is there (a|any) (word|length|character) (limit|restriction)\??$/i.test(trimmedInput) ||
+       /^what is the (word|length|character) limit\??$/i.test(trimmedInput) ||
+       /^how many (words|characters) (can|may|should) i (write|use|submit)\??$/i.test(trimmedInput)) &&
+      !hasPasswordLikeTerm(trimmedInput); // CRITICAL: Never match password queries
+    
+    if (isExactWordLimitQuery) {
+      const wordLengthLimitFAQ = faqs.find(
+        f => f.questionEn === 'Is there a word or length limit?' ||
+             f.questionZh === '有没有字数或篇幅限制？'
+      );
+      if (wordLengthLimitFAQ) {
+        console.log(`✅ Exact word limit query matched: "${userInput}"`);
+        return {
+          faq: wordLengthLimitFAQ,
+          score: 0.95,
+          similarity: 0.95,
+          matchType: 'exact_word_limit_match'
+        };
+      }
+    }
+  } catch (error) {
+    console.error('❌ Error in exact word limit matching:', error);
+  }
+
+  // 🔒 ABSOLUTE DIRECT OVERRIDE: Homework Submission queries - MUST run BEFORE publishing selection and essay submission matchers
+  // Handles simple queries like "How to submit my homework?" in EN & ZH
+  // This prevents homework submission queries from matching publishing selection, essay submission or other FAQs
+  try {
+    const homeworkSubmissionMatch = enhancedHomeworkSubmissionMatcher.match(userInput, faqs);
+    if (homeworkSubmissionMatch &&
+        homeworkSubmissionMatch.matched &&
+        homeworkSubmissionMatch.confidence >= 0.35) { // Lowered threshold to catch edge cases
+      console.log(`✅ Enhanced Homework Submission match found (EARLY) (score: ${homeworkSubmissionMatch.score}, confidence: ${(homeworkSubmissionMatch.confidence * 100).toFixed(1)}%)`);
+      const homeworkSubmissionFAQ = faqs.find(
+        f => f.questionEn === 'How to submit my homework?' || f.questionZh === '怎样提交作业呢？'
+      );
+      if (homeworkSubmissionFAQ) {
+        return {
+          faq: homeworkSubmissionFAQ,
+          score: homeworkSubmissionMatch.confidence,
+          similarity: homeworkSubmissionMatch.confidence,
+          matchType: 'homework_submission_direct_override_early',
+          reason: 'Enhanced homework submission matcher (early override)'
+        };
+      }
+    }
+  } catch (error) {
+    console.error('❌ Error in enhanced Homework Submission matcher (early):', error);
+  }
+
+  // 🔒 ABSOLUTE DIRECT OVERRIDE: Essay Submission queries - MUST run AFTER homework submission matcher
+  // Handles queries like "May I know how my child can submit a Essay?" in EN & ZH
+  try {
+    const essaySubmissionMatch = enhancedEssaySubmissionMatcher.match(userInput, faqs);
+    if (essaySubmissionMatch &&
+        essaySubmissionMatch.matched &&
+        essaySubmissionMatch.confidence >= 0.15) {
+      console.log(`✅ Enhanced Essay Submission match found (EARLY) (score: ${essaySubmissionMatch.score}, confidence: ${(essaySubmissionMatch.confidence * 100).toFixed(1)}%)`);
+      const essaySubmissionFAQ = faqs.find(
+        f => f.questionEn === 'May I know how my child can submit a Essay?'
+      );
+      if (essaySubmissionFAQ) {
+        return {
+          faq: essaySubmissionFAQ,
+          score: essaySubmissionMatch.confidence,
+          similarity: essaySubmissionMatch.confidence,
+          matchType: 'essay_submission_direct_override_early',
+          reason: 'Enhanced essay submission matcher (early override)'
+        };
+      }
+    }
+  } catch (error) {
+    console.error('❌ Error in enhanced Essay Submission matcher (early):', error);
+  }
+
+  // 0a-et-901-pen-purchase-very-early. Try enhanced ET-901 Pen Purchase matcher (HIGHEST PRIORITY)
+  // Handles buy/purchase intent specifically for the ET-901 AI Language Pen (EN + ZH)
+  // MUST run BEFORE general Etutorstar Pen Purchase matcher to ensure ET-901 queries route correctly
+  console.log(`🎯 Trying enhanced ET-901 Pen Purchase matcher (very early) for: "${userInput}"`);
+  try {
+    const et901PenPurchaseMatchVeryEarly = enhancedET901PenPurchaseMatcher.match(userInput, faqs);
+    if (et901PenPurchaseMatchVeryEarly && et901PenPurchaseMatchVeryEarly.confidence >= 0.6) {
+      console.log(`✅ Enhanced ET-901 Pen Purchase match found (very early): "${et901PenPurchaseMatchVeryEarly.faq.questionEn}" (confidence: ${(et901PenPurchaseMatchVeryEarly.confidence * 100).toFixed(1)}%)`);
+      return {
+        faq: et901PenPurchaseMatchVeryEarly.faq,
+        score: et901PenPurchaseMatchVeryEarly.confidence,
+        similarity: et901PenPurchaseMatchVeryEarly.confidence,
+        matchType: et901PenPurchaseMatchVeryEarly.matchType,
+        reason: et901PenPurchaseMatchVeryEarly.reason
+      };
+    }
+  } catch (error) {
+    console.error('❌ Error in enhanced ET-901 Pen Purchase matcher (very early):', error);
+  }
+
+  // 0b-etutorstar-pen-purchase-very-early. Try enhanced Etutorstar Pen Purchase matcher (HIGHEST PRIORITY)
+  // Handles buy/purchase intent for the Etutorstar Learning Pen (EN + ZH)
+  console.log(`🎯 Trying enhanced Etutorstar Pen Purchase matcher (very early) for: "${userInput}"`);
+  try {
+    const etutorstarPenPurchaseMatchVeryEarly = enhancedEtutorstarPenPurchaseMatcher.match(userInput, faqs);
+    if (etutorstarPenPurchaseMatchVeryEarly && etutorstarPenPurchaseMatchVeryEarly.confidence >= 0.6) {
+      console.log(`✅ Enhanced Etutorstar Pen Purchase match found (very early): "${etutorstarPenPurchaseMatchVeryEarly.faq.questionEn}" (confidence: ${(etutorstarPenPurchaseMatchVeryEarly.confidence * 100).toFixed(1)}%)`);
+      return {
+        faq: etutorstarPenPurchaseMatchVeryEarly.faq,
+        score: etutorstarPenPurchaseMatchVeryEarly.confidence,
+        similarity: etutorstarPenPurchaseMatchVeryEarly.confidence,
+        matchType: etutorstarPenPurchaseMatchVeryEarly.matchType,
+        reason: etutorstarPenPurchaseMatchVeryEarly.reason
+      };
+    }
+  } catch (error) {
+    console.error('❌ Error in enhanced Etutorstar Pen Purchase matcher (very early):', error);
+  }
+
+  // 0b-etutorstar-pen-warranty-very-early. Try enhanced Etutorstar Pen Warranty matcher (HIGHEST PRIORITY)
+  // This MUST run BEFORE other matchers to prevent false matches (especially magazine delivery FAQ)
+  // Lower confidence threshold to 0.3 to catch more warranty queries
+  console.log(`🎯 Trying enhanced Etutorstar Pen Warranty matcher (very early) for: "${userInput}"`);
+  try {
+    const etutorstarPenWarrantyMatchVeryEarly = enhancedEtutorstarPenWarrantyMatcher.match(userInput, faqs);
+    if (etutorstarPenWarrantyMatchVeryEarly && etutorstarPenWarrantyMatchVeryEarly.confidence >= 0.3) {
+      console.log(`✅ Enhanced Etutorstar Pen Warranty match found (very early): "${etutorstarPenWarrantyMatchVeryEarly.faq.questionEn}" (confidence: ${(etutorstarPenWarrantyMatchVeryEarly.confidence * 100).toFixed(1)}%)`);
+      return {
+        faq: etutorstarPenWarrantyMatchVeryEarly.faq,
+        score: etutorstarPenWarrantyMatchVeryEarly.confidence,
+        similarity: etutorstarPenWarrantyMatchVeryEarly.confidence,
+        matchType: etutorstarPenWarrantyMatchVeryEarly.matchType,
+        reason: etutorstarPenWarrantyMatchVeryEarly.reason
+      };
+    }
+  } catch (error) {
+    console.error('❌ Error in enhanced Etutorstar Pen Warranty matcher (very early):', error);
+  }
+
+  // 0b-etutorstar-pen-shutdown-very-early. Try enhanced Etutorstar Pen Shutdown matcher (HIGHEST PRIORITY)
+  // This MUST run BEFORE other matchers to prevent false matches
+  console.log(`🎯 Trying enhanced Etutorstar Pen Shutdown matcher (very early) for: "${userInput}"`);
+  try {
+    const etutorstarPenShutdownMatchVeryEarly = enhancedEtutorstarPenShutdownMatcher.match(userInput, faqs);
+    if (etutorstarPenShutdownMatchVeryEarly && etutorstarPenShutdownMatchVeryEarly.confidence >= 0.5) {
+      console.log(`✅ Enhanced Etutorstar Pen Shutdown match found (very early): "${etutorstarPenShutdownMatchVeryEarly.faq.questionEn}" (confidence: ${(etutorstarPenShutdownMatchVeryEarly.confidence * 100).toFixed(1)}%)`);
+      return {
+        faq: etutorstarPenShutdownMatchVeryEarly.faq,
+        score: etutorstarPenShutdownMatchVeryEarly.confidence,
+        similarity: etutorstarPenShutdownMatchVeryEarly.confidence,
+        matchType: etutorstarPenShutdownMatchVeryEarly.matchType,
+        reason: etutorstarPenShutdownMatchVeryEarly.reason
+      };
+    }
+  } catch (error) {
+    console.error('❌ Error in enhanced Etutorstar Pen Shutdown matcher (very early):', error);
+  }
+
+  // 0b-etutorstar-pen-unable-to-copy-file-very-early. Try enhanced Etutorstar Pen Unable to Copy File matcher (HIGHEST PRIORITY)
+  // This MUST run BEFORE audio download matcher to prevent false matches
+  // Handles queries about being unable to copy/transfer files (not "how to download")
+  console.log(`🎯 Trying enhanced Etutorstar Pen Unable to Copy File matcher (very early) for: "${userInput}"`);
+  try {
+    const etutorstarPenUnableToCopyFileMatchVeryEarly = enhancedEtutorstarPenUnableToCopyFileMatcher.match(userInput, faqs);
+    if (etutorstarPenUnableToCopyFileMatchVeryEarly && etutorstarPenUnableToCopyFileMatchVeryEarly.confidence >= 0.5) {
+      console.log(`✅ Enhanced Etutorstar Pen Unable to Copy File match found (very early): "${etutorstarPenUnableToCopyFileMatchVeryEarly.faq.questionEn}" (confidence: ${(etutorstarPenUnableToCopyFileMatchVeryEarly.confidence * 100).toFixed(1)}%)`);
+      return {
+        faq: etutorstarPenUnableToCopyFileMatchVeryEarly.faq,
+        score: etutorstarPenUnableToCopyFileMatchVeryEarly.confidence,
+        similarity: etutorstarPenUnableToCopyFileMatchVeryEarly.confidence,
+        matchType: etutorstarPenUnableToCopyFileMatchVeryEarly.matchType,
+        reason: etutorstarPenUnableToCopyFileMatchVeryEarly.reason
+      };
+    }
+  } catch (error) {
+    console.error('❌ Error in enhanced Etutorstar Pen Unable to Copy File matcher (very early):', error);
+  }
+
+  // 0b-etutorstar-very-early. Try enhanced Etutorstar Audio Download matcher (HIGHEST PRIORITY)
+  // This MUST run BEFORE name/school submission matcher to prevent "add audio files" false matches
+  // This MUST run AFTER unable to copy file matcher to prevent false matches
+  console.log(`🎯 Trying enhanced Etutorstar Audio Download matcher (very early) for: "${userInput}"`);
+  try {
+    const etutorstarAudioDownloadMatchVeryEarly = enhancedEtutorstarAudioDownloadMatcher.match(userInput, faqs);
+    if (etutorstarAudioDownloadMatchVeryEarly && etutorstarAudioDownloadMatchVeryEarly.confidence >= 0.5) {
+      console.log(`✅ Enhanced Etutorstar Audio Download match found (very early): "${etutorstarAudioDownloadMatchVeryEarly.faq.questionEn}" (confidence: ${(etutorstarAudioDownloadMatchVeryEarly.confidence * 100).toFixed(1)}%)`);
+      return {
+        faq: etutorstarAudioDownloadMatchVeryEarly.faq,
+        score: etutorstarAudioDownloadMatchVeryEarly.confidence,
+        similarity: etutorstarAudioDownloadMatchVeryEarly.confidence,
+        matchType: etutorstarAudioDownloadMatchVeryEarly.matchType,
+        reason: etutorstarAudioDownloadMatchVeryEarly.reason
+      };
+    }
+  } catch (error) {
+    console.error('❌ Error in enhanced Etutorstar Audio Download matcher (very early):', error);
+  }
+
+  // 0c-etutorstar-pen-non-reactive-very-early. Try enhanced Etutorstar Pen Non-Reactive matcher (HIGHEST PRIORITY)
+  // This MUST run AFTER audio download matcher but EARLY to prevent false matches
+  // Handles queries about pen not working/not responding AFTER files are stored/downloaded
+  console.log(`🎯 Trying enhanced Etutorstar Pen Non-Reactive matcher (very early) for: "${userInput}"`);
+  try {
+    const etutorstarPenNonReactiveMatchVeryEarly = enhancedEtutorstarPenNonReactiveMatcher.match(userInput, faqs);
+    if (etutorstarPenNonReactiveMatchVeryEarly && etutorstarPenNonReactiveMatchVeryEarly.confidence >= 0.5) {
+      console.log(`✅ Enhanced Etutorstar Pen Non-Reactive match found (very early): "${etutorstarPenNonReactiveMatchVeryEarly.faq.questionEn}" (confidence: ${(etutorstarPenNonReactiveMatchVeryEarly.confidence * 100).toFixed(1)}%)`);
+      return {
+        faq: etutorstarPenNonReactiveMatchVeryEarly.faq,
+        score: etutorstarPenNonReactiveMatchVeryEarly.confidence,
+        similarity: etutorstarPenNonReactiveMatchVeryEarly.confidence,
+        matchType: etutorstarPenNonReactiveMatchVeryEarly.matchType,
+        reason: etutorstarPenNonReactiveMatchVeryEarly.reason
+      };
+    }
+  } catch (error) {
+    console.error('❌ Error in enhanced Etutorstar Pen Non-Reactive matcher (very early):', error);
+  }
+
+  // 🔒 ABSOLUTE DIRECT OVERRIDE: Name and School Submission queries - MUST run AFTER essay submission matcher
+  // Handles queries like "Do I need to include my name and school?" in EN & ZH
+  // This prevents these queries from incorrectly matching "How to change my name" FAQ
+  try {
+    const nameSchoolMatch = enhancedNameSchoolSubmissionMatcher.match(userInput, faqs);
+    if (nameSchoolMatch &&
+        nameSchoolMatch.matched &&
+        nameSchoolMatch.confidence >= 0.15) {
+      console.log(`✅ Enhanced Name and School Submission match found (EARLY) (score: ${nameSchoolMatch.score}, confidence: ${(nameSchoolMatch.confidence * 100).toFixed(1)}%)`);
+      const nameSchoolFAQ = faqs.find(
+        f => f.questionEn === 'Do I need to include my name and school?'
+      );
+      if (nameSchoolFAQ) {
+        return {
+          faq: nameSchoolFAQ,
+          score: nameSchoolMatch.confidence,
+          similarity: nameSchoolMatch.confidence,
+          matchType: 'name_school_submission_direct_override_early',
+          reason: 'Enhanced name and school submission matcher (early override)'
+        };
+      }
+    }
+  } catch (error) {
+    console.error('❌ Error in enhanced Name and School Submission matcher (early):', error);
+  }
+
+  // 🔒 ABSOLUTE DIRECT OVERRIDE: Shipping Address Change queries - MUST run BEFORE reward delivery and payment order delivery
+  // Ensure queries about changing shipping/mailing/delivery address go to the correct FAQ
+  try {
+    const shippingAddressChangeMatch = enhancedShippingAddressChangeMatcher.match(userInput);
+    if (shippingAddressChangeMatch &&
+        shippingAddressChangeMatch.matched &&
+        shippingAddressChangeMatch.confidence >= 0.15) {
+      console.log(`✅ Enhanced Shipping Address Change match found (EARLY) (score: ${shippingAddressChangeMatch.score}, confidence: ${(shippingAddressChangeMatch.confidence * 100).toFixed(1)}%)`);
+      const shippingAddressChangeFAQ = faqs.find(
+        f => f.questionEn === 'Can you please change the shipping/mailing address for my subscription?'
+      );
+      if (shippingAddressChangeFAQ) {
+        return {
+          faq: shippingAddressChangeFAQ,
+          score: shippingAddressChangeMatch.confidence,
+          similarity: shippingAddressChangeMatch.confidence,
+          matchType: 'enhanced_shipping_address_change_early',
+          reason: 'Enhanced shipping address change matcher (early override)'
+        };
+      }
+    }
+  } catch (error) {
+    console.error('❌ Error in enhanced Shipping Address Change matcher (early):', error);
+  }
+
   // Check English patterns
   if (rewardDeliveryPatternsEn.some(pattern => pattern.test(trimmedInput))) {
     const result = checkAndReturnRewardDeliveryFAQ('English pattern match');
     if (result) return result;
+  }
+
+  // 🔒 ABSOLUTE DIRECT OVERRIDE: Payment Order Delivery queries - MUST run BEFORE magazine delivery and irrelevant query check
+  // Ensure queries about "I have paid, when can I receive my order/books/magazine" go to the correct FAQ
+  // Lower threshold to catch more edge cases - if payment is mentioned, prioritize this FAQ
+  try {
+    const paymentOrderDeliveryMatch = enhancedPaymentOrderDeliveryMatcher.match(userInput);
+    if (paymentOrderDeliveryMatch &&
+        paymentOrderDeliveryMatch.matched &&
+        paymentOrderDeliveryMatch.confidence >= 0.25) { // Lowered from 0.5 to catch more cases
+      console.log(`✅ Enhanced Payment Order Delivery match found (EARLY) (score: ${paymentOrderDeliveryMatch.score}, confidence: ${(paymentOrderDeliveryMatch.confidence * 100).toFixed(1)}%)`);
+      const paymentOrderDeliveryFAQ = faqs.find(
+        f => f.questionEn === 'I have made payment, please advise when can I receive the books/magazine/order?'
+      );
+      if (paymentOrderDeliveryFAQ) {
+        return {
+          faq: paymentOrderDeliveryFAQ,
+          score: paymentOrderDeliveryMatch.confidence,
+          similarity: paymentOrderDeliveryMatch.confidence,
+          matchType: 'enhanced_payment_order_delivery_early',
+          reason: 'Enhanced payment order delivery matcher (early override)'
+        };
+      }
+    }
+  } catch (error) {
+    console.error('❌ Error in enhanced Payment Order Delivery matcher (early):', error);
+  }
+
+  // 🔒 ABSOLUTE DIRECT OVERRIDE: Magazine delivery frequency queries - MUST run BEFORE irrelevant query check
+  // Critical phrasings for magazine delivery frequency queries (EN & ZH) - handle short queries that might be filtered as irrelevant
+  const magazineDeliveryFrequencyPhrases = new Set([
+    // Chinese exact phrases
+    '杂志多久配送一次？',
+    '杂志多久送一次？',
+    '请问杂志多久配送？',
+    '杂志多久会送一次？',
+    '杂志多久配送？',
+    '配送频率是多少？',
+    '杂志多久会配送？',
+    '多久配送一次杂志？',
+    '杂志配送多久一次？',
+    '杂志的配送频率是？',
+    '杂志多久配送一次',
+    '杂志多久送一次',
+    '请问杂志多久配送',
+    '杂志多久会送一次',
+    '杂志多久配送',
+    '配送频率是多少',
+    '杂志多久会配送',
+    '多久配送一次杂志',
+    '杂志配送多久一次',
+    '杂志的配送频率是'
+  ]);
+  
+  // Chinese pattern matching for magazine delivery frequency queries
+  const magazineDeliveryFrequencyPatternsZh = [
+    /^杂志.*多久.*(配送|送|收到)\??$/,
+    /^多久.*(配送|送).*杂志\??$/,
+    /^.*配送.*频率.*\??$/,
+    /^.*配送.*间隔.*\??$/,
+    /^.*配送.*周期.*\??$/,
+    /^多久.*配送.*一次.*\??$/,
+    /^.*杂志.*配送.*多久.*\??$/,
+    /^.*配送.*多久.*一次.*\??$/
+  ];
+  
+  // English patterns for magazine delivery frequency
+  const magazineDeliveryFrequencyPatternsEn = [
+    /^how often.*magazine.*deliver/i,
+    /^how often.*magazine.*arrive/i,
+    /^how often.*magazine.*receive/i,
+    /^how many.*issues.*per month/i,
+    /^what.*delivery.*frequency.*magazine/i,
+    /^what.*delivery.*schedule.*magazine/i,
+    /^how many.*times.*month.*magazine/i
+  ];
+  
+  // Helper function to check and return magazine delivery frequency FAQ
+  const checkAndReturnMagazineDeliveryFrequencyFAQ = (reason) => {
+    const magazineDeliveryFrequencyFAQ = faqs.find(
+      f => f.questionEn === 'How often is the Young Scientist / Smart Mathematicians / Happy Dragon magazine delivered after I subscribe?'
+    );
+    if (magazineDeliveryFrequencyFAQ) {
+      console.log(
+        `🎯 Direct override (EARLY) → Magazine Delivery Frequency FAQ for: "${userInput}" (${reason})`
+      );
+      return {
+        faq: magazineDeliveryFrequencyFAQ,
+        score: 0.99,
+        similarity: 0.99,
+        matchType: 'magazine_delivery_frequency_direct_override_early'
+      };
+    } else {
+      console.log('⚠️ Magazine Delivery Frequency FAQ not found in faqs array');
+      return null;
+    }
+  };
+  
+  // Check Chinese exact phrases
+  if (magazineDeliveryFrequencyPhrases.has(trimmedInput)) {
+    const result = checkAndReturnMagazineDeliveryFrequencyFAQ('exact phrase match');
+    if (result) return result;
+  }
+  
+  // Check Chinese patterns
+  if (magazineDeliveryFrequencyPatternsZh.some(pattern => pattern.test(trimmedInput))) {
+    const result = checkAndReturnMagazineDeliveryFrequencyFAQ('Chinese pattern match');
+    if (result) return result;
+  }
+  
+  // Check English patterns
+  if (magazineDeliveryFrequencyPatternsEn.some(pattern => pattern.test(trimmedInput))) {
+    const result = checkAndReturnMagazineDeliveryFrequencyFAQ('English pattern match');
+    if (result) return result;
+  }
+
+  // 0d-etutorstar-pen-cannot-power-on-very-early. Try enhanced Etutorstar Pen Cannot Power On matcher (HIGHEST PRIORITY)
+  // This MUST run BEFORE cannot record matcher to prevent false matches
+  // Handles queries about the pen not being able to power on/turn on
+  console.log(`🎯 Trying enhanced Etutorstar Pen Cannot Power On matcher (very early) for: "${userInput}"`);
+  try {
+    const etutorstarPenCannotPowerOnMatchVeryEarly = enhancedEtutorstarPenCannotPowerOnMatcher.match(userInput, faqs);
+    if (etutorstarPenCannotPowerOnMatchVeryEarly && etutorstarPenCannotPowerOnMatchVeryEarly.confidence >= 0.5) {
+      console.log(`✅ Enhanced Etutorstar Pen Cannot Power On match found (very early): "${etutorstarPenCannotPowerOnMatchVeryEarly.faq.questionEn}" (confidence: ${(etutorstarPenCannotPowerOnMatchVeryEarly.confidence * 100).toFixed(1)}%)`);
+      return {
+        faq: etutorstarPenCannotPowerOnMatchVeryEarly.faq,
+        score: etutorstarPenCannotPowerOnMatchVeryEarly.confidence,
+        similarity: etutorstarPenCannotPowerOnMatchVeryEarly.confidence,
+        matchType: etutorstarPenCannotPowerOnMatchVeryEarly.matchType,
+        reason: etutorstarPenCannotPowerOnMatchVeryEarly.reason
+      };
+    }
+  } catch (error) {
+    console.error('❌ Error in enhanced Etutorstar Pen Cannot Power On matcher (very early):', error);
+  }
+
+  // 0c-etutorstar-pen-cannot-record-very-early. Try enhanced Etutorstar Pen Cannot Record matcher (VERY HIGH PRIORITY)
+  // This MUST run BEFORE irrelevant query check to catch pen recording queries
+  // Handles queries about the pen not being able to record (not about oral questions recording)
+  console.log(`🎯 Trying enhanced Etutorstar Pen Cannot Record matcher (very early) for: "${userInput}"`);
+  try {
+    const etutorstarPenCannotRecordMatchVeryEarly = enhancedEtutorstarPenCannotRecordMatcher.match(userInput, faqs);
+    if (etutorstarPenCannotRecordMatchVeryEarly && etutorstarPenCannotRecordMatchVeryEarly.confidence >= 0.5) {
+      console.log(`✅ Enhanced Etutorstar Pen Cannot Record match found (very early): "${etutorstarPenCannotRecordMatchVeryEarly.faq.questionEn}" (confidence: ${(etutorstarPenCannotRecordMatchVeryEarly.confidence * 100).toFixed(1)}%)`);
+      return {
+        faq: etutorstarPenCannotRecordMatchVeryEarly.faq,
+        score: etutorstarPenCannotRecordMatchVeryEarly.confidence,
+        similarity: etutorstarPenCannotRecordMatchVeryEarly.confidence,
+        matchType: etutorstarPenCannotRecordMatchVeryEarly.matchType,
+        reason: etutorstarPenCannotRecordMatchVeryEarly.reason
+      };
+    }
+  } catch (error) {
+    console.error('❌ Error in enhanced Etutorstar Pen Cannot Record matcher (very early):', error);
   }
 
   // 🚫 GUARD: Check for irrelevant/inappropriate queries and return fallback immediately
@@ -3160,6 +4428,25 @@ async function getFaqAnswerWithAI(userInput) {
       } else {
         console.log('⚠️ "How to change a new password?" FAQ not found in faqs array');
       }
+    }
+
+    // HIGH-PRIORITY: New Device Login Matcher (BEFORE generic login matcher)
+    // This must run BEFORE the generic login matcher to catch device-specific login issues
+    try {
+      console.log(`🎯 Trying enhanced New Device Login matcher for: "${userInput}"`);
+      const newDeviceLoginMatch = enhancedNewDeviceLoginMatcher.match(userInput, faqs);
+      if (newDeviceLoginMatch && newDeviceLoginMatch.confidence >= 0.5) {
+        console.log(`✅ Enhanced New Device Login match found: "${newDeviceLoginMatch.faq.questionEn}" (confidence: ${(newDeviceLoginMatch.confidence * 100).toFixed(1)}%)`);
+        return {
+          faq: newDeviceLoginMatch.faq,
+          score: newDeviceLoginMatch.confidence,
+          similarity: newDeviceLoginMatch.confidence,
+          matchType: newDeviceLoginMatch.matchType,
+          reason: newDeviceLoginMatch.reason
+        };
+      }
+    } catch (error) {
+      console.error('❌ Error in enhanced New Device Login matcher:', error);
     }
 
     // Critical login-issue phrasings → always map to
@@ -3579,6 +4866,33 @@ async function getFaqAnswerWithAI(userInput) {
     }
   }
 
+  // EARLY OVERRIDE: Study/learning recommendations should route to contact support (BEFORE other matchers)
+  const lowerInput = (userInput || '').toLowerCase();
+  const studyRecommendationPattern = /(学习推荐|学习建议|学习规划|学习方案|学习指导|学习.*推荐|学习.*建议|学习.*规划|学习.*方案|学习.*指导|学习提示|学习技巧|提供.*学习.*建议|学习方面.*建议|有没有.*学习.*建议|可以.*学习.*建议|study recommend|study recommendation|study recommendations|study advice|study suggestions|study guidance|study plan|study plans|learning recommend|learning recommendation|learning recommendations|learning advice|learning suggestions|learning guidance|learning plan|learning plans|study tips|recommend.*study|recommend.*learning|provide.*learning|provide.*study|can.*provide.*learning|can.*provide.*study)/i;
+  const isStudyRec = studyRecommendationPattern.test(userInput) || studyRecommendationPattern.test(normalizedInput) ||
+    lowerInput.includes('learning recommendation') || lowerInput.includes('learning recommendations') ||
+    lowerInput.includes('study recommendation') || lowerInput.includes('study recommendations') ||
+    lowerInput.includes('学习建议') || lowerInput.includes('学习推荐') ||
+    (lowerInput.includes('provide') && (lowerInput.includes('learning') || lowerInput.includes('study'))) ||
+    (lowerInput.includes('可以') && lowerInput.includes('学习建议')) ||
+    (lowerInput.includes('有没有') && lowerInput.includes('学习建议')) ||
+    (lowerInput.includes('provide') && lowerInput.includes('recommendation'));
+  if (isStudyRec) {
+    console.log('🚦 Study recommendation override triggered → route to contact support');
+    const contactFAQ = faqs.find(f =>
+      f.questionEn === 'How can I contact eZhishi support if I need further assistance?' ||
+      f.questionEn === 'Can I talk to a customer service agent?'
+    );
+    if (contactFAQ) {
+      return {
+        faq: contactFAQ,
+        score: 0.99,
+        similarity: 0.99,
+        matchType: 'study_recommendation_contact_override'
+      };
+    }
+  }
+
   // Pre-compute auto-grading intent once for reuse
   const autoGradingPatterns = [
     /auto[\s-]*(grade|grading|mark|marking)/i,
@@ -3628,6 +4942,29 @@ async function getFaqAnswerWithAI(userInput) {
   }
   console.log(`🔍 shouldFallback returned false for: "${userInput}"`);
 
+  // EARLY: Contact support matcher to pre-empt semantic drift
+  try {
+    const contactSupportMatchEarly = await enhancedContactSupportMatcher.findMatch(userInput);
+    if (contactSupportMatchEarly && contactSupportMatchEarly.success) {
+      console.log(`✅ Early enhanced contact support match found: "${contactSupportMatchEarly.matchedFAQ}" (confidence: ${(contactSupportMatchEarly.confidence * 100).toFixed(1)}%)`);
+      return {
+        faq: {
+          questionEn: contactSupportMatchEarly.matchedFAQ,
+          questionZh: contactSupportMatchEarly.matchedFAQ === 'How can I contact eZhishi support if I need further assistance?'
+            ? '如果我需要更多帮助，该如何联系 eZhishi 技术支持？'
+            : '我想联系人工客服',
+          answer: contactSupportMatchEarly.answer,
+          category: '人工'
+        },
+        score: contactSupportMatchEarly.confidence,
+        similarity: contactSupportMatchEarly.confidence,
+        matchType: 'enhanced_contact_support_match_early'
+      };
+    }
+  } catch (error) {
+    console.error('Enhanced contact support matching (early) failed:', error);
+  }
+
   // 0-Errors-In-Questions: HIGHEST PRIORITY - Must run FIRST before exact matches
   // This catches error-related queries before they get matched to wrong FAQs
   console.log(`🎯 Trying enhanced Errors in Questions matcher FIRST for: "${userInput}"`);
@@ -3652,9 +4989,11 @@ async function getFaqAnswerWithAI(userInput) {
   }
 
   // 0-EXACT: HIGHEST PRIORITY - Check for exact FAQ matches first (before all other matchers)
-  console.log(`🔍 Checking exact FAQ match for: "${userInput}"`);
+  // Try variations to catch different phrasings
+  console.log(`🔍 Checking exact FAQ match for: "${userInput}" and variations`);
   try {
-    const exactMatch = searchExactMatch(userInput);
+    // Try original query first
+    let exactMatch = searchExactMatch(userInput);
     if (exactMatch) {
       console.log(`✅ Exact FAQ match found: "${exactMatch.questionEn}"`);
       return {
@@ -3665,9 +5004,25 @@ async function getFaqAnswerWithAI(userInput) {
       };
     }
     
-    // Also check case-insensitive exact match
+    // Try variations
+    for (const variation of queryVariations) {
+      if (variation && variation.trim() && variation !== userInput) {
+        exactMatch = searchExactMatch(variation);
+        if (exactMatch) {
+          console.log(`✅ Exact FAQ match found via variation "${variation}": "${exactMatch.questionEn}"`);
+          return {
+            faq: exactMatch,
+            score: 1.0,
+            similarity: 1.0,
+            matchType: 'exact_match_variation'
+          };
+        }
+      }
+    }
+    
+    // Also check case-insensitive exact match for original and variations
     const normalizedQuery = userInput.trim().toLowerCase();
-    const exactMatchCaseInsensitive = faqs.find(f => 
+    let exactMatchCaseInsensitive = faqs.find(f => 
       f.questionEn && f.questionEn.toLowerCase() === normalizedQuery ||
       f.questionZh && f.questionZh.toLowerCase() === normalizedQuery ||
       (f.alternateQuestionsEn && f.alternateQuestionsEn.some(alt => alt.toLowerCase() === normalizedQuery)) ||
@@ -3683,8 +5038,57 @@ async function getFaqAnswerWithAI(userInput) {
         matchType: 'exact_match'
       };
     }
+    
+    // Try case-insensitive matches for variations
+    for (const variation of queryVariations) {
+      if (variation && variation.trim() && variation !== userInput) {
+        const normalizedVariation = variation.trim().toLowerCase();
+        exactMatchCaseInsensitive = faqs.find(f => 
+          f.questionEn && f.questionEn.toLowerCase() === normalizedVariation ||
+          f.questionZh && f.questionZh.toLowerCase() === normalizedVariation ||
+          (f.alternateQuestionsEn && f.alternateQuestionsEn.some(alt => alt.toLowerCase() === normalizedVariation)) ||
+          (f.alternateQuestionsZh && f.alternateQuestionsZh.some(alt => alt.toLowerCase() === normalizedVariation))
+        );
+        
+        if (exactMatchCaseInsensitive) {
+          console.log(`✅ Exact FAQ match found via variation (case-insensitive) "${variation}": "${exactMatchCaseInsensitive.questionEn}"`);
+          return {
+            faq: exactMatchCaseInsensitive,
+            score: 1.0,
+            similarity: 1.0,
+            matchType: 'exact_match_variation'
+          };
+        }
+      }
+    }
   } catch (error) {
     console.error('Error in exact match check:', error);
+  }
+  
+  // 0-SEMANTIC: Try semantic search with variations BEFORE matchers
+  // This ensures variations are tried in semantic search before falling back to matchers
+  console.log(`🔍 Trying semantic search with variations for: "${userInput}"`);
+  try {
+    let bestSemanticResult = null;
+    let bestSemanticScore = 0;
+    
+    // Try each variation in semantic search
+    for (const variation of queryVariations) {
+      if (!variation || variation.trim() === '') continue;
+      
+      const semanticResult = await semanticSearchPipeline(variation);
+      if (semanticResult && semanticResult.similarity > bestSemanticScore) {
+        bestSemanticResult = semanticResult;
+        bestSemanticScore = semanticResult.similarity;
+      }
+    }
+    
+    if (bestSemanticResult && bestSemanticScore > 0.25) {
+      console.log(`✅ Semantic search found match with variations (score: ${bestSemanticScore.toFixed(3)}): "${bestSemanticResult.faq.questionEn}"`);
+      return bestSemanticResult;
+    }
+  } catch (error) {
+    console.error('Error in semantic search with variations:', error);
   }
 
   // 0-Content-Update: High-priority shortcut for content update queries
@@ -3825,6 +5229,124 @@ async function getFaqAnswerWithAI(userInput) {
     );
   }
 
+  // 0-Magazine Delivery Frequency: VERY HIGH PRIORITY – route magazine delivery frequency queries
+  // to the magazine delivery frequency FAQ (BEFORE subscription matcher to avoid conflicts)
+  try {
+    console.log(
+      `🎯 Trying EnhancedMagazineDeliveryFrequencyMatcher for: "${userInput}"`
+    );
+    const magazineDeliveryFrequencyMatch = enhancedMagazineDeliveryFrequencyMatcher.findMatch(
+      userInput,
+      faqs
+    );
+    if (magazineDeliveryFrequencyMatch) {
+      console.log(
+        `✅ Enhanced magazine delivery frequency match found: "${magazineDeliveryFrequencyMatch.faq.questionEn.substring(0, 80)}..."`
+      );
+      return magazineDeliveryFrequencyMatch;
+    }
+  } catch (error) {
+    console.error(
+      '❌ Error in EnhancedMagazineDeliveryFrequencyMatcher:',
+      error.message || error
+    );
+  }
+
+  // 0-Magazine Subscription: VERY HIGH PRIORITY – route magazine subscription queries
+  // to the magazine subscription FAQ (BEFORE other subscription matchers to avoid conflicts)
+  try {
+    console.log(
+      `🎯 Trying EnhancedMagazineSubscriptionMatcher for: "${userInput}"`
+    );
+    const magazineSubscriptionMatch = enhancedMagazineSubscriptionMatcher.findMatch(
+      userInput,
+      faqs
+    );
+    if (magazineSubscriptionMatch) {
+      console.log(
+        `✅ Enhanced magazine subscription match found: "${magazineSubscriptionMatch.faq.questionEn.substring(0, 80)}..."`
+      );
+      return magazineSubscriptionMatch;
+    }
+  } catch (error) {
+    console.error(
+      '❌ Error in EnhancedMagazineSubscriptionMatcher:',
+      error.message || error
+    );
+  }
+
+  // 0-Etutorlearning App Identification: VERY HIGH PRIORITY – route app identification queries
+  // to the "which one is Etutorlearning App?" FAQ
+  // (MUST run BEFORE online learning subscription matcher to prevent false matches)
+  try {
+    console.log(
+      `🎯 Trying EnhancedEtutorlearningAppMatcher for: "${userInput}"`
+    );
+    const etutorlearningAppMatch = enhancedEtutorlearningAppMatcher.findMatch(
+      userInput,
+      faqs
+    );
+    if (etutorlearningAppMatch) {
+      console.log(
+        `✅ Enhanced Etutorlearning App match found: "${etutorlearningAppMatch.faq.questionEn}"`
+      );
+      return etutorlearningAppMatch;
+    }
+  } catch (error) {
+    console.error(
+      '❌ Error in EnhancedEtutorlearningAppMatcher:',
+      error.message || error
+    );
+  }
+
+  // 0-Online Learning Program Subscription: VERY HIGH PRIORITY – route online learning program subscription queries
+  // to the "I'd like to subscribe to your online learning program. How do I do that?" FAQ
+  // (BEFORE general subscription matchers to avoid conflicts)
+  try {
+    console.log(
+      `🎯 Trying EnhancedOnlineLearningSubscriptionMatcher for: "${userInput}"`
+    );
+    const onlineLearningSubscriptionMatch = enhancedOnlineLearningSubscriptionMatcher.findMatch(
+      userInput,
+      faqs
+    );
+    if (onlineLearningSubscriptionMatch) {
+      console.log(
+        `✅ Enhanced online learning program subscription match found: "${onlineLearningSubscriptionMatch.faq.questionEn}"`
+      );
+      return onlineLearningSubscriptionMatch;
+    }
+  } catch (error) {
+    console.error(
+      '❌ Error in EnhancedOnlineLearningSubscriptionMatcher:',
+      error.message || error
+    );
+  }
+
+  // 0-Trial Version: VERY HIGH PRIORITY – route trial version queries
+  // to the "Is there a trial version available before subscribing?" FAQ
+  // (BEFORE general subscription matchers to avoid conflicts)
+  try {
+    console.log(
+      `🎯 Trying EnhancedTrialVersionMatcher for: "${userInput}"`
+    );
+    const trialVersionMatch = enhancedTrialVersionMatcher.findMatch(
+      userInput,
+      faqs
+    );
+    if (trialVersionMatch) {
+      console.log(
+        `✅ Enhanced trial version match found: "${trialVersionMatch.faq.questionEn}"`
+      );
+      return trialVersionMatch;
+    }
+  } catch (error) {
+    console.error(
+      '❌ Error in EnhancedTrialVersionMatcher:',
+      error.message || error
+    );
+  }
+
   // 0-Subscribe Account: VERY HIGH PRIORITY – route general subscription account queries
   // to the "How to subscribe eZhishi account?" FAQ (BEFORE home subscription to catch general queries)
   try {
@@ -3844,6 +5366,35 @@ async function getFaqAnswerWithAI(userInput) {
   } catch (error) {
     console.error(
       '❌ Error in EnhancedSubscribeAccountMatcher:',
+      error.message || error
+    );
+  }
+
+  // 0-Subscription Payment: HIGH PRIORITY – route payment/subscription fee queries
+  // to the "How to pay for the eZhishi subscription fee?" FAQ
+  try {
+    console.log(
+      `🎯 Trying EnhancedSubscriptionPaymentMatcher for: "${userInput}"`
+    );
+    const subscriptionPaymentMatch = enhancedSubscriptionPaymentMatcher.match(
+      userInput,
+      faqs
+    );
+    if (subscriptionPaymentMatch && subscriptionPaymentMatch.faq) {
+      console.log(
+        `✅ Enhanced subscription payment match found: "${subscriptionPaymentMatch.faq.questionEn}"`
+      );
+      return {
+        faq: subscriptionPaymentMatch.faq,
+        score: subscriptionPaymentMatch.confidence || 0.95,
+        similarity: subscriptionPaymentMatch.confidence || 0.95,
+        matchType: subscriptionPaymentMatch.matchType || 'enhanced_subscription_payment_match',
+        reason: subscriptionPaymentMatch.reason || 'Subscription payment query detected'
+      };
+    }
+  } catch (error) {
+    console.error(
+      '❌ Error in EnhancedSubscriptionPaymentMatcher:',
       error.message || error
     );
   }
@@ -3999,6 +5550,30 @@ async function getFaqAnswerWithAI(userInput) {
     }
   } catch (error) {
     console.error('❌ Error in enhanced Browser Requirements matcher:', error);
+  }
+
+  // 0a-1-4.3.5 HIGH-PRIORITY Password Expired matcher (runs BEFORE account expiry date matcher)
+  // Ensure ALL queries about password expiration go to the correct FAQ:
+  // "My daughter's ezhishi password is expired"
+  try {
+    const passwordExpiredMatch = await enhancedPasswordExpiredMatcher.findMatch(userInput, faqs);
+    if (passwordExpiredMatch && passwordExpiredMatch.success) {
+      console.log(`✅ Enhanced Password Expired match found (confidence: ${(passwordExpiredMatch.confidence * 100).toFixed(1)}%)`);
+      const passwordExpiredFAQ = faqs.find(
+        f => f.questionEn === "My daughter's ezhishi password is expired"
+      );
+      if (passwordExpiredFAQ) {
+        return {
+          faq: passwordExpiredFAQ,
+          score: passwordExpiredMatch.confidence,
+          similarity: passwordExpiredMatch.confidence,
+          matchType: 'enhanced_password_expired',
+          reason: 'Enhanced password expired matcher'
+        };
+      }
+    }
+  } catch (error) {
+    console.error('❌ Error in enhanced Password Expired matcher:', error);
   }
 
   // 0a-1-4.3 HIGH-PRIORITY Account Expiry Date matcher (runs BEFORE access eZhishi matcher)
@@ -4292,6 +5867,125 @@ async function getFaqAnswerWithAI(userInput) {
     console.error('❌ Error in enhanced Unable to Record Voice matcher:', error);
   }
 
+  // 0b-etutorstar-pen-shutdown-early. Try enhanced Etutorstar Pen Shutdown matcher (VERY HIGH PRIORITY)
+  // This MUST run BEFORE other matchers to prevent false matches
+  console.log(`🎯 Trying enhanced Etutorstar Pen Shutdown matcher (early) for: "${userInput}"`);
+  try {
+    const etutorstarPenShutdownMatchEarly = enhancedEtutorstarPenShutdownMatcher.match(userInput, faqs);
+    if (etutorstarPenShutdownMatchEarly && etutorstarPenShutdownMatchEarly.confidence >= 0.5) {
+      console.log(`✅ Enhanced Etutorstar Pen Shutdown match found (early): "${etutorstarPenShutdownMatchEarly.faq.questionEn}" (confidence: ${(etutorstarPenShutdownMatchEarly.confidence * 100).toFixed(1)}%)`);
+      return {
+        faq: etutorstarPenShutdownMatchEarly.faq,
+        score: etutorstarPenShutdownMatchEarly.confidence,
+        similarity: etutorstarPenShutdownMatchEarly.confidence,
+        matchType: etutorstarPenShutdownMatchEarly.matchType,
+        reason: etutorstarPenShutdownMatchEarly.reason
+      };
+    }
+  } catch (error) {
+    console.error('❌ Error in enhanced Etutorstar Pen Shutdown matcher (early):', error);
+  }
+
+  // 0b-etutorstar-pen-unable-to-copy-file-early. Try enhanced Etutorstar Pen Unable to Copy File matcher (VERY HIGH PRIORITY)
+  // This MUST run BEFORE audio download matcher to prevent false matches
+  // Handles queries about being unable to copy/transfer files (not "how to download")
+  console.log(`🎯 Trying enhanced Etutorstar Pen Unable to Copy File matcher (early) for: "${userInput}"`);
+  try {
+    const etutorstarPenUnableToCopyFileMatchEarly = enhancedEtutorstarPenUnableToCopyFileMatcher.match(userInput, faqs);
+    if (etutorstarPenUnableToCopyFileMatchEarly && etutorstarPenUnableToCopyFileMatchEarly.confidence >= 0.5) {
+      console.log(`✅ Enhanced Etutorstar Pen Unable to Copy File match found (early): "${etutorstarPenUnableToCopyFileMatchEarly.faq.questionEn}" (confidence: ${(etutorstarPenUnableToCopyFileMatchEarly.confidence * 100).toFixed(1)}%)`);
+      return {
+        faq: etutorstarPenUnableToCopyFileMatchEarly.faq,
+        score: etutorstarPenUnableToCopyFileMatchEarly.confidence,
+        similarity: etutorstarPenUnableToCopyFileMatchEarly.confidence,
+        matchType: etutorstarPenUnableToCopyFileMatchEarly.matchType,
+        reason: etutorstarPenUnableToCopyFileMatchEarly.reason
+      };
+    }
+  } catch (error) {
+    console.error('❌ Error in enhanced Etutorstar Pen Unable to Copy File matcher (early):', error);
+  }
+
+  // 0b-etutorstar-early. Try enhanced Etutorstar Audio Download matcher (VERY HIGH PRIORITY - for audio download queries)
+  // This MUST run BEFORE curriculum matchers to prevent false matches with curriculum FAQs
+  // This MUST run AFTER unable to copy file matcher to prevent false matches
+  console.log(`🎯 Trying enhanced Etutorstar Audio Download matcher (early) for: "${userInput}"`);
+  try {
+    const etutorstarAudioDownloadMatchEarly = enhancedEtutorstarAudioDownloadMatcher.match(userInput, faqs);
+    if (etutorstarAudioDownloadMatchEarly && etutorstarAudioDownloadMatchEarly.confidence >= 0.5) {
+      console.log(`✅ Enhanced Etutorstar Audio Download match found (early): "${etutorstarAudioDownloadMatchEarly.faq.questionEn}" (confidence: ${(etutorstarAudioDownloadMatchEarly.confidence * 100).toFixed(1)}%)`);
+      return {
+        faq: etutorstarAudioDownloadMatchEarly.faq,
+        score: etutorstarAudioDownloadMatchEarly.confidence,
+        similarity: etutorstarAudioDownloadMatchEarly.confidence,
+        matchType: etutorstarAudioDownloadMatchEarly.matchType,
+        reason: etutorstarAudioDownloadMatchEarly.reason
+      };
+    }
+  } catch (error) {
+    console.error('❌ Error in enhanced Etutorstar Audio Download matcher (early):', error);
+  }
+
+  // 0c-etutorstar-pen-non-reactive-early. Try enhanced Etutorstar Pen Non-Reactive matcher (VERY HIGH PRIORITY)
+  // This MUST run AFTER audio download matcher but EARLY to prevent false matches
+  // Handles queries about pen not working/not responding AFTER files are stored/downloaded
+  console.log(`🎯 Trying enhanced Etutorstar Pen Non-Reactive matcher (early) for: "${userInput}"`);
+  try {
+    const etutorstarPenNonReactiveMatchEarly = enhancedEtutorstarPenNonReactiveMatcher.match(userInput, faqs);
+    if (etutorstarPenNonReactiveMatchEarly && etutorstarPenNonReactiveMatchEarly.confidence >= 0.5) {
+      console.log(`✅ Enhanced Etutorstar Pen Non-Reactive match found (early): "${etutorstarPenNonReactiveMatchEarly.faq.questionEn}" (confidence: ${(etutorstarPenNonReactiveMatchEarly.confidence * 100).toFixed(1)}%)`);
+      return {
+        faq: etutorstarPenNonReactiveMatchEarly.faq,
+        score: etutorstarPenNonReactiveMatchEarly.confidence,
+        similarity: etutorstarPenNonReactiveMatchEarly.confidence,
+        matchType: etutorstarPenNonReactiveMatchEarly.matchType,
+        reason: etutorstarPenNonReactiveMatchEarly.reason
+      };
+    }
+  } catch (error) {
+    console.error('❌ Error in enhanced Etutorstar Pen Non-Reactive matcher (early):', error);
+  }
+
+  // 0d-etutorstar-pen-cannot-power-on-early. Try enhanced Etutorstar Pen Cannot Power On matcher (HIGHEST PRIORITY)
+  // This MUST run BEFORE cannot record matcher to prevent false matches
+  // Handles queries about the pen not being able to power on/turn on
+  console.log(`🎯 Trying enhanced Etutorstar Pen Cannot Power On matcher (early) for: "${userInput}"`);
+  try {
+    const etutorstarPenCannotPowerOnMatchEarly = enhancedEtutorstarPenCannotPowerOnMatcher.match(userInput, faqs);
+    if (etutorstarPenCannotPowerOnMatchEarly && etutorstarPenCannotPowerOnMatchEarly.confidence >= 0.5) {
+      console.log(`✅ Enhanced Etutorstar Pen Cannot Power On match found (early): "${etutorstarPenCannotPowerOnMatchEarly.faq.questionEn}" (confidence: ${(etutorstarPenCannotPowerOnMatchEarly.confidence * 100).toFixed(1)}%)`);
+      return {
+        faq: etutorstarPenCannotPowerOnMatchEarly.faq,
+        score: etutorstarPenCannotPowerOnMatchEarly.confidence,
+        similarity: etutorstarPenCannotPowerOnMatchEarly.confidence,
+        matchType: etutorstarPenCannotPowerOnMatchEarly.matchType,
+        reason: etutorstarPenCannotPowerOnMatchEarly.reason
+      };
+    }
+  } catch (error) {
+    console.error('❌ Error in enhanced Etutorstar Pen Cannot Power On matcher (early):', error);
+  }
+
+  // 0c-etutorstar-pen-cannot-record-early. Try enhanced Etutorstar Pen Cannot Record matcher (VERY HIGH PRIORITY)
+  // This MUST run EARLY to prevent false matches with other recording-related FAQs (like oral questions)
+  // Handles queries about the pen not being able to record (not about oral questions recording)
+  console.log(`🎯 Trying enhanced Etutorstar Pen Cannot Record matcher (early) for: "${userInput}"`);
+  try {
+    const etutorstarPenCannotRecordMatchEarly = enhancedEtutorstarPenCannotRecordMatcher.match(userInput, faqs);
+    if (etutorstarPenCannotRecordMatchEarly && etutorstarPenCannotRecordMatchEarly.confidence >= 0.5) {
+      console.log(`✅ Enhanced Etutorstar Pen Cannot Record match found (early): "${etutorstarPenCannotRecordMatchEarly.faq.questionEn}" (confidence: ${(etutorstarPenCannotRecordMatchEarly.confidence * 100).toFixed(1)}%)`);
+      return {
+        faq: etutorstarPenCannotRecordMatchEarly.faq,
+        score: etutorstarPenCannotRecordMatchEarly.confidence,
+        similarity: etutorstarPenCannotRecordMatchEarly.confidence,
+        matchType: etutorstarPenCannotRecordMatchEarly.matchType,
+        reason: etutorstarPenCannotRecordMatchEarly.reason
+      };
+    }
+  } catch (error) {
+    console.error('❌ Error in enhanced Etutorstar Pen Cannot Record matcher (early):', error);
+  }
+
   // 0c-1a. Try enhanced Curriculum Levels matcher (VERY HIGH PRIORITY - for curriculum levels/subjects/coverage queries)
   // This MUST run BEFORE Curriculum Alignment matcher to distinguish between "what levels" vs "how it aligns"
   console.log(`🎯 Trying enhanced Curriculum Levels matcher for: "${userInput}"`);
@@ -4407,6 +6101,85 @@ async function getFaqAnswerWithAI(userInput) {
     console.error('Enhanced Curriculum Alignment matching (early) failed:', error);
   }
 
+  // 0b-etutorstar-pen-shutdown. Try enhanced Etutorstar Pen Shutdown matcher (VERY HIGH PRIORITY)
+  // This MUST run EARLY, before other matchers to prevent false matches
+  console.log(`🎯 Trying enhanced Etutorstar Pen Shutdown matcher for: "${userInput}"`);
+  try {
+    const etutorstarPenShutdownMatch = enhancedEtutorstarPenShutdownMatcher.match(userInput, faqs);
+    if (etutorstarPenShutdownMatch && etutorstarPenShutdownMatch.confidence >= 0.5) {
+      console.log(`✅ Enhanced Etutorstar Pen Shutdown match found: "${etutorstarPenShutdownMatch.faq.questionEn}" (confidence: ${(etutorstarPenShutdownMatch.confidence * 100).toFixed(1)}%)`);
+      return {
+        faq: etutorstarPenShutdownMatch.faq,
+        score: etutorstarPenShutdownMatch.confidence,
+        similarity: etutorstarPenShutdownMatch.confidence,
+        matchType: etutorstarPenShutdownMatch.matchType,
+        reason: etutorstarPenShutdownMatch.reason
+      };
+    }
+  } catch (error) {
+    console.error('❌ Error in enhanced Etutorstar Pen Shutdown matcher:', error);
+  }
+
+  // 0b-etutorstar-pen-unable-to-copy-file. Try enhanced Etutorstar Pen Unable to Copy File matcher (VERY HIGH PRIORITY)
+  // This MUST run BEFORE audio download matcher to prevent false matches
+  // Handles queries about being unable to copy/transfer files (not "how to download")
+  console.log(`🎯 Trying enhanced Etutorstar Pen Unable to Copy File matcher for: "${userInput}"`);
+  try {
+    const etutorstarPenUnableToCopyFileMatch = enhancedEtutorstarPenUnableToCopyFileMatcher.match(userInput, faqs);
+    if (etutorstarPenUnableToCopyFileMatch && etutorstarPenUnableToCopyFileMatch.confidence >= 0.5) {
+      console.log(`✅ Enhanced Etutorstar Pen Unable to Copy File match found: "${etutorstarPenUnableToCopyFileMatch.faq.questionEn}" (confidence: ${(etutorstarPenUnableToCopyFileMatch.confidence * 100).toFixed(1)}%)`);
+      return {
+        faq: etutorstarPenUnableToCopyFileMatch.faq,
+        score: etutorstarPenUnableToCopyFileMatch.confidence,
+        similarity: etutorstarPenUnableToCopyFileMatch.confidence,
+        matchType: etutorstarPenUnableToCopyFileMatch.matchType,
+        reason: etutorstarPenUnableToCopyFileMatch.reason
+      };
+    }
+  } catch (error) {
+    console.error('❌ Error in enhanced Etutorstar Pen Unable to Copy File matcher:', error);
+  }
+
+  // 0b-etutorstar. Try enhanced Etutorstar Audio Download matcher (VERY HIGH PRIORITY - for audio download queries)
+  // This MUST run EARLY, before curriculum/language content/learning resources matchers to prevent false matches
+  // This MUST run AFTER unable to copy file matcher to prevent false matches
+  console.log(`🎯 Trying enhanced Etutorstar Audio Download matcher for: "${userInput}"`);
+  try {
+    const etutorstarAudioDownloadMatch = enhancedEtutorstarAudioDownloadMatcher.match(userInput, faqs);
+    if (etutorstarAudioDownloadMatch && etutorstarAudioDownloadMatch.confidence >= 0.5) {
+      console.log(`✅ Enhanced Etutorstar Audio Download match found: "${etutorstarAudioDownloadMatch.faq.questionEn}" (confidence: ${(etutorstarAudioDownloadMatch.confidence * 100).toFixed(1)}%)`);
+      return {
+        faq: etutorstarAudioDownloadMatch.faq,
+        score: etutorstarAudioDownloadMatch.confidence,
+        similarity: etutorstarAudioDownloadMatch.confidence,
+        matchType: etutorstarAudioDownloadMatch.matchType,
+        reason: etutorstarAudioDownloadMatch.reason
+      };
+    }
+  } catch (error) {
+    console.error('❌ Error in enhanced Etutorstar Audio Download matcher:', error);
+  }
+
+  // 0c-etutorstar-pen-non-reactive. Try enhanced Etutorstar Pen Non-Reactive matcher (VERY HIGH PRIORITY)
+  // This MUST run AFTER audio download matcher but EARLY to prevent false matches
+  // Handles queries about pen not working/not responding AFTER files are stored/downloaded
+  console.log(`🎯 Trying enhanced Etutorstar Pen Non-Reactive matcher for: "${userInput}"`);
+  try {
+    const etutorstarPenNonReactiveMatch = enhancedEtutorstarPenNonReactiveMatcher.match(userInput, faqs);
+    if (etutorstarPenNonReactiveMatch && etutorstarPenNonReactiveMatch.confidence >= 0.5) {
+      console.log(`✅ Enhanced Etutorstar Pen Non-Reactive match found: "${etutorstarPenNonReactiveMatch.faq.questionEn}" (confidence: ${(etutorstarPenNonReactiveMatch.confidence * 100).toFixed(1)}%)`);
+      return {
+        faq: etutorstarPenNonReactiveMatch.faq,
+        score: etutorstarPenNonReactiveMatch.confidence,
+        similarity: etutorstarPenNonReactiveMatch.confidence,
+        matchType: etutorstarPenNonReactiveMatch.matchType,
+        reason: etutorstarPenNonReactiveMatch.reason
+      };
+    }
+  } catch (error) {
+    console.error('❌ Error in enhanced Etutorstar Pen Non-Reactive matcher:', error);
+  }
+
   // 0a. Try enhanced Learning Resources matcher (for checking/viewing available resources)
   console.log(`🎯 Trying enhanced Learning Resources matcher for: "${userInput}"`);
   try {
@@ -4425,6 +6198,45 @@ async function getFaqAnswerWithAI(userInput) {
     }
   } catch (error) {
     console.error('❌ Error in enhanced Learning Resources matcher:', error);
+  }
+  
+  // 0b-etutorstar-pen-unable-to-copy-file. Try enhanced Etutorstar Pen Unable to Copy File matcher (VERY HIGH PRIORITY)
+  // This MUST run BEFORE audio download matcher to prevent false matches
+  // Handles queries about being unable to copy/transfer files (not "how to download")
+  console.log(`🎯 Trying enhanced Etutorstar Pen Unable to Copy File matcher for: "${userInput}"`);
+  try {
+    const etutorstarPenUnableToCopyFileMatch = enhancedEtutorstarPenUnableToCopyFileMatcher.match(userInput, faqs);
+    if (etutorstarPenUnableToCopyFileMatch && etutorstarPenUnableToCopyFileMatch.confidence >= 0.5) {
+      console.log(`✅ Enhanced Etutorstar Pen Unable to Copy File match found: "${etutorstarPenUnableToCopyFileMatch.faq.questionEn}" (confidence: ${(etutorstarPenUnableToCopyFileMatch.confidence * 100).toFixed(1)}%)`);
+      return {
+        faq: etutorstarPenUnableToCopyFileMatch.faq,
+        score: etutorstarPenUnableToCopyFileMatch.confidence,
+        similarity: etutorstarPenUnableToCopyFileMatch.confidence,
+        matchType: etutorstarPenUnableToCopyFileMatch.matchType,
+        reason: etutorstarPenUnableToCopyFileMatch.reason
+      };
+    }
+  } catch (error) {
+    console.error('❌ Error in enhanced Etutorstar Pen Unable to Copy File matcher:', error);
+  }
+  
+  // This MUST run EARLY, before curriculum/language content matchers to prevent false matches
+  // This MUST run AFTER unable to copy file matcher to prevent false matches
+  console.log(`🎯 Trying enhanced Etutorstar Audio Download matcher for: "${userInput}"`);
+  try {
+    const etutorstarAudioDownloadMatch = enhancedEtutorstarAudioDownloadMatcher.match(userInput, faqs);
+    if (etutorstarAudioDownloadMatch && etutorstarAudioDownloadMatch.confidence >= 0.5) {
+      console.log(`✅ Enhanced Etutorstar Audio Download match found: "${etutorstarAudioDownloadMatch.faq.questionEn}" (confidence: ${(etutorstarAudioDownloadMatch.confidence * 100).toFixed(1)}%)`);
+      return {
+        faq: etutorstarAudioDownloadMatch.faq,
+        score: etutorstarAudioDownloadMatch.confidence,
+        similarity: etutorstarAudioDownloadMatch.confidence,
+        matchType: etutorstarAudioDownloadMatch.matchType,
+        reason: etutorstarAudioDownloadMatch.reason
+      };
+    }
+  } catch (error) {
+    console.error('❌ Error in enhanced Etutorstar Audio Download matcher:', error);
   }
 
   // 0b. Try enhanced Reward Program matcher (highest priority for reward/points queries)
@@ -4840,6 +6652,25 @@ async function getFaqAnswerWithAI(userInput) {
     }
   }
 
+  // 0a-1-2.6. Try enhanced Homework Submission matcher (HIGH PRIORITY - simple homework submission queries)
+  // This MUST run BEFORE eAssignment matcher to catch simple "How to submit my homework?" queries
+  console.log(`🎯 Trying enhanced Homework Submission matcher for: "${userInput}"`);
+  try {
+    const homeworkSubmissionMatch = enhancedHomeworkSubmissionMatcher.match(userInput, faqs);
+    if (homeworkSubmissionMatch && homeworkSubmissionMatch.matched && homeworkSubmissionMatch.confidence >= 0.4) {
+      console.log(`✅ Enhanced Homework Submission match found: "${homeworkSubmissionMatch.faq.questionEn}" (confidence: ${(homeworkSubmissionMatch.confidence * 100).toFixed(1)}%)`);
+      return {
+        faq: homeworkSubmissionMatch.faq,
+        score: homeworkSubmissionMatch.confidence,
+        similarity: homeworkSubmissionMatch.confidence,
+        matchType: homeworkSubmissionMatch.matchType,
+        reason: homeworkSubmissionMatch.reason
+      };
+    }
+  } catch (error) {
+    console.error('❌ Error in enhanced Homework Submission matcher:', error);
+  }
+
   // 0a-2. Try enhanced eAssignment matcher (for STUDENT homework/assignment queries)
   console.log(`🎯 Trying enhanced eAssignment matcher for: "${userInput}"`);
   try {
@@ -4932,27 +6763,35 @@ async function getFaqAnswerWithAI(userInput) {
   }
 
   // 0. Hard-priority routing for clear password reset intent
+  // CRITICAL: Catch ALL password queries to prevent word limit matching
   try {
     const qLower = userInput.toLowerCase();
-
+    
+    // Check for ANY password-related query first
+    const isPasswordQuery = hasPasswordLikeTerm(qLower);
+    
     const isEnglishPasswordReset =
-      qLower.includes('password') &&
+      isPasswordQuery &&
       (qLower.includes('forgot') ||
+        qLower.includes('forgotten') ||
+        qLower.includes('forget') ||
         qLower.includes('lost') ||
         qLower.includes("can't remember") ||
         qLower.includes('cant remember') ||
         qLower.includes('cannot remember') ||
-        qLower.includes('reset'));
+        qLower.includes('reset') ||
+        qLower.includes('change'));
 
     const isChinesePasswordReset =
-      qLower.includes('密码') &&
+      isPasswordQuery &&
       (qLower.includes('忘记') ||
         qLower.includes('忘記') ||
         qLower.includes('丢失') ||
         qLower.includes('記不住') ||
         qLower.includes('重置') ||
         qLower.includes('重设') ||
-        qLower.includes('重設'));
+        qLower.includes('重設') ||
+        qLower.includes('修改'));
 
     // Exclude email-delivery specific cases (handled by EnhancedGetPasswordEmailMatcher)
     const isEmailDeliveryIssue =
@@ -4963,8 +6802,9 @@ async function getFaqAnswerWithAI(userInput) {
         qLower.includes('没有收到') ||
         qLower.includes('沒收到'));
 
-    if ((isEnglishPasswordReset || isChinesePasswordReset) && !isEmailDeliveryIssue) {
-      console.log(`🎯 Hard password reset intent detected for: "${userInput}"`);
+    // Route ANY password query (not just reset queries) to prevent word limit false matches
+    if ((isPasswordQuery || isEnglishPasswordReset || isChinesePasswordReset) && !isEmailDeliveryIssue) {
+      console.log(`🎯 Password query detected (hard routing) for: "${userInput}"`);
 
       // First, try the enhanced matcher
       const passwordResetMatch = await enhancedPasswordResetMatcher.findMatch(userInput);
@@ -5666,6 +7506,13 @@ async function searchEmotionalClassified(userInput) {
 async function performFallbackSearch(userInput, processedQuery) {
   console.log(`🔄 Performing fallback search for: "${userInput}"`);
   
+  // CRITICAL: Exclude password queries to prevent matching "word" in "password" to word limit FAQ
+  const isPasswordQuery = hasPasswordLikeTerm(userInput);
+  if (isPasswordQuery) {
+    console.log(`⏭️ Skipping fallback search for password query: "${userInput}"`);
+    return null;
+  }
+  
   // 1. Try exact FAQ matching first (keep this for performance)
   console.log(`🔍 Trying exact FAQ matching for: "${userInput}"`);
   const userInputLower = userInput.toLowerCase();
@@ -5696,19 +7543,29 @@ async function performFallbackSearch(userInput, processedQuery) {
     };
   }
 
-  // 2. Try semantic search if available
+  // 2. Try semantic search if available (skip for password queries to prevent word limit matching)
   try {
-    if (semanticSearch && semanticSearch.initialized) {
+    if (!isPasswordQuery && semanticSearch && semanticSearch.initialized) {
       console.log(`🔍 Trying semantic search for: "${userInput}"`);
       const semanticResult = await semanticSearch.semanticSearch(userInput, 5);
-      if (semanticResult && semanticResult.length > 0 && semanticResult[0].similarity > 0.4) { // Lower threshold
-        console.log(`🔍 Found good semantic match: "${semanticResult[0].faq.questionEn}" with score ${semanticResult[0].similarity}`);
-        return {
-          faq: semanticResult[0].faq,
-          score: semanticResult[0].similarity,
-          similarity: semanticResult[0].similarity,
-          matchType: 'semantic_match'
-        };
+      // CRITICAL: Exclude word limit FAQ from semantic search results for password queries
+      if (semanticResult && semanticResult.length > 0) {
+        // Filter out word limit FAQ if query is password-related
+        const filteredResults = isPasswordQuery 
+          ? semanticResult.filter(r => 
+              !r.faq.questionEn.toLowerCase().includes('word or length limit') &&
+              !r.faq.questionZh.includes('字数或篇幅限制')
+            )
+          : semanticResult;
+        if (filteredResults.length > 0 && filteredResults[0].similarity > 0.4) {
+          console.log(`🔍 Found good semantic match: "${filteredResults[0].faq.questionEn}" with score ${filteredResults[0].similarity}`);
+          return {
+            faq: filteredResults[0].faq,
+            score: filteredResults[0].similarity,
+            similarity: filteredResults[0].similarity,
+            matchType: 'semantic_match'
+          };
+        }
       }
     }
   } catch (error) {
@@ -5769,7 +7626,8 @@ async function performFallbackSearch(userInput, processedQuery) {
   if (allowAIEnhanced) {
     console.log(`🤖 Using DeepSeek AI for query (ezhishi-related): "${userInput}"`);
     try {
-      const aiResponse = await getAIEnhancedResponse(userInput);
+      // Pass sessionId to get conversation history
+      const aiResponse = await getAIEnhancedResponse(userInput, false, sessionId, conversationHistory);
       if (aiResponse) {
         console.log(`AI provided response for: "${userInput}"`);
         return {
@@ -5805,8 +7663,8 @@ async function performFallbackSearch(userInput, processedQuery) {
   };
 }
 
-// Simplified AI enhancement function with better error handling
-async function getAIEnhancedResponse(userQuery, forceResponse = false) {
+// Enhanced AI enhancement function with conversation history and better DeepSeek utilization
+async function getAIEnhancedResponse(userQuery, forceResponse = false, sessionId = null, conversationHistory = []) {
   try {
     // Check if OpenRouter is configured
     if (!openRouterService.isConfigured()) {
@@ -5816,37 +7674,96 @@ async function getAIEnhancedResponse(userQuery, forceResponse = false) {
 
     console.log('🤖 Attempting AI enhancement for query:', userQuery);
     
-    // Create a more comprehensive context from FAQs - include more FAQs for better coverage
-    const contextFAQs = faqs.slice(0, 25).map((faq, index) => 
-      `${index + 1}. Q: ${faq.questionEn}\n   A: ${faq.answer}`
-    ).join('\n\n');
+    // IMPROVEMENT 1: Use semantic search to find most relevant FAQs instead of first 50
+    let relevantFAQs = [];
+    const maxContextFaqs = 30; // Reduced from 50 to allow more room for conversation history
     
-    let systemPrompt = `You are a helpful customer service assistant for eZhishi, an educational platform for Chinese language learning.
+    try {
+      if (semanticSearch && semanticSearch.initialized) {
+        // Get top 20 most semantically similar FAQs
+        const semanticResults = await semanticSearch.semanticSearch(userQuery, 20);
+        relevantFAQs = semanticResults.map(result => result.faq);
+        console.log(`✅ Found ${relevantFAQs.length} semantically relevant FAQs`);
+      }
+      
+      // If semantic search didn't return enough or isn't available, supplement with keyword matching
+      if (relevantFAQs.length < maxContextFaqs) {
+        const remaining = maxContextFaqs - relevantFAQs.length;
+        // Use keyword-based search to find additional relevant FAQs
+        const queryLower = userQuery.toLowerCase();
+        const queryWords = queryLower.match(/\b[a-z]{3,}\b/g) || [];
+        
+        const keywordMatches = faqs
+          .filter(faq => {
+            // Exclude FAQs already in relevantFAQs
+            if (relevantFAQs.some(rf => rf.questionEn === faq.questionEn)) return false;
+            
+            const faqText = `${faq.questionEn} ${faq.questionZh || ''} ${faq.answer}`.toLowerCase();
+            // Check if any query word appears in FAQ
+            return queryWords.some(word => faqText.includes(word));
+          })
+          .slice(0, remaining);
+        
+        relevantFAQs = [...relevantFAQs, ...keywordMatches];
+        console.log(`✅ Added ${keywordMatches.length} keyword-matched FAQs`);
+      }
+    } catch (semanticError) {
+      console.warn('⚠️ Semantic search failed, using keyword-based selection:', semanticError.message);
+      // Fallback: use first FAQs as before
+      relevantFAQs = faqs.slice(0, maxContextFaqs);
+    }
+    
+    // Ensure we have some FAQs
+    if (relevantFAQs.length === 0) {
+      relevantFAQs = faqs.slice(0, Math.min(20, faqs.length));
+    }
+    
+    // Format FAQs for context (limit answer length to manage tokens)
+    const contextFAQs = relevantFAQs.slice(0, maxContextFaqs).map((faq, index) => {
+      const answerPreview = faq.answer.length > 600 
+        ? faq.answer.substring(0, 600) + '...' 
+        : faq.answer;
+      return `${index + 1}. Q: ${faq.questionEn}${faq.questionZh ? ` / ${faq.questionZh}` : ''}\n   A: ${answerPreview}`;
+    }).join('\n\n');
+    
+    // IMPROVEMENT 2: Consistent conversation history handling (use last 3 exchanges)
+    const maxHistoryExchanges = 3;
+    const recentHistory = conversationHistory && conversationHistory.length > 0 
+      ? conversationHistory.slice(-maxHistoryExchanges)
+      : [];
+    
+    // IMPROVEMENT 3: Build messages array with proper conversation history
+    const messages = [];
+    
+    // Build system prompt (without conversation history - that goes in messages)
+    let systemPrompt = `You are an expert customer service assistant for eZhishi, an educational platform for Chinese language learning.
 
-You have access to FAQ knowledge and your own expertise. Provide accurate, helpful, and contextually relevant responses.
+You have access to relevant FAQ knowledge and your own expertise. Provide accurate, helpful, contextually relevant, and personalized responses.
 
-FAQ Context (use these for specific eZhishi questions):
+RELEVANT FAQ KNOWLEDGE BASE (${relevantFAQs.length} FAQs):
 ${contextFAQs}
 
 RESPONSE GUIDELINES:
-1. For eZhishi-specific questions: Use FAQ answers as primary source, enhance with your knowledge
-2. For Chinese learning questions: Combine FAQ knowledge with linguistic expertise
-3. For general educational questions: Provide helpful guidance based on your knowledge
-4. For technical questions: Use FAQ answers, suggest contacting support for complex issues
-5. For unrelated questions: Politely redirect to customer service or provide brief helpful response
-6. Keep responses concise (2-4 sentences), friendly, and actionable
+1. For eZhishi-specific questions: Use FAQ answers as primary source, enhance with your knowledge and reasoning
+2. For Chinese learning questions: Combine FAQ knowledge with linguistic expertise and learning methodology
+3. For general educational questions: Provide helpful guidance based on your knowledge of education and learning
+4. For technical questions: Use FAQ answers, suggest contacting support for complex account-specific issues
+5. For follow-up questions: Use conversation history to understand context and provide coherent responses
+6. Keep responses informative (3-6 sentences), friendly, actionable, and personalized
 7. If unsure about eZhishi-specific details, suggest contacting support
 8. Use your knowledge to enhance FAQ answers when appropriate
+9. Consider the user's previous questions for better context understanding
+10. Provide step-by-step guidance when helpful
 
 CONTACT INFORMATION:
 - WhatsApp: +65 9012 6012
 - Email: service@ecombay.com
 
-Remember: Be helpful, accurate, and maintain eZhishi's educational focus.`;
+Remember: Be helpful, accurate, context-aware, and maintain eZhishi's educational focus.`;
 
     // If forcing AI response, be more restrictive about unrelated topics
     if (forceResponse) {
-      systemPrompt = `You are a helpful customer service assistant for eZhishi, an educational platform for Chinese language learning.
+      systemPrompt = `You are an expert customer service assistant for eZhishi, an educational platform for Chinese language learning.
 
 You can provide helpful responses to queries related to:
 - eZhishi platform questions and technical support
@@ -5855,43 +7772,110 @@ You can provide helpful responses to queries related to:
 - Learning technology and software
 - Parent/child learning support
 
-FAQ Context:
+RELEVANT FAQ KNOWLEDGE BASE (${relevantFAQs.length} FAQs):
 ${contextFAQs}
 
 STRICT GUIDELINES:
 - Focus on eZhishi and educational topics only
-- For eZhishi-specific questions: Use FAQ context + your knowledge
-- For Chinese learning questions: Provide helpful guidance
-- For educational questions: Share expertise on learning methods
-- Keep responses friendly, concise, and informative
+- For eZhishi-specific questions: Use FAQ context + your knowledge + reasoning
+- For Chinese learning questions: Provide helpful guidance with examples
+- For educational questions: Share expertise on learning methods and best practices
+- Keep responses informative (3-6 sentences), friendly, and actionable
 - Only suggest contacting customer service for specific account issues
 - If query is unrelated to eZhishi/education: Politely redirect to customer service
+- Use conversation history to provide context-aware responses
 
 CONTACT: WhatsApp +65 9012 6012 or email service@ecombay.com`;
     }
     
-    const messages = [
-      {
-        role: 'system',
-        content: systemPrompt
-      },
-      {
-        role: 'user',
-        content: userQuery
-      }
-    ];
-
-    console.log('🤖 Sending request to OpenRouter API...');
-    const completion = await openRouterService.createCompletion(messages, {
-      temperature: forceResponse ? 0.7 : 0.3, // Higher temperature for more creative responses when forced
-      maxTokens: forceResponse ? 600 : 400,
-      topP: 0.9, // Add top_p for better response quality
-      frequencyPenalty: 0.1, // Slight frequency penalty to reduce repetition
-      presencePenalty: 0.1 // Slight presence penalty for more diverse responses
+    messages.push({
+      role: 'system',
+      content: systemPrompt
     });
 
-    const response = completion.choices[0]?.message?.content;
-    console.log('🤖 AI response received:', response ? 'Success' : 'No content');
+    // IMPROVEMENT 4: Add conversation history as proper message sequence
+    if (recentHistory.length > 0) {
+      recentHistory.forEach(msg => {
+        if (msg.query && msg.query.trim()) {
+          messages.push({
+            role: 'user',
+            content: msg.query
+          });
+        }
+        if (msg.response && msg.response.trim()) {
+          // Limit response length to manage tokens (300 chars per history response)
+          const truncatedResponse = msg.response.length > 300 
+            ? msg.response.substring(0, 300) + '...' 
+            : msg.response;
+          messages.push({
+            role: 'assistant',
+            content: truncatedResponse
+          });
+        }
+      });
+    }
+
+    // Add current user query
+    messages.push({
+      role: 'user',
+      content: userQuery
+    });
+
+    // IMPROVEMENT 5: Estimate token usage and adjust if needed
+    // Rough estimate: 1 token ≈ 4 characters for English, 1.5 for Chinese
+    const estimatedTokens = JSON.stringify(messages).length / 3; // Conservative estimate
+    const maxTokens = forceResponse ? 1200 : 1000;
+    
+    if (estimatedTokens > 3000) { // If context is too large, reduce FAQ count
+      console.warn(`⚠️ Large context detected (~${Math.round(estimatedTokens)} tokens), reducing FAQ count`);
+      const reducedFAQs = relevantFAQs.slice(0, Math.max(10, maxContextFaqs - 10));
+      const reducedContext = reducedFAQs.map((faq, index) => {
+        const answerPreview = faq.answer.length > 400 
+          ? faq.answer.substring(0, 400) + '...' 
+          : faq.answer;
+        return `${index + 1}. Q: ${faq.questionEn}${faq.questionZh ? ` / ${faq.questionZh}` : ''}\n   A: ${answerPreview}`;
+      }).join('\n\n');
+      
+      // Update system prompt with reduced context
+      messages[0].content = messages[0].content.replace(
+        /RELEVANT FAQ KNOWLEDGE BASE.*?(?=RESPONSE GUIDELINES|STRICT GUIDELINES)/s,
+        `RELEVANT FAQ KNOWLEDGE BASE (${reducedFAQs.length} FAQs):\n${reducedContext}\n\n`
+      );
+    }
+
+    console.log(`🤖 Sending request to OpenRouter API (${messages.length} messages, ~${Math.round(estimatedTokens)} tokens)...`);
+    const completion = await openRouterService.createCompletion(messages, {
+      temperature: forceResponse ? 0.7 : 0.5,
+      maxTokens: maxTokens,
+      topP: 0.95,
+      frequencyPenalty: 0.2,
+      presencePenalty: 0.2
+    });
+
+    let response = completion.choices[0]?.message?.content;
+    
+    // IMPROVEMENT 6: Validate and sanitize response
+    if (response) {
+      response = response.trim();
+      
+      // Remove any potential markdown code blocks if present
+      response = response.replace(/^```[\s\S]*?```$/gm, '').trim();
+      
+      // Ensure minimum length (at least 20 characters)
+      if (response.length < 20) {
+        console.warn('⚠️ AI response too short, may be incomplete');
+      }
+      
+      // Ensure maximum reasonable length (cap at 2000 chars)
+      if (response.length > 2000) {
+        console.warn('⚠️ AI response very long, truncating');
+        response = response.substring(0, 2000) + '...';
+      }
+      
+      console.log(`✅ AI response received: ${response.length} chars`);
+    } else {
+      console.warn('⚠️ AI returned empty response');
+    }
     
     return response || null;
   } catch (error) {
@@ -5948,17 +7932,36 @@ async function performDeepSeekEnhancedSearch(query, faqs) {
 
     console.log('🤖 Using DeepSeek for intelligent FAQ matching');
     
-    // Include more FAQs in context for better matching
-    const faqContext = faqs.slice(0, 30).map((faq, index) => 
-      `${index + 1}. Q: ${faq.questionEn}\n   A: ${faq.answer.substring(0, 300)}...`
-    ).join('\n\n');
+    // Use significantly more FAQs - up to 100 or all if less than 100
+    const maxFaqs = Math.min(faqs.length, 100);
+    const selectedFaqs = faqs.slice(0, maxFaqs);
+    
+    // Use full FAQ answers instead of truncating - DeepSeek can handle more context
+    const faqContext = selectedFaqs.map((faq, index) => {
+      // Use full answer, but limit to 800 chars per FAQ to stay within token limits
+      const answerPreview = faq.answer.length > 800 
+        ? faq.answer.substring(0, 800) + '...' 
+        : faq.answer;
+      return `${index + 1}. Q: ${faq.questionEn}${faq.questionZh ? ` / ${faq.questionZh}` : ''}\n   A: ${answerPreview}`;
+    }).join('\n\n');
     
     const systemPrompt = `You are an expert FAQ matching assistant for eZhishi, an educational platform for Chinese language learning.
 
-Your task is to analyze the user's query and determine if it matches any FAQ from the provided list.
+Your task is to analyze the user's query and determine if it matches any FAQ from the provided list using advanced semantic understanding and reasoning.
 
-Available FAQs:
+Available FAQs (${maxFaqs} total):
 ${faqContext}
+
+ANALYSIS PROCESS:
+1. First, understand the user's intent and core question
+2. Consider semantic similarity, synonyms, paraphrasing, and context
+3. Understand both English and Chinese queries (including mixed language)
+4. Think step-by-step: What is the user really asking? What category does it belong to?
+5. Match against FAQs considering:
+   - Direct keyword matches
+   - Semantic similarity (same meaning, different words)
+   - Intent matching (user wants X, FAQ answers X)
+   - Context clues (implied questions, follow-ups)
 
 CRITICAL INSTRUCTIONS:
 1. Analyze the user's query carefully for intent and context
@@ -5967,16 +7970,18 @@ CRITICAL INSTRUCTIONS:
 4. Consider variations in how people ask the same question
 5. If the query is related to eZhishi but not in FAQs, respond with "GENERAL_EZHISHI"
 6. If the query is completely unrelated to eZhishi, respond with "UNRELATED"
-7. If you find a relevant FAQ, respond with ONLY the FAQ number (1-30)
+7. If you find a relevant FAQ, respond with ONLY the FAQ number (1-${maxFaqs})
 8. Be strict about relevance - only match if the FAQ actually answers the user's question
-9. Consider synonyms and paraphrasing (e.g., "forgot password" = "reset password")
+9. Consider synonyms and paraphrasing (e.g., "forgot password" = "reset password" = "can't login")
 10. Pay attention to context clues and user intent
+11. For multi-part queries, identify the primary question
 
 MATCHING GUIDELINES:
-- Account/Login issues: Look for password, login, account, registration FAQs
-- Technical problems: Look for app, website, device, browser FAQs  
-- Learning questions: Look for study, practice, progress, difficulty FAQs (ONLY for Chinese language learning)
-- Payment/Billing: Look for subscription, payment, billing FAQs
+- Account/Login issues: Look for password, login, account, registration, access FAQs
+- Technical problems: Look for app, website, device, browser, error, bug FAQs  
+- Learning questions: Look for study, practice, progress, difficulty, homework FAQs (ONLY for Chinese language learning)
+- Payment/Billing: Look for subscription, payment, billing, purchase, order FAQs
+- Product questions: Look for pen, device, hardware, warranty FAQs
 - General Chinese learning: Use "GENERAL_EZHISHI" if not in specific FAQs
 - Completely unrelated topics: Use "UNRELATED"
 
@@ -5999,7 +8004,7 @@ EXAMPLES:
 
 User Query: "${query}"
 
-Response (ONLY: FAQ number, GENERAL_EZHISHI, or UNRELATED):`;
+Think step-by-step, then respond with ONLY: FAQ number (1-${maxFaqs}), GENERAL_EZHISHI, or UNRELATED`;
 
     const messages = [
       {
@@ -6014,7 +8019,7 @@ Response (ONLY: FAQ number, GENERAL_EZHISHI, or UNRELATED):`;
 
     const completion = await openRouterService.createCompletion(messages, {
       temperature: 0.1, // Low temperature for consistent matching
-      maxTokens: 50
+      maxTokens: 100 // Increased from 50 to allow for reasoning
     });
 
     const response = completion.choices[0]?.message?.content?.trim();
@@ -6043,18 +8048,24 @@ Response (ONLY: FAQ number, GENERAL_EZHISHI, or UNRELATED):`;
       };
     }
     
-    const match = response.match(/^(\d+)$/);
+    // Enhanced parsing - handle various response formats
+    // Try to extract FAQ number from response (could be "1", "FAQ 1", "Number 1", etc.)
+    const match = response.match(/\b(\d+)\b/);
     if (match) {
       const faqIndex = parseInt(match[1]) - 1;
-      if (faqIndex >= 0 && faqIndex < faqs.length) {
+      // Check against selected FAQs range, not all FAQs
+      const maxFaqs = Math.min(faqs.length, 100);
+      if (faqIndex >= 0 && faqIndex < maxFaqs) {
         const selectedFaq = faqs[faqIndex];
         console.log(`✅ DeepSeek matched FAQ ${faqIndex + 1}: "${selectedFaq.questionEn}"`);
         return {
           faq: selectedFaq,
-          score: 0.9, // High confidence for DeepSeek matches
-          similarity: 0.9,
+          score: 0.95, // Higher confidence for DeepSeek matches with more context
+          similarity: 0.95,
           matchType: 'deepseek_enhanced'
         };
+      } else {
+        console.log(`⚠️ DeepSeek returned FAQ number ${faqIndex + 1} but it's out of range (max: ${maxFaqs})`);
       }
     }
     
@@ -6070,6 +8081,13 @@ Response (ONLY: FAQ number, GENERAL_EZHISHI, or UNRELATED):`;
 // Enhanced basic search function with question variations
 function performBasicSearch(query, faqs) {
   console.log(`🔍 Performing enhanced basic search for: "${query}"`);
+  
+  // CRITICAL: Exclude password queries to prevent matching "word" in "password" to word limit FAQ
+  const isPasswordQuery = hasPasswordLikeTerm(query);
+  if (isPasswordQuery) {
+    console.log(`⏭️ Skipping basic search for password query: "${query}"`);
+    return null;
+  }
   
   // Check if this query should fallback before doing any search
   if (shouldFallback(query)) {
@@ -6194,11 +8212,28 @@ function performBasicSearch(query, faqs) {
       
       // Score for question word matches
       for (const queryWord of queryWords) {
-        if (questionWords.some(qw => qw.includes(queryWord) || queryWord.includes(qw))) {
-          score += 4; // Higher weight for question matches
+        // CRITICAL: Skip matching "word" if query contains password to prevent false matches
+        if (queryWord === 'word' && hasPasswordLikeTerm(queryLower)) {
+          continue; // Skip "word" matching when query contains password-related terms
         }
-        if (answerWords.some(aw => aw.includes(queryWord) || queryWord.includes(aw))) {
-          score += 1.5; // Lower weight for answer matches
+        
+        // Use word boundaries for short words like "word" to avoid substring matches
+        const useWordBoundary = queryWord.length <= 4;
+        if (useWordBoundary) {
+          const wordBoundaryRegex = new RegExp(`\\b${queryWord.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i');
+          if (questionWords.some(qw => wordBoundaryRegex.test(qw))) {
+            score += 4; // Higher weight for question matches
+          }
+          if (answerWords.some(aw => wordBoundaryRegex.test(aw))) {
+            score += 1.5; // Lower weight for answer matches
+          }
+        } else {
+          if (questionWords.some(qw => qw.includes(queryWord) || queryWord.includes(qw))) {
+            score += 4; // Higher weight for question matches
+          }
+          if (answerWords.some(aw => aw.includes(queryWord) || queryWord.includes(aw))) {
+            score += 1.5; // Lower weight for answer matches
+          }
         }
         if (categoryText.includes(queryWord)) {
           score += 2; // Medium weight for category matches
@@ -6364,23 +8399,89 @@ function preprocessQuery(query) {
   // Remove extra whitespace
   processed = processed.replace(/\s+/g, ' ');
   
-  // Common query normalizations and synonyms
+  // Enhanced query normalizations and synonyms (English and Chinese)
   const normalizations = {
-    'password reset': ['forgot password', 'lost password', 'cant login', 'login problem', 'reset password', 'forgotten password', 'password forgotten', 'cant sign in', 'sign in problem'],
-    'login help': ['help login', 'login assistance', 'cant access', 'access problem', 'sign in help', 'login support'],
-    'account access': ['access account', 'get into account', 'open account', 'enter account', 'use account'],
-    'subscription': ['billing', 'payment', 'cancel', 'renew', 'subscription', 'pay for', 'cost', 'fee'],
-    'technical support': ['app not working', 'website down', 'error', 'bug', 'problem', 'not working', 'broken', 'issue'],
-    'learning progress': ['how am i doing', 'my progress', 'study results', 'performance', 'how well am i doing', 'check progress'],
-    'chinese learning': ['learn chinese', 'study chinese', 'mandarin', 'chinese language', 'practice chinese', 'improve chinese'],
-    'parent support': ['help my child', 'parent guide', 'child learning', 'family support', 'help child', 'support child'],
-    'device access': ['phone', 'mobile', 'tablet', 'ipad', 'computer', 'laptop', 'browser', 'app'],
-    'content access': ['what can i use', 'available content', 'whats included', 'what do i have access to', 'learning materials'],
-    'assignment help': ['homework', 'assignment', 'task', 'exercise', 'practice work', 'school work'],
-    'account management': ['change password', 'update account', 'modify account', 'account settings', 'profile settings']
+    'password reset': [
+      // English
+      'forgot password', 'lost password', 'cant login', 'login problem', 'reset password', 
+      'forgotten password', 'password forgotten', 'cant sign in', 'sign in problem',
+      'password reset', 'change password', 'update password', 'new password',
+      // Chinese
+      '忘记密码', '密码忘记', '重置密码', '修改密码', '改密码', '换密码', '密码重置'
+    ],
+    'login help': [
+      // English
+      'help login', 'login assistance', 'cant access', 'access problem', 'sign in help', 
+      'login support', 'cannot login', 'unable to login', 'login failed', 'login issue',
+      // Chinese
+      '登录帮助', '无法登录', '不能登录', '登录不了', '登录问题', '登不进去', '进不去'
+    ],
+    'account access': [
+      // English
+      'access account', 'get into account', 'open account', 'enter account', 'use account',
+      'account login', 'sign in account',
+      // Chinese
+      '访问账号', '进入账号', '使用账号', '账号登录', '登入账号'
+    ],
+    'subscription': [
+      // English
+      'billing', 'payment', 'cancel', 'renew', 'subscription', 'pay for', 'cost', 'fee',
+      'pricing', 'price', 'pay', 'paid', 'free', 'charge',
+      // Chinese
+      '订阅', '付费', '付款', '费用', '价格', '收费', '免费', '取消订阅', '续费'
+    ],
+    'technical support': [
+      // English
+      'app not working', 'website down', 'error', 'bug', 'problem', 'not working', 
+      'broken', 'issue', 'technical issue', 'technical problem', 'system error',
+      // Chinese
+      '技术问题', '系统问题', '出错了', '不能用', '不工作', '故障', '问题'
+    ],
+    'learning progress': [
+      // English
+      'how am i doing', 'my progress', 'study results', 'performance', 'how well am i doing', 
+      'check progress', 'view progress', 'track progress',
+      // Chinese
+      '学习进度', '我的进度', '查看进度', '学习情况', '学习成果', '成绩'
+    ],
+    'chinese learning': [
+      // English
+      'learn chinese', 'study chinese', 'mandarin', 'chinese language', 'practice chinese', 
+      'improve chinese', 'chinese practice',
+      // Chinese
+      '学中文', '学华文', '中文学习', '华文学习', '练习中文', '提高中文'
+    ],
+    'device access': [
+      // English
+      'phone', 'mobile', 'tablet', 'ipad', 'computer', 'laptop', 'browser', 'app',
+      'device', 'handphone', 'smartphone',
+      // Chinese
+      '手机', '平板', '电脑', '设备', '应用程序', 'app', '浏览器'
+    ],
+    'assignment help': [
+      // English
+      'homework', 'assignment', 'task', 'exercise', 'practice work', 'school work',
+      'submit assignment', 'complete assignment',
+      // Chinese
+      '作业', '练习', '题目', '提交作业', '完成作业', '练习题'
+    ],
+    'account management': [
+      // English
+      'change password', 'update account', 'modify account', 'account settings', 'profile settings',
+      'edit account', 'update profile',
+      // Chinese
+      '修改账号', '更新账号', '账号设置', '个人设置', '编辑账号'
+    ],
+    'contact support': [
+      // English
+      'contact', 'help', 'support', 'customer service', 'talk to agent', 'speak to someone',
+      'get help', 'need help', 'assistance',
+      // Chinese
+      '联系', '帮助', '客服', '支持', '人工服务', '找客服', '需要帮助'
+    ]
   };
   
-  // Check for normalized terms and add them to the query
+  // Check for normalized terms and add them to the query (supports both English and Chinese)
   for (const [category, variations] of Object.entries(normalizations)) {
     if (variations.some(variant => processed.includes(variant))) {
       processed = processed + ' ' + category;
@@ -6388,20 +8489,62 @@ function preprocessQuery(query) {
     }
   }
   
-  // Add common question variations
+  // Add common question variations (English and Chinese)
   const questionVariations = {
-    'how': ['how do i', 'how can i', 'how to', 'how should i', 'what is the way to'],
-    'what': ['what is', 'what are', 'what does', 'what do', 'what should'],
-    'why': ['why cant', 'why is', 'why does', 'why do', 'why am i'],
-    'when': ['when can', 'when will', 'when does', 'when do'],
-    'where': ['where can', 'where do', 'where is', 'where are']
+    'how': [
+      // English
+      'how do i', 'how can i', 'how to', 'how should i', 'what is the way to',
+      // Chinese
+      '如何', '怎样', '怎么', '怎么做', '如何做'
+    ],
+    'what': [
+      // English
+      'what is', 'what are', 'what does', 'what do', 'what should',
+      // Chinese
+      '什么是', '什么', '有哪些', '有什么'
+    ],
+    'why': [
+      // English
+      'why cant', 'why is', 'why does', 'why do', 'why am i',
+      // Chinese
+      '为什么', '为何', '为啥'
+    ],
+    'when': [
+      // English
+      'when can', 'when will', 'when does', 'when do',
+      // Chinese
+      '什么时候', '何时', '几时'
+    ],
+    'where': [
+      // English
+      'where can', 'where do', 'where is', 'where are',
+      // Chinese
+      '哪里', '在哪', '什么地方'
+    ]
   };
   
-  // Add question variations to help with matching
+  // Add question variations to help with matching (supports both languages)
   for (const [questionType, variations] of Object.entries(questionVariations)) {
-    if (variations.some(variant => processed.startsWith(variant))) {
+    if (variations.some(variant => processed.startsWith(variant) || processed.includes(variant))) {
       processed = processed + ' ' + questionType;
       break;
+    }
+  }
+  
+  // Normalize common Chinese variations
+  const chineseNormalizations = {
+    '登录': ['登入', '登陆', '登錄'],
+    '密码': ['密碼', '口令'],
+    '账号': ['帳號', '账户', '帳戶', '账户'],
+    '问题': ['問題', '疑问', '疑問'],
+    '帮助': ['幫助', '協助', '协助'],
+    '忘记': ['忘記', '忘掉'],
+    '重置': ['重設', '重新设置', '重新設置']
+  };
+  
+  for (const [standard, variants] of Object.entries(chineseNormalizations)) {
+    if (variants.some(variant => processed.includes(variant))) {
+      processed = processed.replace(new RegExp(variants.join('|'), 'g'), standard);
     }
   }
   

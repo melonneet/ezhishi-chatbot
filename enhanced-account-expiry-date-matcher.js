@@ -68,8 +68,25 @@ export default class EnhancedAccountExpiryDateMatcher {
       /怎么办/i,
       /该怎么办/i,
       /help.*expired/i,
-      /expired.*help/i
+      /expired.*help/i,
+      // Exclude password expired queries - these should go to password expired matcher
+      /password.*expired/i,
+      /expired.*password/i,
+      /密码.*过期/i,
+      /过期.*密码/i,
+      /(daughter|son|child|kid|children).*password.*expired/i,
+      /(女儿|儿子|孩子|小孩).*密码.*过期/i
     ];
+    
+    // Exclude password expired queries - these should go to password expired matcher
+    const hasPasswordExpired = /password.*expired|expired.*password|密码.*过期|过期.*密码/i.test(queryLower) ||
+                                /密码.*过期|过期.*密码/.test(originalQuery) ||
+                                /(daughter|son|child|kid|children).*password.*expired/i.test(queryLower) ||
+                                /(女儿|儿子|孩子|小孩).*密码.*过期/.test(originalQuery);
+    
+    if (hasPasswordExpired) {
+      return false;
+    }
     
     // Exclude redemption/reward queries - these should go to reward delivery matcher
     // Check if query is about redemption/rewards (not account expiry)

@@ -19,6 +19,11 @@ class EnhancedContactSupportMatcher {
       /(what|where)\s+(is|are)\s+(the|ezhishi\s+)?(support|customer\s+service|helpdesk|help\s+desk)\s+(contact|phone|email|whatsapp|number|information|details|hours|operating\s+hours)/i,
       /(need|want|require)\s+(help|assistance|support|further\s+assistance)\s*[,.]?\s*(how|who|where)\s+(can|do|should)\s+i\s+(contact|reach|get\s+in\s+touch|speak|talk)/i,
       /(can|may)\s+i\s+(talk|speak)\s+(to|with)\s+(a\s+)?(customer\s+service\s+)?(agent|representative|person|someone)/i,
+      /(can|may)\s+i\s+(talk|speak|chat)\s+(to|with)\s+(a\s+)?(real|live)?\s*(person|human|someone|somebody)/i,
+      /(is|are)\s+there\s+(a\s+)?(real|live)?\s*(person|human|someone|somebody)\s+(i\s+)?(can\s+)?(talk|speak|chat)\s+(to|with)/i,
+      /(speak|talk|chat)\s+(with|to)\s+(a\s+)?(real|live)?\s*(person|human|someone|somebody)/i,
+      /(human|person|someone|somebody)\s+(to\s+)?(talk|speak|chat)\s+(to|with)/i,
+      /(who)\s+can\s+i\s+(speak|talk|chat)\s+(with|to).*(ezhishi|support|someone|person|human)/i,
       /(how|what)\s+(to|do)\s+(contact|reach|get\s+in\s+touch)\s+(with\s+)?(ezhishi\s+)?(support|customer\s+service|helpdesk|help\s+desk|service)/i,
       /(support|customer\s+service|helpdesk|help\s+desk)\s+(phone|email|whatsapp|contact|number|information)/i,
       /(phone|email|whatsapp|contact)\s+(number|address|information|details)\s+(for|of)\s+(ezhishi\s+)?(support|customer\s+service|helpdesk|help\s+desk|service)/i,
@@ -35,13 +40,18 @@ class EnhancedContactSupportMatcher {
       /(可以|能)\s*(和|与)\s*(客服|支持|服务)\s*(联系|联络|联系到|找到|联系上|说话|交谈)/i,
       /(客服|支持|服务)\s*(电话|邮箱|whatsapp|联系|号码|信息)/i,
       /(电话|邮箱|whatsapp|联系)\s*(号码|地址|信息|详情)\s*(是|为|的)/i,
+      /(有|有没有)\s*(真人|人工)\s*(客服|服务|支持)?\s*(可以)?\s*(直接)?\s*(联系|联络|沟通|说话|交谈)/i,
+      /(找|联系|联络)\s*(真人|人工)\s*(客服|客服人员|客服代表|服务人员)/i,
+      /(可以)?\s*(和|跟)\s*(真人|人工)\s*(客服|客服人员|客服代表)\s*(说话|聊天|沟通)/i,
+      /(找|询问)\s*个人\s*(直接)?\s*(问|咨询|问问题)/i,
+      /(我)?\s*(想|需要)\s*(和|跟)?\s*(真人|人工)\s*(说话|讲|聊|沟通)/i,
     ];
     
     this.contactKeywords = [
       'contact', 'support', 'customer service', 'helpdesk', 'help desk', 'service',
-      'phone', 'email', 'whatsapp', 'hotline', 'reach', 'get in touch', 'speak to', 'talk to',
-      'assistance', 'further assistance', 'help', 'agent', 'representative',
-      '联系', '客服', '支持', '服务', '技术支持', '客户服务', '帮助', '电话', '邮箱'
+      'phone', 'email', 'whatsapp', 'hotline', 'reach', 'get in touch', 'speak to', 'talk to', 'speak with', 'talk with',
+      'assistance', 'further assistance', 'help', 'agent', 'representative', 'person', 'someone', 'somebody', 'human', 'live agent', 'real person',
+      '联系', '客服', '支持', '服务', '技术支持', '客户服务', '帮助', '电话', '邮箱', '真人', '人工', '真人客服', '人工客服'
     ];
     
     this.targetFAQs = [
@@ -65,6 +75,10 @@ class EnhancedContactSupportMatcher {
       pattern.test(userInput)
     );
     
+    const hasPersonTerm = /(person|someone|somebody|human|真人|人工)/i.test(userInput);
+    const hasSpeakVerb = /(speak|talk|chat|说话|沟通|交谈|聊天)/i.test(userInput);
+    const hasPersonSpeakIntent = hasPersonTerm && hasSpeakVerb;
+    
     if (!patternMatch) {
       // Check for keyword matches
       const keywordMatches = this.contactKeywords.filter(keyword => 
@@ -72,10 +86,11 @@ class EnhancedContactSupportMatcher {
       );
       
       // Need at least 2 contact-related keywords or one strong keyword
-      const strongKeywords = ['contact', 'support', 'customer service', 'helpdesk', 'phone', 'email', 'whatsapp', '联系', '客服', '支持'];
+      const strongKeywords = ['contact', 'support', 'customer service', 'helpdesk', 'phone', 'email', 'whatsapp', 'hotline', 'person', 'someone', 'human', '真人', '人工', '联系', '客服', '支持'];
       const hasStrongKeyword = strongKeywords.some(kw => normalizedInput.includes(kw.toLowerCase()));
       
-      if (keywordMatches.length < 2 && !hasStrongKeyword) {
+      // Heuristic: asking to speak/talk + person/human should qualify
+      if (keywordMatches.length < 2 && !hasStrongKeyword && !hasPersonSpeakIntent) {
         return { success: false };
       }
     }
@@ -115,6 +130,9 @@ class EnhancedContactSupportMatcher {
         normalizedInput.includes(keyword.toLowerCase())
       );
       confidence = Math.min(0.9, 0.6 + (keywordMatches.length * 0.1));
+      if (hasPersonTerm && hasSpeakVerb) {
+        confidence = Math.max(confidence, 0.9);
+      }
     }
     
     // Exact question match gets perfect confidence

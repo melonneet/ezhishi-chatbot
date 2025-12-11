@@ -233,7 +233,11 @@ export default class EnhancedCurriculumAlignmentMatcher {
       /change\s+curriculum/i,
       /update\s+curriculum/i,
       /modify\s+curriculum/i,
-      /curriculum\s+settings/i
+      /curriculum\s+settings/i,
+      // Audio download queries (should use Etutorstar audio download matcher)
+      /(?:download|下载|下載|添加|传输|傳輸).*(?:audio|音频|音頻|音档|音檔|sound|声音|聲音).*(?:to|到|for|进|進).*(?:etutorstar|learning pen|pen|点读笔|點讀筆|笔|筆)/i,
+      /(?:点读笔|點讀筆|笔|筆|etutorstar|learning pen).*(?:download|下载|下載|添加|传输|傳輸).*(?:audio|音频|音頻|音档|音檔|sound|声音|聲音)/i,
+      /(?:如何|怎样|怎樣|怎么|怎麼|哪里|哪裡).*(?:下载|下載|添加|传输|傳輸).*(?:音频|音頻|音档|音檔|声音|聲音).*(?:到|进|進).*(?:点读笔|點讀筆|笔|筆|etutorstar|learning pen)/i
     ];
   }
 

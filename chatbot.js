@@ -179,19 +179,6 @@
                     gap: 2px;
                 }
                 
-                .ezhishi-header-subtitle {
-                    font-size: 11px;
-                    opacity: 0.9;
-                    cursor: pointer;
-                    text-decoration: underline;
-                    margin: 0;
-                    line-height: 1;
-                }
-                
-                .ezhishi-header-subtitle:hover {
-                    opacity: 1;
-                }
-                
                 .ezhishi-chat-close {
                     background: none;
                     border: none;
@@ -297,8 +284,6 @@
                     cursor: not-allowed;
                 }
                 
-
-                
                 .ezhishi-typing {
                     display: flex;
                     align-items: center;
@@ -381,6 +366,82 @@
                 .ezhishi-related-btn:hover {
                   background: #e3f2fd;
                 }
+                .ezhishi-suggested-questions {
+                  padding: 6px 0 4px 10px;
+                  background: transparent;
+                  border-top: none;
+                }
+                .ezhishi-suggested-questions-title {
+                  font-size: 12px;
+                  font-weight: 600;
+                  color: #007bff;
+                  margin: 0 0 6px 0;
+                }
+                .ezhishi-suggested-question-btn {
+                  display: block;
+                  background: transparent;
+                  color: #007bff;
+                  border: none;
+                  border-radius: 0;
+                  margin: 4px 0;
+                  padding: 6px 0;
+                  cursor: pointer;
+                  text-align: left;
+                  width: 100%;
+                  font-size: 12px;
+                  transition: color 0.2s;
+                  word-wrap: break-word;
+                }
+                .ezhishi-suggested-question-btn:hover {
+                  color: #0062cc;
+                  text-decoration: underline;
+                }
+                .ezhishi-feedback-buttons {
+                  display: flex;
+                  gap: 8px;
+                  margin-top: 8px;
+                  padding-top: 8px;
+                  border-top: 1px solid #e0e0e0;
+                }
+                .ezhishi-feedback-btn {
+                  background: #f1f8ff;
+                  color: #007bff;
+                  border: 1px solid #007bff;
+                  border-radius: 4px;
+                  padding: 4px 12px;
+                  cursor: pointer;
+                  font-size: 12px;
+                  transition: all 0.2s;
+                }
+                .ezhishi-feedback-btn:hover {
+                  background: #007bff;
+                  color: white;
+                }
+                .ezhishi-feedback-btn.selected {
+                  background: #007bff;
+                  color: white;
+                }
+                .ezhishi-contact-info {
+                  margin-top: 12px;
+                  padding: 12px;
+                  background: #fff3cd;
+                  border-left: 4px solid #ffc107;
+                  border-radius: 4px;
+                  font-size: 13px;
+                  line-height: 1.6;
+                }
+                .ezhishi-contact-info strong {
+                  display: block;
+                  margin-bottom: 6px;
+                  color: #856404;
+                }
+                .ezhishi-contact-info a {
+                  color: #007bff;
+                  text-decoration: none;
+                }
+                .ezhishi-contact-info a:hover {
+                  text-decoration: underline;
+                }
             `;
             document.head.appendChild(style);
 
@@ -396,7 +457,7 @@
                 <div class="ezhishi-chat-window" id="ezhishi-chat-window">
                     <div class="ezhishi-chat-header">
                         <div class="ezhishi-header-content">
-                            <div class="ezhishi-header-title">eZhishi Digital Assistant</div>
+                            <div class="ezhishi-header-title">${this.config.title}</div>
                         </div>
                         <div class="ezhishi-header-right">
                             <button class="ezhishi-chat-close" id="ezhishi-chat-close">&times;</button>
@@ -410,7 +471,12 @@
                             </div>
                             <div class="ezhishi-message-time">${new Date().toLocaleTimeString()}</div>
                         </div>
-
+                    </div>
+                    <div class="ezhishi-suggested-questions" id="ezhishi-suggested-questions">
+                        <div class="ezhishi-suggested-questions-title">Common Questions:</div>
+                        <div id="ezhishi-common-questions-list">
+                            <!-- Common questions will be loaded here -->
+                        </div>
                     </div>
                     <div class="ezhishi-chat-input-container">
                         <input type="text" class="ezhishi-chat-input" id="ezhishi-chat-input" placeholder="Type your question...">
@@ -434,6 +500,25 @@
             // Add personal data warning as a separate message
             this.addMessage('Please DO NOT share personal data (e.g. name, NRIC, passport no., address) in this chat. If shared, it will be treated as consented, but will not be used and will be deleted by eZhishi.', 'bot');
 
+            // Load common questions from API
+            this.loadCommonQuestions();
+
+            // Add click functionality to suggested questions (delegated event listener)
+            const suggestedContainer = document.getElementById('ezhishi-suggested-questions');
+            if (suggestedContainer) {
+                suggestedContainer.addEventListener('click', (e) => {
+                    if (e.target.classList.contains('ezhishi-suggested-question-btn')) {
+                        const question = e.target.getAttribute('data-question');
+                        // Hide suggested questions after clicking
+                        suggestedContainer.style.display = 'none';
+                        // Send the question
+                        const input = document.getElementById('ezhishi-chat-input');
+                        input.value = question;
+                        document.getElementById('ezhishi-chat-send').click();
+                    }
+                });
+            }
+
             // Add click functionality to "View My Chats" subtitle
             const subtitle = widget.querySelector('.ezhishi-header-subtitle');
             subtitle.addEventListener('click', () => {
@@ -452,7 +537,6 @@
             const input = document.getElementById('ezhishi-chat-input');
             const send = document.getElementById('ezhishi-chat-send');
             const messages = document.getElementById('ezhishi-chat-messages');
-            // const download = document.getElementById('ezhishi-download-chat'); // Remove download button reference
 
             // Toggle chat window
             toggle.addEventListener('click', () => {
@@ -468,15 +552,16 @@
                 this.endSession();
             });
 
-            // Remove download event listener
-            // download.addEventListener('click', () => {
-            //     this.downloadChatHistory();
-            // });
-
             // Send message
             const sendMessage = async () => {
                 const message = input.value.trim();
                 if (!message) return;
+
+                // Hide suggested questions when user sends a message
+                const suggestedContainer = document.getElementById('ezhishi-suggested-questions');
+                if (suggestedContainer) {
+                    suggestedContainer.style.display = 'none';
+                }
 
                 // Add user message
                 this.addMessage(message, 'user');
@@ -495,7 +580,7 @@
                         },
                         body: JSON.stringify({ 
                             query: message,
-                            sessionId: this.sessionId // Always send persistent sessionId
+                            sessionId: this.sessionId
                         })
                     });
 
@@ -507,35 +592,19 @@
                     if (data.results && data.results.length > 0) {
                         // Show the best result
                         const bestMatch = data.results[0];
-                        console.log('Debug - API Response:', data);
-                        console.log('Debug - Best Match:', bestMatch);
-                        console.log('Debug - Best Match FAQ:', bestMatch.faq);
-                        console.log('Debug - Best Match Answer:', bestMatch.answer);
-                        console.log('Debug - Best Match FAQ Answer:', bestMatch.faq?.answer);
-                        console.log('Debug - Match Type:', bestMatch.matchType);
-                        
-                        // Handle both direct answer and nested faq.answer structures
-                        // Prioritize direct answer for AI-generated responses
                         const answer = bestMatch.answer || bestMatch.faq?.answer || "The question you asked cannot be answered here. Please WhatsApp +65 90126012 or email service@ecombay.com to contact our customer service team.";
-                        console.log('Debug - Final Answer:', answer);
-                        console.log('Debug - Answer type:', typeof answer);
-                        console.log('Debug - Answer length:', answer ? answer.length : 0);
-                        console.log('Debug - Answer is empty:', !answer || answer.trim() === '');
                         
                         if (answer && answer.trim()) {
-                            this.addMessage(answer, 'bot');
-                            console.log('Debug - addMessage called successfully');
+                            this.addMessage(answer, 'bot', true);
                         } else {
-                            console.error('Debug - Answer is empty or invalid, using fallback');
-                            this.addMessage("The question you asked cannot be answered here. Please WhatsApp +65 90126012 or email service@ecombay.com to contact our customer service team.", 'bot');
+                            this.addMessage("The question you asked cannot be answered here. Please WhatsApp +65 90126012 or email service@ecombay.com to contact our customer service team.", 'bot', true);
                         }
                         // Show related questions if available
                         if (data.relatedQuestions && data.relatedQuestions.length > 0) {
                             this.showRelatedQuestions(data.relatedQuestions);
                         }
                     } else {
-                        // Use the fallback message from API response
-                        this.addMessage("The question you asked cannot be answered here. Please WhatsApp +65 90126012 or email service@ecombay.com to contact our customer service team.", 'bot');
+                        this.addMessage("The question you asked cannot be answered here. Please WhatsApp +65 90126012 or email service@ecombay.com to contact our customer service team.", 'bot', true);
                     }
                 } catch (error) {
                     this.hideTyping(typingId);
@@ -552,40 +621,28 @@
                 }
             });
 
-
-
             // End session when page unloads
             window.addEventListener('beforeunload', () => {
                 this.endSession();
             });
         },
 
-        addMessage: function(text, type) {
-            console.log('Debug - addMessage called with:', { text, type });
-            
-            // Validate text input
+        addMessage: function(text, type, showFeedback = false) {
             if (!text || typeof text !== 'string') {
-                console.error('Invalid text input:', text);
                 text = 'Sorry, I encountered an error processing your request.';
             }
             
-            // Clean the text - replace newlines with <br> tags for proper display
             const cleanText = text.trim().replace(/\n/g, '<br>');
-            
             const messages = document.getElementById('ezhishi-chat-messages');
-            console.log('Debug - messages element:', messages);
             
-            if (!messages) {
-                console.error('Messages container not found');
-                return;
-            }
+            if (!messages) return;
             
             const messageDiv = document.createElement('div');
             messageDiv.className = 'ezhishi-message';
             
             const messageContent = document.createElement('div');
             messageContent.className = `ezhishi-message-${type}`;
-            messageContent.innerHTML = cleanText; // Use innerHTML to handle <br> tags
+            messageContent.innerHTML = cleanText;
             
             const timeDiv = document.createElement('div');
             timeDiv.className = 'ezhishi-message-time';
@@ -593,12 +650,56 @@
             
             messageDiv.appendChild(messageContent);
             messageDiv.appendChild(timeDiv);
+            
+            // Add feedback buttons for bot messages if requested
+            if (type === 'bot' && showFeedback) {
+                const feedbackDiv = document.createElement('div');
+                feedbackDiv.className = 'ezhishi-feedback-buttons';
+                feedbackDiv.innerHTML = `
+                    <span style="font-size: 12px; color: #666; margin-right: 8px;">这个回答有帮助吗？ / Was this helpful?</span>
+                    <button class="ezhishi-feedback-btn" data-feedback="helpful">✓ 有帮助 / Yes</button>
+                    <button class="ezhishi-feedback-btn" data-feedback="not-helpful">✗ 没帮助 / No</button>
+                `;
+                
+                // Add click handlers for feedback buttons
+                const helpfulBtn = feedbackDiv.querySelector('[data-feedback="helpful"]');
+                const notHelpfulBtn = feedbackDiv.querySelector('[data-feedback="not-helpful"]');
+                
+                helpfulBtn.addEventListener('click', () => {
+                    helpfulBtn.classList.add('selected');
+                    notHelpfulBtn.disabled = true;
+                    notHelpfulBtn.style.opacity = '0.5';
+                    helpfulBtn.disabled = true;
+                    setTimeout(() => {
+                        feedbackDiv.style.display = 'none';
+                    }, 1000);
+                });
+                
+                notHelpfulBtn.addEventListener('click', () => {
+                    notHelpfulBtn.classList.add('selected');
+                    helpfulBtn.disabled = true;
+                    helpfulBtn.style.opacity = '0.5';
+                    notHelpfulBtn.disabled = true;
+                    
+                    // Show contact information
+                    const contactInfo = document.createElement('div');
+                    contactInfo.className = 'ezhishi-contact-info';
+                    contactInfo.innerHTML = `
+                        <strong>需要更多帮助？ / Need more help?</strong>
+                        请通过以下方式联系我们：<br>
+                        Please contact us through the following:<br>
+                        📱 WhatsApp: <a href="https://wa.me/6590126012" target="_blank">+65 9012 6012</a><br>
+                        📧 Email: <a href="mailto:service@ecombay.com">service@ecombay.com</a><br>
+                        📞 电话 / Phone: +65 6742 7555
+                    `;
+                    messageDiv.appendChild(contactInfo);
+                });
+                
+                messageDiv.appendChild(feedbackDiv);
+            }
+            
             messages.appendChild(messageDiv);
             
-            console.log('Debug - Message added to DOM:', messageDiv);
-            console.log('Debug - Message content:', messageContent.innerHTML);
-            
-            // Add to chat history
             this.chatHistory.push({
                 type: type,
                 message: text,
@@ -608,14 +709,11 @@
             // Scroll behavior based on message type and conversation length
             if (type === 'bot') {
                 // When bot responds, scroll to show the current Q&A pair
-                // Find the last user message to scroll to it
                 const userMessages = messages.querySelectorAll('.ezhishi-message-user');
                 if (userMessages.length > 0) {
                     const lastUserMessage = userMessages[userMessages.length - 1];
-                    // Scroll to show the last user message and the bot's response
                     lastUserMessage.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 } else {
-                    // Fallback: scroll to bottom if no user messages found
                     messages.scrollTop = messages.scrollHeight;
                 }
             } else {
@@ -623,8 +721,41 @@
                 messages.scrollTop = messages.scrollHeight;
             }
         },
-
-
+        
+        loadCommonQuestions: async function() {
+            try {
+                const response = await fetch(`${this.config.apiUrl}/apiChat/common-questions`);
+                const data = await response.json();
+                
+                const commonQuestionsList = document.getElementById('ezhishi-common-questions-list');
+                if (commonQuestionsList && data.questions) {
+                    // Clear existing content
+                    commonQuestionsList.innerHTML = '';
+                    
+                    // Add common questions (show English)
+                    data.questions.forEach(faq => {
+                        const btn = document.createElement('button');
+                        btn.className = 'ezhishi-suggested-question-btn';
+                        // Show English
+                        const displayText = faq.questionEn || faq.questionZh;
+                        btn.textContent = '• ' + displayText;
+                        btn.setAttribute('data-question', faq.questionEn || faq.questionZh);
+                        commonQuestionsList.appendChild(btn);
+                    });
+                }
+            } catch (error) {
+                console.error('Error loading common questions:', error);
+                // Fallback to default questions
+                const commonQuestionsList = document.getElementById('ezhishi-common-questions-list');
+                if (commonQuestionsList) {
+                    commonQuestionsList.innerHTML = `
+                        <button class="ezhishi-suggested-question-btn" data-question="I need help to login to Ezhishi.">• I need help to login to Ezhishi.</button>
+                        <button class="ezhishi-suggested-question-btn" data-question="I forgot my password. How can I reset it?">• I forgot my password. How can I reset it?</button>
+                        <button class="ezhishi-suggested-question-btn" data-question="Can I talk to a customer service agent?">• Can I talk to a customer service agent?</button>
+                    `;
+                }
+            }
+        },
 
         showTyping: function() {
             const messages = document.getElementById('ezhishi-chat-messages');
@@ -682,8 +813,6 @@
                 // Fallback: scroll to bottom if no user messages found
                 messages.scrollTop = messages.scrollHeight;
             }
-        },
-
-        // Remove the downloadChatHistory function entirely
+        }
     };
 })();

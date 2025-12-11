@@ -42,6 +42,35 @@ export class EnhancedFirstTimeLoginMatcher {
       const queryLower = query.toLowerCase().trim();
       const queryOriginal = query.trim();
 
+      // Early exclusion: Do not match purchase/subscription queries
+      const purchaseSubscriptionPatterns = [
+        /购买.*内容/i,
+        /purchase.*content/i,
+        /buy.*content/i,
+        /购买.*知识网/i,
+        /purchase.*ezhishi/i,
+        /buy.*ezhishi/i,
+        /订阅.*内容/i,
+        /subscribe.*content/i,
+        /怎么.*购买.*内容/i,
+        /how.*purchase.*content/i,
+        /how.*buy.*content/i
+      ];
+      const isPurchaseSubscriptionQuery = purchaseSubscriptionPatterns.some(pattern => 
+        pattern.test(queryOriginal) || pattern.test(queryLower)
+      );
+      if (isPurchaseSubscriptionQuery) {
+        return {
+          success: false,
+          query,
+          faq: null,
+          matchedFAQ: null,
+          answer: null,
+          confidence: 0,
+          matchType: 'excluded_purchase_subscription'
+        };
+      }
+
       // Get target FAQ from faqs array if provided, otherwise use default
       let targetFAQ = this.targetFAQ;
       if (faqs) {
@@ -201,7 +230,7 @@ export class EnhancedFirstTimeLoginMatcher {
 
       // Strong match: first time + login/access
       if (hasFirstTime && hasLogin) {
-        // Exclude queries about password reset, account activation, etc.
+        // Exclude queries about password reset, account activation, purchase/subscription, etc.
         const excludePatterns = [
           /password.*reset/i,
           /reset.*password/i,
@@ -211,7 +240,16 @@ export class EnhancedFirstTimeLoginMatcher {
           /激活.*账号/i,
           /账号.*激活/i,
           /payment.*activate/i,
-          /付费.*激活/i
+          /付费.*激活/i,
+          // Exclude purchase/subscription queries
+          /购买.*内容/i,
+          /purchase.*content/i,
+          /buy.*content/i,
+          /购买.*知识网/i,
+          /purchase.*ezhishi/i,
+          /buy.*ezhishi/i,
+          /订阅.*内容/i,
+          /subscribe.*content/i
         ];
 
         const shouldExclude = excludePatterns.some(pattern => pattern.test(query));
@@ -231,15 +269,29 @@ export class EnhancedFirstTimeLoginMatcher {
       // Match for "first time" with account/access context
       if (hasFirstTime && (queryLower.includes('account') || queryLower.includes('access') || 
           queryOriginal.includes('账号') || queryOriginal.includes('账户'))) {
-        return {
-          success: true,
-          query,
-          faq: targetFAQ,
-          matchedFAQ: targetFAQ.questionEn,
-          answer: targetFAQ.answer,
-          confidence: 0.90,
-          matchType: 'concept_first_time_account'
-        };
+        // Exclude purchase/subscription queries
+        const excludePurchasePatterns = [
+          /购买.*内容/i,
+          /purchase.*content/i,
+          /buy.*content/i,
+          /购买.*知识网/i,
+          /purchase.*ezhishi/i,
+          /buy.*ezhishi/i,
+          /订阅.*内容/i,
+          /subscribe.*content/i
+        ];
+        const shouldExcludePurchase = excludePurchasePatterns.some(pattern => pattern.test(query));
+        if (!shouldExcludePurchase) {
+          return {
+            success: true,
+            query,
+            faq: targetFAQ,
+            matchedFAQ: targetFAQ.questionEn,
+            answer: targetFAQ.answer,
+            confidence: 0.90,
+            matchType: 'concept_first_time_account'
+          };
+        }
       }
 
       // Match for "new user" with login context

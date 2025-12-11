@@ -5,6 +5,8 @@ import Fuse from 'fuse.js';
 import path from 'path';
 import fs from 'fs';
 
+const PASSWORD_LIKE_REGEX = /(pass\s*-?\s*word|password|passcode|pwd|pw|密码|密碼)/i;
+
 class SemanticSearch {
     constructor() {
         this.model = null;
@@ -15,22 +17,22 @@ class SemanticSearch {
 
     async initialize() {
         try {
-            console.log('🤖 Initializing semantic search with sentence transformers...');
+            console.log('Initializing semantic search with sentence transformers...');
             
             // The model will be set externally from server.js
             // This method is kept for compatibility but doesn't load the model
             
-            console.log('✅ Semantic search ready for model assignment');
+            console.log('Semantic search ready for model assignment');
             this.initialized = false; // Will be set to true when model is assigned
         } catch (error) {
-            console.error('❌ Error initializing semantic search:', error);
+            console.error('Error initializing semantic search:', error);
             this.initialized = false;
         }
     }
 
     async loadFAQs(faqs) {
         if (!this.initialized) {
-            console.warn('⚠️ Semantic search not initialized, falling back to keyword matching');
+            console.warn('Semantic search not initialized, falling back to keyword matching');
             return;
         }
 
@@ -144,6 +146,12 @@ class SemanticSearch {
     // Fallback to original keyword-based search
     fallbackSearch(query, topK = 5) {
         const queryLower = query.toLowerCase().trim();
+        
+        // CRITICAL: Exclude password queries to prevent matching "word" in "password" to word limit FAQ
+        if (PASSWORD_LIKE_REGEX.test(queryLower)) {
+            console.log(`⏭️ Skipping semantic fallback search for password query: "${query}"`);
+            return [];
+        }
         
         // Expand common abbreviations
         const expandedQuery = this.expandAbbreviations(queryLower);
@@ -268,18 +276,36 @@ class SemanticSearch {
         let partialMatches = 0;
         
         queryWords.forEach(qWord => {
+            // CRITICAL: Skip matching "word" if it's part of "password" to prevent false matches
+            if (qWord === 'word' && PASSWORD_LIKE_REGEX.test(queryLower)) {
+                return; // Skip "word" matching when query contains password-related terms
+            }
+            
             if (textWords.includes(qWord)) {
                 exactMatches++;
                 matches += 1;
             } else {
-                const partialMatch = textWords.some(tWord => {
-                    if (tWord.includes(qWord) || qWord.includes(tWord)) {
-                        partialMatches++;
-                        return true;
-                    }
-                    return false;
-                });
-                if (partialMatch) matches += 0.6;
+                // CRITICAL: Use word boundaries to prevent matching "word" inside "password"
+                // Only do partial matching if the word is at least 4 chars or if it's not "word"
+                if (qWord.length >= 4 || qWord !== 'word') {
+                    const partialMatch = textWords.some(tWord => {
+                        // Use word boundaries for short words like "word" to avoid substring matches
+                        if (qWord.length <= 4) {
+                            const wordBoundaryRegex = new RegExp(`\\b${qWord.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i');
+                            if (wordBoundaryRegex.test(tWord)) {
+                                partialMatches++;
+                                return true;
+                            }
+                        } else {
+                            if (tWord.includes(qWord) || qWord.includes(tWord)) {
+                                partialMatches++;
+                                return true;
+                            }
+                        }
+                        return false;
+                    });
+                    if (partialMatch) matches += 0.6;
+                }
             }
         });
         

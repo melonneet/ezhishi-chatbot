@@ -16,6 +16,24 @@ class OpenRouterService {
     }
 
     try {
+      const requestBody = {
+        model: options.model || this.model,
+        messages: messages,
+        temperature: options.temperature !== undefined ? options.temperature : 0.3,
+        max_tokens: options.maxTokens || 2000, // Increased default from 1000 to 2000
+        top_p: options.topP !== undefined ? options.topP : 0.9,
+        frequency_penalty: options.frequencyPenalty !== undefined ? options.frequencyPenalty : 0.1,
+        presence_penalty: options.presencePenalty !== undefined ? options.presencePenalty : 0.1,
+        stop: options.stop || null,
+        n: options.n || 1,
+        stream: options.stream || false
+      };
+
+      // Add response_format for structured outputs if supported (DeepSeek v3 supports JSON mode)
+      if (options.responseFormat === 'json_object' && this.model.includes('deepseek-chat-v3')) {
+        requestBody.response_format = { type: 'json_object' };
+      }
+
       const response = await fetch(`${this.baseURL}/chat/completions`, {
         method: 'POST',
         headers: {
@@ -24,18 +42,7 @@ class OpenRouterService {
           'HTTP-Referer': 'https://github.com/melonneet/ezhishi-chatbot', 
           'X-Title': 'eZhishi Chatbot'
         },
-        body: JSON.stringify({
-          model: options.model || this.model,
-          messages: messages,
-          temperature: options.temperature || 0.3, // Lower default temperature for more consistent responses
-          max_tokens: options.maxTokens || 1000,
-          top_p: options.topP || 0.9, // Add top_p for better response quality
-          frequency_penalty: options.frequencyPenalty || 0.1, // Reduce repetition
-          presence_penalty: options.presencePenalty || 0.1, // Encourage diverse responses
-          stop: options.stop || null, // Add stop sequences if needed
-          n: options.n || 1, // Number of responses to generate
-          stream: options.stream || false // Enable streaming if needed
-        })
+        body: JSON.stringify(requestBody)
       });
 
       if (!response.ok) {
@@ -43,11 +50,49 @@ class OpenRouterService {
         throw new Error(`OpenRouter API error: ${error.error?.message || response.statusText}`);
       }
 
+      // Handle streaming response
+      if (options.stream) {
+        return response.body; // Return the stream
+      }
+
       const data = await response.json();
       return data;
     } catch (error) {
       console.error('OpenRouter API request failed:', error);
       throw error;
+    }
+  }
+
+  // Enhanced method for streaming responses
+  async *createCompletionStream(messages, options = {}) {
+    const stream = await this.createCompletion(messages, { ...options, stream: true });
+    const reader = stream.getReader();
+    const decoder = new TextDecoder();
+
+    try {
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+
+        const chunk = decoder.decode(value);
+        const lines = chunk.split('\n').filter(line => line.trim() && line.startsWith('data: '));
+
+        for (const line of lines) {
+          if (line === 'data: [DONE]') {
+            return;
+          }
+          try {
+            const data = JSON.parse(line.slice(6));
+            if (data.choices?.[0]?.delta?.content) {
+              yield data.choices[0].delta.content;
+            }
+          } catch (e) {
+            // Skip invalid JSON
+          }
+        }
+      }
+    } finally {
+      reader.releaseLock();
     }
   }
 

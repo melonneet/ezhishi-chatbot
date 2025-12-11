@@ -26,7 +26,12 @@ export default class EnhancedSubscribeAccountMatcher {
           'get account',
           'obtain account',
           'apply',
-          'application'
+          'application',
+          'purchase',
+          'buy',
+          'get access',
+          'get access to',
+          'obtain access'
         ],
         platformTerms: [
           'ezhishi',
@@ -63,7 +68,10 @@ export default class EnhancedSubscribeAccountMatcher {
           '开户',
           '创建账号',
           '获得账号',
-          '获取账号'
+          '获取账号',
+          '购买',
+          '购买账号',
+          '购买订阅'
         ],
         platformTerms: [
           'ezhishi',
@@ -189,6 +197,18 @@ export default class EnhancedSubscribeAccountMatcher {
     const isAddressQuery = /address|office\s*hour|location|where\s+are\s+you|营业时间|办公时间|地址|在哪里/i.test(queryLower);
     if (isAddressQuery) {
       return false;
+    }
+
+    // Special pattern: "购买" + "内容" (purchase + content) queries
+    // e.g., "我要怎么购买知识网的内容" (How do I purchase eZhishi content)
+    const hasPurchaseContentPattern = (
+      (queryOriginal.includes('购买') && queryOriginal.includes('内容')) ||
+      (queryLower.includes('purchase') && queryLower.includes('content')) ||
+      (queryLower.includes('buy') && queryLower.includes('content'))
+    );
+    
+    if (hasPurchaseContentPattern && hasPlatformTerm) {
+      return true;
     }
 
     // Core pattern: platform + (subscription OR account) terms

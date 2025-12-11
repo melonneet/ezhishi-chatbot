@@ -105,21 +105,192 @@
             border-top: 1px solid #e1e5e9;
         }
         
+        .chat-history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .chat-history-header h3 {
+            margin: 0;
+        }
+        
+        .search-box {
+            flex: 1;
+            min-width: 200px;
+            padding: 10px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 8px 16px;
+            border: 2px solid #e1e5e9;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn.active {
+            background: #007bff;
+            color: white;
+            border-color: #007bff;
+        }
+        
         .chat-session {
             background: #f8f9fa;
             padding: 15px;
             border-radius: 8px;
             margin-bottom: 10px;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .chat-session:hover {
+            border-color: #007bff;
+            box-shadow: 0 2px 8px rgba(0,123,255,0.1);
+        }
+        
+        .chat-session.expanded {
+            border-color: #007bff;
+        }
+        
+        .chat-session-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            cursor: pointer;
         }
         
         .chat-session h4 {
             margin: 0 0 10px 0;
             color: #333;
+            flex: 1;
+        }
+        
+        .chat-session-meta {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 10px;
         }
         
         .chat-session p {
             margin: 5px 0;
             color: #666;
+            font-size: 14px;
+        }
+        
+        .chat-details {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #e1e5e9;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .chat-message {
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            word-wrap: break-word;
+        }
+        
+        .chat-message.user {
+            background: #e3f2fd;
+            margin-left: 20px;
+        }
+        
+        .chat-message.bot {
+            background: #f5f5f5;
+            margin-right: 20px;
+        }
+        
+        .chat-message-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px;
+            font-size: 12px;
+            color: #888;
+        }
+        
+        .chat-message-content {
+            color: #333;
+            line-height: 1.5;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+        
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .pagination-btn {
+            padding: 8px 16px;
+            border: 2px solid #e1e5e9;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        .pagination-btn:hover:not(:disabled) {
+            background: #007bff;
+            color: white;
+            border-color: #007bff;
+        }
+        
+        .pagination-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .session-count {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .expand-icon {
+            transition: transform 0.3s;
+            font-size: 18px;
+            color: #666;
+        }
+        
+        .chat-session.expanded .expand-icon {
+            transform: rotate(180deg);
         }
     </style>
 </head>
@@ -153,8 +324,18 @@
         <button type="button" class="btn btn-secondary" id="logout-btn" style="display:none;margin-bottom:15px;">Log out</button>
         
         <div class="chat-history" id="chat-history" style="display: none;">
-            <h3>📋 Chat History</h3>
+            <div class="chat-history-header">
+                <h3>📋 Chat History</h3>
+                <input type="text" class="search-box" id="search-box" placeholder="🔍 Search chats...">
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="recent">Recent</button>
+                    <button class="filter-btn" data-filter="active">Active</button>
+                </div>
+            </div>
+            <div class="session-count" id="session-count"></div>
             <div id="history-content"></div>
+            <div class="pagination" id="pagination" style="display: none;"></div>
         </div>
     </div>
 
@@ -267,51 +448,294 @@
 
 
 
+        // Global variables for chat history
+        let allSessions = [];
+        let filteredSessions = [];
+        let currentPage = 1;
+        const itemsPerPage = 5;
+        let currentFilter = 'all';
+
+        // Format date helper
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            const now = new Date();
+            const diffMs = now - date;
+            const diffMins = Math.floor(diffMs / 60000);
+            const diffHours = Math.floor(diffMs / 3600000);
+            const diffDays = Math.floor(diffMs / 86400000);
+
+            if (diffMins < 1) return 'Just now';
+            if (diffMins < 60) return `${diffMins} minute${diffMins > 1 ? 's' : ''} ago`;
+            if (diffHours < 24) return `${diffHours} hour${diffHours > 1 ? 's' : ''} ago`;
+            if (diffDays < 7) return `${diffDays} day${diffDays > 1 ? 's' : ''} ago`;
+            
+            return date.toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'short', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        // Format duration helper
+        function formatDuration(startedAt, endedAt) {
+            if (!endedAt) return 'Active session';
+            const start = new Date(startedAt);
+            const end = new Date(endedAt);
+            const diffMs = end - start;
+            const diffMins = Math.round(diffMs / 60000);
+            const diffHours = Math.floor(diffMins / 60);
+            const diffDays = Math.floor(diffHours / 24);
+            
+            if (diffMins < 1) return 'Less than 1 minute';
+            if (diffMins < 60) return `${diffMins} minute${diffMins > 1 ? 's' : ''}`;
+            if (diffHours < 24) return `${diffHours} hour${diffHours > 1 ? 's' : ''} ${diffMins % 60} min${diffMins % 60 > 1 ? 's' : ''}`;
+            return `${diffDays} day${diffDays > 1 ? 's' : ''} ${diffHours % 24} hour${diffHours % 24 > 1 ? 's' : ''}`;
+        }
+
         // Load chat history for the email
         async function loadChatHistory(email) {
             if (!email) return;
+            const historyDiv = document.getElementById('chat-history');
+            const contentDiv = document.getElementById('history-content');
+            
+            historyDiv.style.display = 'block';
+            contentDiv.innerHTML = '<div class="loading">Loading chat history...</div>';
+            
             try {
                 const response = await fetch(`${API_URL}/apiChat/customer/history/${email}`);
                 const result = await response.json();
-                const historyDiv = document.getElementById('chat-history');
-                const contentDiv = document.getElementById('history-content');
+                
                 if (result.history && result.history.length > 0) {
-                    historyDiv.style.display = 'block';
-                    contentDiv.innerHTML = result.history.map((session, idx) => `
-                        <div class="chat-session" data-session="${session.session_id}" style="cursor:pointer;">
-                            <h4>Session on ${new Date(session.started_at).toLocaleString()}</h4>
-                            <p><strong>Messages:</strong> ${session.message_count || 0}</p>
-                            <p><strong>Duration:</strong> ${session.ended_at ? Math.round((new Date(session.ended_at) - new Date(session.started_at)) / 1000 / 60) + ' minutes' : 'Active session'}</p>
-                            <div class="chat-details" id="chat-details-${idx}" style="display:none;"></div>
-                        </div>
-                    `).join('');
-                    // Add click listeners for each session
-                    Array.from(document.getElementsByClassName('chat-session')).forEach((el, idx) => {
-                        el.addEventListener('click', async function() {
-                            const detailsDiv = document.getElementById('chat-details-' + idx);
-                            if (detailsDiv.style.display === 'block') {
-                                detailsDiv.style.display = 'none';
-                                return;
-                            }
-                            // Fetch full conversation
-                            const sessionId = el.getAttribute('data-session');
-                            const resp = await fetch(`${API_URL}/apiChat/chat/history/${sessionId}`);
-                            const data = await resp.json();
-                            if (data.history && data.history.length > 0) {
-                                detailsDiv.innerHTML = data.history.map(msg => `<div><span style='color:#888;font-size:12px;'>[${new Date(msg.timestamp).toLocaleString()}] ${msg.message_type === 'user' ? 'You' : 'Bot'}:</span> <span>${msg.message}</span></div>`).join('');
-                                detailsDiv.style.display = 'block';
-                            } else {
-                                detailsDiv.innerHTML = '<em>No messages found.</em>';
-                                detailsDiv.style.display = 'block';
-                            }
-                        });
-                    });
+                    allSessions = result.history;
+                    applyFilters();
                 } else {
-                    historyDiv.style.display = 'none';
+                    contentDiv.innerHTML = `
+                        <div class="empty-state">
+                            <div class="empty-state-icon">💬</div>
+                            <p>No chat history found.</p>
+                        </div>
+                    `;
                 }
             } catch (error) {
                 console.error('Error loading chat history:', error);
+                contentDiv.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">⚠️</div>
+                        <p>Error loading chat history. Please try again.</p>
+                    </div>
+                `;
             }
+        }
+
+        // Apply filters and search
+        function applyFilters() {
+            const searchTerm = document.getElementById('search-box').value.toLowerCase();
+            
+            filteredSessions = allSessions.filter(session => {
+                // Apply filter
+                if (currentFilter === 'recent') {
+                    const sessionDate = new Date(session.started_at);
+                    const weekAgo = new Date();
+                    weekAgo.setDate(weekAgo.getDate() - 7);
+                    if (sessionDate < weekAgo) return false;
+                } else if (currentFilter === 'active') {
+                    if (session.ended_at) return false;
+                }
+                
+                // Apply search
+                if (searchTerm) {
+                    const searchableText = `${session.session_id} ${new Date(session.started_at).toLocaleString()}`.toLowerCase();
+                    return searchableText.includes(searchTerm);
+                }
+                
+                return true;
+            });
+            
+            currentPage = 1;
+            renderSessions();
+            updateSessionCount();
+        }
+
+        // Render sessions with pagination
+        function renderSessions() {
+            const contentDiv = document.getElementById('history-content');
+            const paginationDiv = document.getElementById('pagination');
+            
+            if (filteredSessions.length === 0) {
+                contentDiv.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">🔍</div>
+                        <p>No sessions found matching your criteria.</p>
+                    </div>
+                `;
+                paginationDiv.style.display = 'none';
+                return;
+            }
+            
+            const startIdx = (currentPage - 1) * itemsPerPage;
+            const endIdx = startIdx + itemsPerPage;
+            const sessionsToShow = filteredSessions.slice(startIdx, endIdx);
+            
+            contentDiv.innerHTML = sessionsToShow.map((session, idx) => {
+                const globalIdx = startIdx + idx;
+                const isActive = !session.ended_at;
+                return `
+                    <div class="chat-session" data-session="${session.session_id}" data-index="${globalIdx}">
+                        <div class="chat-session-header">
+                            <div>
+                                <h4>${isActive ? '🟢 ' : ''}Session ${formatDate(session.started_at)}</h4>
+                                <div class="chat-session-meta">
+                                    <p><strong>Messages:</strong> ${session.message_count || 0}</p>
+                                    <p><strong>Duration:</strong> ${formatDuration(session.started_at, session.ended_at)}</p>
+                                </div>
+                            </div>
+                            <span class="expand-icon">▼</span>
+                        </div>
+                        <div class="chat-details" id="chat-details-${globalIdx}" style="display:none;">
+                            <div class="loading">Loading messages...</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            // Add click listeners
+            Array.from(document.getElementsByClassName('chat-session')).forEach((el) => {
+                el.addEventListener('click', async function(e) {
+                    if (e.target.classList.contains('chat-message') || e.target.closest('.chat-message')) {
+                        return; // Don't toggle when clicking on messages
+                    }
+                    
+                    const globalIdx = parseInt(el.getAttribute('data-index'));
+                    const detailsDiv = document.getElementById(`chat-details-${globalIdx}`);
+                    const sessionId = el.getAttribute('data-session');
+                    
+                    if (el.classList.contains('expanded')) {
+                        el.classList.remove('expanded');
+                        detailsDiv.style.display = 'none';
+                        return;
+                    }
+                    
+                    // Close other expanded sessions
+                    document.querySelectorAll('.chat-session.expanded').forEach(s => {
+                        s.classList.remove('expanded');
+                        const idx = parseInt(s.getAttribute('data-index'));
+                        document.getElementById(`chat-details-${idx}`).style.display = 'none';
+                    });
+                    
+                    el.classList.add('expanded');
+                    detailsDiv.style.display = 'block';
+                    
+                    // Check if already loaded
+                    if (detailsDiv.querySelector('.chat-message')) {
+                        return;
+                    }
+                    
+                    // Fetch full conversation
+                    try {
+                        const resp = await fetch(`${API_URL}/apiChat/chat/history/${sessionId}`);
+                        const data = await resp.json();
+                        
+                        if (data.history && data.history.length > 0) {
+                            detailsDiv.innerHTML = data.history.map(msg => `
+                                <div class="chat-message ${msg.message_type}">
+                                    <div class="chat-message-header">
+                                        <span><strong>${msg.message_type === 'user' ? 'You' : 'Bot'}</strong></span>
+                                        <span>${formatDate(msg.timestamp)}</span>
+                                    </div>
+                                    <div class="chat-message-content">${escapeHtml(msg.message)}</div>
+                                </div>
+                            `).join('');
+                        } else {
+                            detailsDiv.innerHTML = '<div class="empty-state"><p>No messages found.</p></div>';
+                        }
+                    } catch (error) {
+                        console.error('Error loading messages:', error);
+                        detailsDiv.innerHTML = '<div class="empty-state"><p>Error loading messages.</p></div>';
+                    }
+                });
+            });
+            
+            // Render pagination
+            renderPagination();
+        }
+
+        // Render pagination
+        function renderPagination() {
+            const paginationDiv = document.getElementById('pagination');
+            const totalPages = Math.ceil(filteredSessions.length / itemsPerPage);
+            
+            if (totalPages <= 1) {
+                paginationDiv.style.display = 'none';
+                return;
+            }
+            
+            paginationDiv.style.display = 'flex';
+            paginationDiv.innerHTML = `
+                <button class="pagination-btn" ${currentPage === 1 ? 'disabled' : ''} onclick="goToPage(${currentPage - 1})">← Previous</button>
+                <span>Page ${currentPage} of ${totalPages}</span>
+                <button class="pagination-btn" ${currentPage === totalPages ? 'disabled' : ''} onclick="goToPage(${currentPage + 1})">Next →</button>
+            `;
+        }
+
+        // Go to page (global function for onclick)
+        window.goToPage = function(page) {
+            const totalPages = Math.ceil(filteredSessions.length / itemsPerPage);
+            if (page < 1 || page > totalPages) return;
+            currentPage = page;
+            renderSessions();
+            // Scroll to top of history
+            document.getElementById('chat-history').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+
+        // Update session count
+        function updateSessionCount() {
+            const countDiv = document.getElementById('session-count');
+            const total = allSessions.length;
+            const filtered = filteredSessions.length;
+            
+            if (filtered === total) {
+                countDiv.textContent = `${total} session${total !== 1 ? 's' : ''} found`;
+            } else {
+                countDiv.textContent = `${filtered} of ${total} session${total !== 1 ? 's' : ''} found`;
+            }
+        }
+
+        // Escape HTML helper
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Setup event listeners for search and filters
+        function setupEventListeners() {
+            const searchBox = document.getElementById('search-box');
+            if (searchBox) {
+                let searchTimeout;
+                searchBox.addEventListener('input', () => {
+                    clearTimeout(searchTimeout);
+                    searchTimeout = setTimeout(applyFilters, 300);
+                });
+            }
+            
+            // Filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentFilter = this.getAttribute('data-filter');
+                    applyFilters();
+                });
+            });
+        }
+        
+        // Initialize event listeners when page loads
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', setupEventListeners);
+        } else {
+            setupEventListeners();
         }
         
         // Show success/error messages

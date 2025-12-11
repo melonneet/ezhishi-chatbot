@@ -153,6 +153,30 @@ export default class EnhancedRewardProgramMatcher {
       return false;
     }
 
+    // CRITICAL: Exclude security breach / account hacking queries
+    // These should be handled by the Account Hacked matcher instead
+    const securityBreachKeywords = [
+      'hack', 'hacked', 'hacker', 'haking', 'haked',
+      'compromised', 'compromise', 'breach', 'breached',
+      'stolen', 'stole', 'theft', 'steal',
+      'unauthorized', 'unauthorised', 'unauthorize',
+      'intruded', 'intrusion', 'invaded',
+      'accessed by someone', 'someone else logged',
+      'someone used', 'someone accessed',
+      'taken by', 'used by someone',
+      '被盗', '盗用', '被黑', '黑客', '入侵',
+      '被别人', '他人', '被人'
+    ];
+    
+    const hasSecurityBreach = securityBreachKeywords.some(keyword => 
+      queryLower.includes(keyword.toLowerCase()) || query.includes(keyword)
+    );
+    
+    if (hasSecurityBreach) {
+      console.log('🚫 Reward Program Matcher: Security breach/account hacking query detected, skipping (should be handled by Account Hacked matcher)');
+      return false;
+    }
+
     // CRITICAL: Prevent login-only queries from matching Reward Program FAQ
     // Login-related keywords (English and Chinese)
     const loginKeywords = [

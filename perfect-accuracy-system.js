@@ -50,10 +50,10 @@ class PerfectAccuracySystem {
 
       // Buddy Program MUST come before reward_delivery to avoid confusion
       buddy_program: {
-        intentKeywords: ['buddy', 'buddies', 'buddie', 'companion', 'avatar', 'virtual', 'learning', '学伴', '知识学伴', '伙伴'],
+        intentKeywords: ['buddy', 'buddies', 'buddie', 'companion', 'avatar', 'virtual', 'learning buddy', 'learning-buddy', '学伴', '知识学伴', '伙伴'],
         actionKeywords: ['what', 'is', 'how', 'does', 'work', 'works', 'explain', 'tell', 'about', 'grow', 'growth', 'earn', 'customize', 'use', 'can', '是什么', '如何', '怎么', '运作', '成长', '使用'],
         contextKeywords: ['program', 'system', 'feature', 'ezhishi', 'points', 'ranking', 'leaderboard', 'home', 'appearance', '计划', '系统', '功能', '积分', '排名', '外观'],
-        negativePatterns: [/\b(password|login|account|sign|reward delivery|receive reward|when.*reward|office|address|hour|zhishi.*star)\b/i, /where.*buddy.*points/i, /check.*buddy.*points/i, /知识之星/i, /奖励.*计划/i],
+        negativePatterns: [/\b(password|login|account|sign|reward delivery|receive reward|when.*reward|office|address|hour|zhishi.*star)\b/i, /where.*buddy.*points/i, /check.*buddy.*points/i, /知识之星/i, /奖励.*计划/i, /学习推荐/, /学习建议/, /学习.*推荐/, /学习.*建议/],
         faqKeywords: ['buddy', 'program', 'work', 'growth', 'points', 'companion', 'avatar', 'grow', 'customize', 'ranking', 'leaderboard', 'learning', 'ezhishi', '学伴', '计划', '运作', '成长', '积分'],
         preferredFaqs: [
           'What is the eZhishi Buddy Program and how does it work?'
@@ -161,6 +161,19 @@ class PerfectAccuracySystem {
         contextKeywords: ['general', 'any', 'everything', 'further', 'more', 'agent', 'representative', 'person', 'someone'],
         negativePatterns: [/password/i, /login/i, /email.*not.*received/i, /video/i, /billing/i, /subscription/i, /payment/i],
         faqKeywords: ['help', 'support', 'assistance', 'contact', 'customer service', 'helpdesk', 'phone', 'email', 'whatsapp', 'hotline'],
+        preferredFaqs: [
+          'How can I contact eZhishi support if I need further assistance?',
+          'Can I talk to a customer service agent?'
+        ]
+      },
+
+      // Generic study recommendation requests with no preset FAQ should go to contact
+      study_recommendation_support: {
+        intentKeywords: ['学习推荐', '学习建议', '学习规划', '学习指导', '学习方案', 'study recommendation', 'learning recommendation', 'study advice', 'learning advice', 'study plan', 'learning plan'],
+        actionKeywords: ['给我', '提供', 'need', 'want', 'give', 'recommend', '推荐', '建议'],
+        contextKeywords: ['学习', 'study', 'learning'],
+        negativePatterns: [/学伴/, /buddy/i],
+        faqKeywords: ['contact', 'support', 'customer service', 'helpdesk', 'phone', 'email', 'whatsapp', 'hotline', '联系我们', '客服'],
         preferredFaqs: [
           'How can I contact eZhishi support if I need further assistance?',
           'Can I talk to a customer service agent?'
@@ -294,8 +307,33 @@ class PerfectAccuracySystem {
 
   // Semantic intent classification (Strategy 1) - Replaces endless patterns
   perfectPatternMatch(query, faqs) {
-    const queryLower = query.toLowerCase();
+    const queryOriginal = (query || '').trim();
+    const queryLower = queryOriginal.toLowerCase();
     const queryWords = queryLower.split(/\s+/);
+
+    // Central guard: study/learning recommendation requests should route to contact support
+    const studyRecommendationPattern = /(学习推荐|学习建议|学习规划|学习方案|学习指导|学习.*推荐|学习.*建议|学习.*规划|学习.*方案|学习.*指导|学习提示|学习技巧|study recommend|study recommendation|study recommendations|study advice|study suggestions|study guidance|study plan|study plans|learning recommend|learning recommendation|learning recommendations|learning advice|learning suggestions|learning guidance|learning plan|learning plans|study tips)/i;
+    if (studyRecommendationPattern.test(queryOriginal)) {
+      console.log('🚦 Study recommendation guard triggered, routing to contact support');
+      const studyClassifier = this.intentClassifiers.study_recommendation_support;
+      const contactClassifier = this.intentClassifiers.contact_support;
+      const classifier = studyClassifier || contactClassifier;
+      const fallbackClassifier = contactClassifier || studyClassifier;
+
+      const matchingFAQ = classifier ? this.findFAQByIntent(faqs, classifier) : null;
+      const fallbackFAQ = !matchingFAQ && fallbackClassifier ? this.findFAQByIntent(faqs, fallbackClassifier) : null;
+      const faq = matchingFAQ || fallbackFAQ;
+
+      if (faq) {
+        return {
+          faq,
+          confidence: 1.0,
+          method: 'semantic_intent_classification',
+          intent: studyClassifier ? 'study_recommendation_support' : 'contact_support',
+          score: 999 // force top priority
+        };
+      }
+    }
     
     let bestIntent = null;
     let bestScore = 0;
